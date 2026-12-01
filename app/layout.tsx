@@ -56,6 +56,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // Smooth scrolling for in-page links, but Next.js turns it off while changing pages so every new
+      // page opens at the top (Next.js 16 needs this attribute for that).
+      data-scroll-behavior="smooth"
       className={`scroll-smooth motion-reduce:scroll-auto ${jakarta.variable}`}
     >
       <body className="bg-white font-sans text-ink antialiased selection:bg-sun selection:text-ink">
