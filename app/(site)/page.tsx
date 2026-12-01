@@ -1,8 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import Image from "next/image"
 import { AeBullet } from "@/components/site/ae-bullet"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -33,9 +35,16 @@ import {
   btnBlue,
   btnYellow,
   btnWhite,
-  wrap,
-} from "@/components/site/ui"
+  h2Class,
+  sectionY,
+  wrap, TwoTone } from "@/components/site/ui"
+import { GET_IN_TOUCH } from "@/lib/site-data"
+import { AeonDifference } from "@/components/site/aeon-difference"
+import { OnlineEase } from "@/components/site/online-ease"
+import { ServicesRoof } from "@/components/site/services-roof"
 import { useMenuLinks } from "@/components/site/menu-links"
+import { Expertise } from "@/components/site/expertise"
+import { ServiceExplorer } from "@/components/site/service-explorer"
 import { ProcessBoard } from "@/components/site/process-board"
 import { HeroLoop } from "@/components/site/hero-loop"
 
@@ -241,7 +250,7 @@ const processSteps: [string, string, string, string[]][] = [
   ["02", "Assess & Analyse", "Understand the requirement and identify the right solution.", ["Requirement assessment", "Legal and financial review", "Risk and compliance assessment"]],
   ["03", "Propose & Engage", "A structured and transparent service engagement.", ["Scope of work and action plan", "Professional fee proposal"]],
   ["04", "Execute & Implement", "Professional execution of the agreed assignment.", ["Documentation and drafting", "Regulatory filings and registrations", "Advisory and implementation"]],
-  ["05", "Track & Monitor", "Stay informed at every stage of delivery.", ["Live assignment status", "Important deadlines and reminders", "Transparent progress updates"]],
+  ["05", "Track & Monitor", "Stay informed at every stage of delivery.", ["Transparent progress update", "Important deadlines and reminders"]],
   ["06", "Deliver & Complete", "Secure delivery of completed work and documents.", ["Final drafts and documents", "Assignment closure and feedback"]],
   ["07", "Support & Grow", "A long-term relationship with continuous support.", ["Annual compliance management", "Ongoing legal and financial advice", "Business expansion and strategic support"]],
 ]
@@ -299,6 +308,7 @@ const index = "text-[13px] font-black text-brand"
 
 export default function Page() {
   const menuLinks = useMenuLinks()
+  const router = useRouter()
   const cardHref = (title: string) => menuLinks.service(cardTarget[title] ?? title)
   const reduceMotion = useReducedMotion()
   const [query, setQuery] = useState("")
@@ -429,7 +439,7 @@ export default function Page() {
 
   return (
     <main id="top" className="overflow-hidden">
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_42%,#f6efe0_100%)] flex min-h-[calc(100svh+60px)] flex-col pt-[108px] pb-[172px] min-[1025px]:pt-[148px] max-[900px]:min-h-0 max-[900px]:pt-[96px] max-[900px]:pb-16 max-[560px]:pt-[88px] max-[560px]:pb-14">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_42%,#f6efe0_100%)] flex min-h-[100svh] flex-col pt-[108px] pb-24 min-[1025px]:pt-[148px] max-[900px]:min-h-0 max-[900px]:pt-[96px] max-[900px]:pb-16 max-[560px]:pt-[88px] max-[560px]:pb-14">
         {/* sunrise glow and soft clouds, like the brand artwork */}
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-[520px] rounded-full bg-sun/45 blur-[120px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[8%] size-[460px] rounded-full bg-white/70 blur-[110px]" />
@@ -439,29 +449,30 @@ export default function Page() {
         <div className={cn(wrap, "relative z-[1] my-auto")}>
           <div className="grid grid-cols-1">
             <div className="max-w-[660px] max-[900px]:mx-auto max-[900px]:text-center">
-              <Eyebrow className="text-flame max-[900px]:justify-center">
-                LEGAL AND FINANCIAL SERVICES, REIMAGINED
-              </Eyebrow>
-              <h1 className="text-[clamp(36px,3.7vw,58px)] leading-[1.05] font-black tracking-[-0.04em] text-ink max-[900px]:text-[clamp(40px,9vw,60px)] max-[560px]:text-[clamp(34px,10.5vw,48px)]">
+              {/* Client doc 30.11.2026: "Do not use bullet here, increase the font size make it a hero introductory line." */}
+              <p className="mb-4 text-[clamp(16px,1.5vw,20px)] leading-snug font-extrabold tracking-[.08em] text-[#d94f00] uppercase max-[900px]:text-center max-[560px]:text-[15px] max-[560px]:tracking-[.05em]">
+                Legal and Financial Services, Reimagined
+              </p>
+              <h1 className="text-[clamp(36px,3.7vw,58px)] leading-[1.05] font-black tracking-[-0.04em] text-brand max-[900px]:text-[clamp(40px,9vw,60px)] max-[560px]:text-[clamp(34px,10.5vw,48px)]">
                 Offload the Process.
                 <br />
-                Own the{" "}
-                <span className="text-brand">Progress.</span>
+                <span className="text-sun">Own the Progress.</span>
+
               </h1>
-              <p className="mt-5 max-w-[560px] text-[16.5px] max-[900px]:mx-auto leading-[1.7] text-ink/80 max-[560px]:text-[15px]">
-                Aeon, your{" "}
-                <span className="rounded bg-brand px-1.5 font-bold text-white [box-decoration-break:clone]">
-                  trusted partner for legal and financial services
-                </span>
-                . We absorb your day-to-day procedural stress and make you free to focus on strategic growth and long-term sustainability.
+              {/* Client doc 30.11.2026: no highlight/bullet, bigger, a hero introductory line in two lines */}
+              <p className="mt-6 max-w-[600px] text-[clamp(19px,1.6vw,23px)] leading-[1.45] font-bold text-brand max-[900px]:mx-auto max-[560px]:text-[18px]">
+                Aeon, your trusted partner for Legal and Financial services
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 max-[900px]:justify-center max-[560px]:grid max-[560px]:grid-cols-1">
-                <a className={btnBlue} href="#contact">
-                  Talk to an expert <ArrowRight size={16} />
-                </a>
-                <a className={cn(btn, "border border-ink/20 bg-white/70 text-ink hover:bg-white")} href="#services">
+              <p className="mt-2 max-w-[580px] text-[clamp(16px,1.25vw,18px)] leading-[1.65] text-ink/80 max-[900px]:mx-auto max-[900px]:rounded-lg max-[900px]:bg-white/80 max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-ink max-[900px]:backdrop-blur-sm max-[560px]:text-[15.5px]">
+                We absorb your day-to day procedural stress and make you free to focus on strategic growth and long term sustainability.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3 max-[900px]:justify-center max-[560px]:grid max-[560px]:grid-cols-1">
+                <Link className={btnBlue} href={GET_IN_TOUCH}>
+                  Get in Touch <ArrowRight size={16} />
+                </Link>
+                <Link className={cn(btn, "border border-ink/20 bg-white/70 text-ink hover:bg-white")} href="#services">
                   Explore services
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -469,95 +480,77 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="relative z-[2] -mt-[60px] bg-[linear-gradient(to_bottom,transparent_60px,#cfe5ff_60px)] pb-[100px] max-[560px]:-mt-[40px] max-[560px]:bg-[linear-gradient(to_bottom,transparent_40px,#cfe5ff_40px)] max-[560px]:pb-[70px]">
-        <div className="mx-auto w-[min(1080px,calc(100%_-_48px))] rounded-xl border border-line bg-white p-8 shadow-[0_30px_80px_rgba(11,27,77,.12)] max-[560px]:w-[calc(100%_-_32px)] max-[560px]:rounded-lg max-[560px]:p-5">
-          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-            <div>
-              <Eyebrow className="mb-2.5">FIND YOUR NEXT STEP</Eyebrow>
-              <h2 className="text-brand text-[clamp(24px,3vw,32px)] leading-tight font-bold tracking-[-0.03em]">
-                What can we help you <span className="text-sun">with?</span>
-              </h2>
-            </div>
-            <p className="max-w-[300px] text-[13px] leading-relaxed text-mute">
-              Find the right legal, corporate, finance or regulatory service.
-            </p>
-          </div>
-
-          <div className="mt-6 flex items-center gap-2 rounded-lg border border-line bg-[#f2f8ff] p-2 transition focus-within:border-brand focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgba(2,72,169,.12)] max-[560px]:flex-col max-[560px]:items-stretch">
-            <div className="flex h-12 flex-1 items-center gap-3 px-3.5 text-mute">
-              <Search size={20} className="shrink-0" />
-              <div className="relative min-w-0 flex-1">
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && results[0])
-                      window.location.href = `/services/${results[0].slug}`
-                    if (e.key === "Escape") setQuery("")
-                  }}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setSearchFocused(false)}
-                  aria-label="Search services"
-                  className="w-full bg-transparent text-[15px] text-ink outline-0"
-                />
-                {!query && !searchFocused && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 left-0 flex items-center gap-1 overflow-hidden text-[15px] whitespace-nowrap text-mute/80 max-[560px]:text-[14px]"
-                  >
-                    Search
-                    <b className="font-semibold text-brand">
-                      {typedPlaceholder}
-                    </b>
-                    <i className="h-[18px] w-0.5 animate-blink bg-brand not-italic" />
-                  </span>
-                )}
-                {!query && searchFocused && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 left-0 flex items-center overflow-hidden text-[15px] text-mute/60 max-[560px]:text-[14px]"
-                  >
-                    <span className="truncate">
-                      Type a service, e.g. GST
-                      <span className="max-[560px]:hidden">
-                        , trademark, FSSAI
-                      </span>
-                      ...
-                    </span>
-                  </span>
-                )}
-              </div>
-              {query && (
-                <button
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="grid size-6 shrink-0 place-items-center rounded-full bg-line text-mute hover:text-ink"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-            <button
-              className={cn(
-                btnBlue,
-                "h-12 px-7 text-[13px] max-[560px]:w-full",
-              )}
-              onClick={() => {
-                if (results[0]) window.location.href = `/services/${results[0].slug}`
-                else if (term.length >= 2)
-                  setNotice(searching ? "Searching…" : "No page found for that search. Please ask an expert.")
-                else setNotice("Type at least 2 letters to search.")
-              }}
-            >
-              Find a service <ArrowRight size={15} />
-            </button>
-          </div>
-
-          <p className="mt-6 mb-3 text-[13px] font-black tracking-[.16em] text-brand">
-            {term.length >= 2 ? "MATCHING SERVICES" : "RECOMMENDED SERVICES"}
+      {/* "Find your next step": centred search with popular services and an expert prompt */}
+      <section className={cn("relative overflow-hidden bg-[linear-gradient(180deg,#eaf3ff,#f6faff)]", sectionY)}>
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-brand/10 blur-3xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-sun/15 blur-3xl" />
+        <div className={cn(wrap, "relative max-w-[900px] text-center")}>
+          <Eyebrow className="mb-2.5 justify-center">FIND YOUR NEXT STEP</Eyebrow>
+          <h2 className={cn("text-brand", h2Class)}>
+            What can we <span className="text-sun">help you with?</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-[520px] text-[15.5px] leading-relaxed text-ink/70">
+            Search 600+ legal, corporate, finance and regulatory services, or pick a popular one below.
           </p>
-          <div className="flex flex-wrap gap-2.5 max-[560px]:grid max-[560px]:grid-cols-2 max-[560px]:gap-2">
+
+          {/* search */}
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (results[0]) router.push(`/services/${results[0].slug}`)
+              else if (term.length >= 2) setNotice(searching ? "Searching…" : "No page found for that search. Please ask an expert.")
+              else setNotice("Type at least 2 letters to search.")
+            }}
+            className="relative mt-7 flex items-center gap-2 rounded-2xl border border-line bg-white p-2 text-left shadow-[0_18px_44px_rgba(11,27,77,.10)] transition focus-within:border-brand focus-within:shadow-[0_0_0_5px_rgba(2,72,169,.12),0_18px_44px_rgba(11,27,77,.10)] max-[560px]:rounded-xl"
+          >
+            <span className="ml-1 grid size-11 shrink-0 place-items-center rounded-xl bg-[#eaf3ff] text-brand max-[560px]:size-10">
+              <Search size={20} />
+            </span>
+            <div className="relative h-12 min-w-0 flex-1">
+              <input
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setNotice("") }}
+                onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setSearchFocused(false)}
+                aria-label="Search services"
+                className="h-full w-full bg-transparent text-[16px] text-ink outline-0"
+              />
+              {!query && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center gap-1 overflow-hidden text-[16px] whitespace-nowrap text-mute/80 max-[560px]:text-[15px]">
+                  {searchFocused ? (
+                    <span className="truncate text-mute/60">Type a service, e.g. GST, trademark…</span>
+                  ) : (
+                    <>
+                      Search
+                      <b className="truncate font-semibold text-brand">{typedPlaceholder}</b>
+                      <i className="h-[18px] w-0.5 shrink-0 animate-blink bg-brand not-italic" />
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+            {query && (
+              <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="grid size-7 shrink-0 place-items-center rounded-full bg-line text-mute hover:text-ink">
+                <X size={14} />
+              </button>
+            )}
+            <button type="submit" aria-label="Find a service" className={cn(btnBlue, "h-12 shrink-0 rounded-xl px-6 text-[14px] max-[560px]:size-12 max-[560px]:px-0")}>
+              <span className="max-[560px]:hidden">Find a service</span> <ArrowRight size={17} />
+            </button>
+          </form>
+
+          {notice && (
+            <p className="mt-3 text-[13.5px] font-bold text-brand" role="status">{notice}</p>
+          )}
+
+          {/* popular / matching services */}
+          <p className="mt-8 mb-3 text-[12px] font-black tracking-[.18em] text-brand/80">
+            {term.length >= 2 ? "MATCHING SERVICES" : "POPULAR SERVICES"}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2.5 max-[560px]:-mx-4 max-[560px]:flex-nowrap max-[560px]:justify-start max-[560px]:overflow-x-auto max-[560px]:px-4 max-[560px]:pb-2 max-[560px]:[scrollbar-width:none]">
             {(term.length >= 2
               ? results.map((r) => ({ label: r.title, href: `/services/${r.slug}`, hint: r.category }))
               : (showAllQuick ? quickServices : quickServices.slice(0, QUICK_FIRST)).map(([label, page]) => ({
@@ -565,61 +558,54 @@ export default function Page() {
                   href: page ? menuLinks.service(page) : "/#outsourcing",
                   hint: "",
                 }))
-            ).map((item, i) => (
-              <a
+            ).map((item) => (
+              <Link
                 key={item.href + item.label}
                 href={item.href}
                 title={item.hint || undefined}
-                className={cn(
-                  "rounded-lg px-4 py-2.5 text-[13.5px] font-semibold text-ink transition duration-200 max-[560px]:flex max-[560px]:items-center max-[560px]:justify-center max-[560px]:px-2.5 max-[560px]:text-center max-[560px]:text-[12.5px] max-[560px]:leading-tight hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(11,27,77,.1)] motion-reduce:transition-none",
-                  "border border-line bg-[#f6faff] hover:border-brand/40 hover:bg-white hover:text-brand",
-                )}
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-white py-2 pr-3 pl-4 text-[14px] font-semibold whitespace-nowrap text-ink shadow-[0_4px_12px_rgba(11,27,77,.04)] transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand hover:shadow-[0_10px_22px_rgba(2,72,169,.12)] motion-reduce:transition-none"
               >
                 {item.label}
-              </a>
+                <span className="grid size-6 place-items-center rounded-full bg-[#eaf3ff] text-brand transition group-hover:bg-brand group-hover:text-white">
+                  <ArrowUpRight size={13} />
+                </span>
+              </Link>
             ))}
             {term.length < 2 && (
               <button
                 type="button"
                 onClick={() => setShowAllQuick((v) => !v)}
                 aria-expanded={showAllQuick}
-                className="inline-flex items-center justify-center gap-1.5 max-[560px]:col-span-2 rounded-lg bg-ink px-4 py-2.5 text-[13px] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brand motion-reduce:transition-none"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-[14px] font-bold whitespace-nowrap text-white transition hover:-translate-y-0.5 hover:bg-[#01398a] motion-reduce:transition-none"
               >
-                {showAllQuick ? "Less" : `More (${quickServices.length - QUICK_FIRST})`}{" "}
-                <span aria-hidden="true">{showAllQuick ? "−" : "+"}</span>
+                {showAllQuick ? "Show less" : `+${quickServices.length - QUICK_FIRST} more`}
               </button>
             )}
             {term.length >= 2 && searching && results.length === 0 && (
-              <span className="py-2.5 text-[13px] text-mute">Searching…</span>
+              <span className="py-2 text-[14px] text-mute">Searching…</span>
             )}
             {term.length >= 2 && !searching && results.length === 0 && (
-              <span className="py-2.5 text-[13px] text-mute">
+              <span className="py-2 text-[14px] text-mute">
                 No matching page yet. Try another word or{" "}
-                <a href="/contact-us" className="font-bold text-brand hover:underline">
-                  ask an expert
-                </a>
-                .
+                <Link href={GET_IN_TOUCH} className="font-bold text-brand hover:underline">ask an expert</Link>.
               </span>
             )}
           </div>
 
-          {notice && (
-            <p className="mt-4 text-[13px] font-bold text-brand" role="status">
-              {notice}
-            </p>
-          )}
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-5 text-[13px] text-mute">
-            <span className="grid size-8 place-items-center rounded-full bg-sun text-ink">
-              <Sparkles size={15} />
-            </span>
-            Not sure where to start?
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1 py-2 font-bold text-brand hover:underline"
-            >
-              Talk to an expert <ArrowRight size={14} />
-            </a>
+          {/* expert prompt */}
+          <div className="mx-auto mt-8 flex max-w-[640px] items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 pl-5 text-left shadow-[0_10px_28px_rgba(11,27,77,.06)] max-[560px]:flex-col max-[560px]:items-stretch max-[560px]:text-center">
+            <div className="flex items-center gap-3 max-[560px]:flex-col">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#ff9a52,#FD6902)] text-white shadow-[0_6px_14px_rgba(253,105,2,.35)]">
+                <Sparkles size={18} />
+              </span>
+              <span>
+                <b className="block text-[15.5px] text-ink">Not sure where to start?</b>
+                <span className="text-[13.5px] text-mute">Tell us what you need. An expert replies within 24 hours.</span>
+              </span>
+            </div>
+            <Link href={GET_IN_TOUCH} className={cn(btnBlue, "shrink-0")}>
+              Talk to an expert <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
       </section>
@@ -628,7 +614,8 @@ export default function Page() {
         id="about"
         className={cn(
           wrap,
-          "grid grid-cols-[1fr_1.05fr] items-center gap-[72px] py-[110px] max-[1024px]:gap-12 max-[900px]:grid-cols-1 max-[560px]:py-16",
+          "grid grid-cols-[1fr_1.05fr] items-center gap-x-[72px] gap-y-10 max-[1024px]:gap-x-12 max-[900px]:grid-cols-1",
+          sectionY,
         )}
       >
         <div className="relative mx-auto min-h-[600px] w-full max-w-[600px] max-[900px]:min-h-[480px] max-[560px]:min-h-[380px]">
@@ -674,24 +661,40 @@ export default function Page() {
         </div>
 
         <div>
+          {/* Wording and colours exactly as laid out in the client doc (30.11.2026) */}
           <Eyebrow>ABOUT AEON CORPORATE</Eyebrow>
-          <h2 className="text-brand max-w-[560px] text-[clamp(30px,3.7vw,48px)] leading-[1.06] font-extrabold tracking-[-0.035em]">
-            Proactive Advice. Dedicated{" "}
-            <span className="text-sun">
-              Handholding.
+          <p className="text-[17px] leading-snug font-semibold text-ink/80">
+            Everything your business needs, all under One Roof.
+          </p>
+          <h2 className={cn("mt-3 text-brand max-w-[560px]", h2Class)}>
+            Proactive <span className="text-sun">Advisory</span>
+            <br />
+            <span className="pl-[1.2em] max-[560px]:pl-0">
+              Dedicated <span className="text-sun">Handholding</span>
             </span>
           </h2>
-          <p className="mt-5 max-w-[540px] text-[15px] leading-[1.75] text-mute">
-            Aeon Corporate is an AI and tech-enabled corporate and business
-            advisory platform. We provide proactive advisory and dedicated
-            handholding as a value integrator, for future-thinkers who are in it
-            for the long game, not just for now.
+          <p className="mt-5 text-[19px] leading-snug font-extrabold text-brand max-[560px]:text-[17px]">
+            We support, <span className="text-sun">as a Value Integrator</span>.
           </p>
-          <p className="mt-3 max-w-[540px] text-[15px] leading-[1.75] text-mute">
-            From corporate consultancy and regulatory compliance to business
-            registrations, outsourcing, fundraising and capital structuring, we
-            deliver solutions aligned with your strategic and long-term goals.
+          <p className="mt-1.5 text-[19px] leading-snug font-extrabold text-brand max-[560px]:text-[17px]">
+            For <span className="rounded bg-sun/15 px-1">Future-thinkers</span> who are in for the long game,{" "}
+            <span className="text-sun">not just for now.</span>
           </p>
+          <div className="mt-5 grid max-w-[560px] gap-3 text-[15px] leading-[1.75] text-mute">
+            <p>
+              Aeon Corporate is a tech-enabled Corporate and Business Advisory platform. We provide Proactive
+              advisory and dedicated handholding, as a <b className="font-bold text-sun">Value Integrator</b>, for
+              Future-thinkers who are in for the long game, <b className="font-bold text-sun">not just for now.</b>
+            </p>
+            <p>
+              We offer curated corporate and business advisory services and solutions that are tailored to meet
+              the unique needs of each client across various industries and sector. We guide and handhold our
+              clients by assisting with corporate consultancy on various day-to-day or complex issues, regulatory
+              compliance, business registrations/approvals, outsourcing, fundraising and capital structuring
+              support and more.
+            </p>
+            <p>We deliver effective solutions that are aligned with your strategic and long-term goals.</p>
+          </div>
 
           <div className="mt-7 grid gap-3">
             {[
@@ -714,9 +717,9 @@ export default function Page() {
               return (
                 <div
                   key={title as string}
-                  className="group flex items-center gap-4 rounded-lg border border-line bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_14px_30px_rgba(2,72,169,.1)] motion-reduce:transition-none"
+                  className="flex items-center gap-4 rounded-lg border border-line bg-white p-4"
                 >
-                  <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-[#eaf3ff] transition-transform duration-200 group-hover:scale-105">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-[#eaf3ff]">
                     <ColorIcon name={Icon as string} size={44} />
                   </span>
                   <div className="min-w-0">
@@ -725,117 +728,34 @@ export default function Page() {
                       {description as string}
                     </p>
                   </div>
-                  <ArrowUpRight
-                    size={18}
-                    className="ml-auto shrink-0 text-brand opacity-60 transition group-hover:opacity-100"
-                  />
                 </div>
               )
             })}
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a className={btnBlue} href="#services">
+            <Link className={btnBlue} href="#services">
               Explore our services <ArrowRight size={16} />
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              href={GET_IN_TOUCH}
               className="inline-flex items-center gap-1.5 py-2 text-[14px] font-bold text-brand hover:underline"
             >
-              Talk to an expert <ArrowRight size={15} />
-            </a>
+              Get in Touch <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
+
+        {/* "All Services Under One Roof" (client doc 30.11.2026), coded so it stays sharp and responsive */}
+        <ServicesRoof className="col-span-full" />
       </section>
 
 
-      <section id="services" className="bg-sky py-28 max-[560px]:py-20">
-        <div className={wrap}>
-          <SectionHeading
-            eyebrow="OUR EXPERTISE"
-            title="Everything Your Business Needs. All in One Place."
-            description="Explore a broad range of services designed to support every stage of your business journey."
-          />
-          <div className="mt-12 grid auto-rows-[minmax(200px,auto)] grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[560px]:mt-8 max-[560px]:flex max-[560px]:flex-col">
-            {serviceCards.map(
-              ({ icon, title, description, tone, className }, index) => {
-                const featured = index === 0
-                return (
-                  <article
-                    key={title}
-                    className={cn(
-                      "group relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-lg border border-line p-[26px] transition duration-[250ms] hover:-translate-y-[5px] hover:shadow-[0_18px_35px_rgba(2,72,169,.12)] motion-reduce:transition-none max-[560px]:min-h-[185px]",
-                      tones[tone].card,
-                      className,
-                    )}
-                  >
-                    {featured && (
-                      <>
-                        <div
-                          aria-hidden="true"
-                          className="absolute -top-16 -right-16 size-64 rounded-full border border-white/20"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute -top-4 -right-4 size-40 rounded-full border border-white/20"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute right-6 bottom-6 size-28 bg-[radial-gradient(circle,rgba(255,255,255,.55)_1.4px,transparent_2px)] [background-size:14px_14px]"
-                        />
-                      </>
-                    )}
-                    <div
-                      className={cn(
-                        "relative grid place-items-center rounded-lg",
-                        featured ? "size-[92px] rounded-xl" : "size-[64px]",
-                        "shadow-[0_8px_20px_rgba(11,27,77,.16)]",
-                        tones[tone].icon,
-                      )}
-                    >
-                      <ColorIcon name={icon} size={featured ? 66 : 48} />
-                    </div>
-                    <div className="relative">
-                      <h3
-                        className={cn(
-                          "mt-[22px] font-bold tracking-[-0.02em]",
-                          featured
-                            ? "text-[clamp(26px,3vw,36px)] leading-tight"
-                            : "text-xl leading-snug",
-                        )}
-                      >
-                        {title}
-                      </h3>
-                      <p
-                        className={cn(
-                          "mt-2.5 max-w-[400px] leading-[1.65] opacity-[.7]",
-                          featured ? "text-[15px]" : "text-[13px]",
-                        )}
-                      >
-                        {description}
-                      </p>
-                      <a
-                        href={cardHref(title)}
-                        className="mt-3 -mb-2 inline-flex items-center gap-[7px] py-2 text-[13px] font-extrabold"
-                      >
-                        Explore service{" "}
-                        <ArrowRight
-                          size={15}
-                          className="transition-transform duration-200 group-hover:translate-x-[3px]"
-                        />
-                      </a>
-                    </div>
-                  </article>
-                )
-              },
-            )}
-          </div>
-        </div>
-      </section>
+      <Expertise />
 
       <section
         id="approach"
-        className="relative overflow-hidden bg-pale py-[120px] max-[560px]:py-20"
+        className={cn("relative overflow-hidden bg-pale", sectionY)}
       >
         <div
           aria-hidden="true"
@@ -848,9 +768,9 @@ export default function Page() {
               title="Your Journey, Clearly Mapped Out."
               description="Plan • Protect • Grow. A seamless journey from your first interaction to continuous business support."
             />
-            <a className={btnBlue} href="#contact">
+            <Link className={btnBlue} href={GET_IN_TOUCH}>
               Talk to us <ArrowRight size={16} />
-            </a>
+            </Link>
           </div>
 
           <ProcessBoard
@@ -865,409 +785,67 @@ export default function Page() {
         </div>
       </section>
 
-      <section
-        id="explorer"
-        ref={explorerRef}
-        className="relative overflow-hidden bg-ink [background:radial-gradient(circle_at_80%_20%,rgba(2,72,169,.3),transparent_32%),radial-gradient(circle_at_8%_90%,rgba(255,190,11,.08),transparent_30%),#0b1b4d] py-[110px] text-white max-[560px]:py-16"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1.5px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)]"
-        />
-        <div className={cn(wrap, "relative")}>
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-            <SectionHeading
-              light
-              eyebrow="SERVICE EXPLORER"
-              title="One Destination for Your Business Requirements."
-              description="Browse our service categories and find a focused place to start."
-            />
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-[14px] font-bold text-white transition hover:border-sun hover:bg-sun hover:text-ink"
-            >
-              Not sure? Ask an expert <ArrowUpRight size={16} />
-            </a>
-          </div>
+      <ServiceExplorer />
 
-          <div
-            className="mt-12 grid grid-cols-[0.78fr_1.22fr] gap-8 max-[1024px]:grid-cols-[0.9fr_1.1fr] max-[900px]:grid-cols-1 max-[900px]:gap-6 max-[560px]:mt-8"
-            onMouseEnter={() => setExplorerPaused(true)}
-            onMouseLeave={() => setExplorerPaused(false)}
-          >
-            <div
-              ref={explorerTabsRef}
-              role="tablist"
-              aria-label="Service categories"
-              className={cn(
-                "flex flex-col gap-1.5 max-[900px]:snap-x max-[900px]:flex-row max-[900px]:overflow-x-auto max-[900px]:pb-3",
-                scrollbarThin,
-              )}
-            >
-              {categories.map((category, i) => {
-                const active = activeCategory === category
-                const categoryIcon = categoryIcons[i]
-                return (
-                  <button
-                    key={category}
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveCategory(category)}
-                    className={cn(
-                      "relative flex items-center gap-3.5 overflow-hidden rounded-lg px-4 py-3.5 text-left text-[15px] font-semibold transition-colors duration-300 max-[900px]:shrink-0 max-[900px]:snap-center max-[900px]:rounded-full max-[900px]:border max-[900px]:px-4 max-[900px]:py-2.5 max-[900px]:text-[14px] max-[900px]:whitespace-nowrap",
-                      active
-                        ? "text-white max-[900px]:border-transparent"
-                        : "text-white/60 hover:text-white max-[900px]:border-white/20",
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="explorer-active"
-                        className="absolute inset-0 rounded-[inherit] bg-brand shadow-[0_14px_30px_rgba(2,72,169,.4)]"
-                        transition={{
-                          type: "spring",
-                          stiffness: 340,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={cn(
-                        "relative grid size-10 shrink-0 place-items-center rounded-lg transition-colors duration-300 max-[900px]:hidden",
-                        "bg-white shadow-[0_4px_12px_rgba(0,0,0,.18)]",
-                      )}
-                    >
-                      <ColorIcon name={categoryIcon} size={34} />
-                    </span>
-                    <span className="relative flex-1">{category}</span>
-                    <ChevronRight
-                      size={16}
-                      className={cn(
-                        "relative transition-all duration-300 max-[900px]:hidden",
-                        active
-                          ? "translate-x-0 opacity-100"
-                          : "-translate-x-1 opacity-40",
-                      )}
-                    />
-                    {active && (
-                      <span
-                        key={`explorer-progress-${activeCategory}`}
-                        aria-hidden="true"
-                        onAnimationEnd={() =>
-                          setActiveCategory(
-                            categories[(i + 1) % categories.length],
-                          )
-                        }
-                        style={{
-                          animationDuration: "5s",
-                          animationPlayState:
-                            explorerPaused || !explorerVisible
-                              ? "paused"
-                              : "running",
-                        }}
-                        className="absolute inset-x-0 bottom-0 h-[3px] origin-left animate-progress bg-sun motion-reduce:animate-none"
-                      />
-                    )}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="relative min-h-[420px] rounded-xl border border-white/10 bg-white/[.04] p-6 backdrop-blur-sm max-[560px]:min-h-0 max-[560px]:rounded-lg max-[560px]:p-4">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeCategory}
-                  initial="hidden"
-                  animate="show"
-                  exit="exit"
-                  variants={{
-                    hidden: {},
-                    show: { transition: { staggerChildren: 0.07 } },
-                    exit: { transition: { staggerChildren: 0.03 } },
-                  }}
-                >
-                  <motion.div
-                    variants={{
-                      hidden: { opacity: 0, y: 14 },
-                      show: { opacity: 1, y: 0 },
-                      exit: { opacity: 0, y: -8 },
-                    }}
-                    transition={{ duration: 0.3 }}
-                    className="mb-5 flex flex-wrap items-center justify-between gap-3"
-                  >
-                    <h3 className="text-[22px] font-bold tracking-[-0.02em] max-[560px]:text-lg">
-                      {activeCategory}
-                    </h3>
-                    <span className="rounded-full bg-sun px-3 py-1 text-xs font-extrabold text-ink">
-                      {explorerServices[activeCategory].length} services
-                    </span>
-                  </motion.div>
-                  <div className="grid grid-cols-2 gap-3 max-[640px]:grid-cols-1">
-                    {explorerServices[activeCategory].map((item, i) => (
-                      <motion.a
-                        key={item.title}
-                        href={menuLinks.service(item.title)}
-                        variants={{
-                          hidden: { opacity: 0, y: 22, scale: 0.97 },
-                          show: { opacity: 1, y: 0, scale: 1 },
-                          exit: { opacity: 0, y: -10, scale: 0.98 },
-                        }}
-                        transition={{
-                          duration: 0.4,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="group relative flex min-h-[150px] flex-col justify-between overflow-hidden rounded-lg border border-white/[.12] bg-white/[.06] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand hover:bg-white/10 hover:shadow-[0_20px_40px_rgba(2,72,169,.25)] motion-reduce:transition-none max-[560px]:min-h-0 max-[560px]:gap-3"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="grid size-10 place-items-center rounded-lg bg-brand text-[13px] font-extrabold text-white">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span className="grid size-9 place-items-center rounded-full border border-white/20 text-sun transition group-hover:border-sun group-hover:bg-sun group-hover:text-ink">
-                            <ArrowUpRight size={16} />
-                          </span>
-                        </div>
-                        <div className="mt-5">
-                          <h4 className="text-[17px] leading-snug font-bold">
-                            {item.title}
-                          </h4>
-                          <p className="mt-1.5 text-[14px] leading-[1.6] text-white/60">
-                            {item.description}
-                          </p>
-                        </div>
-                      </motion.a>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-pale py-[100px] max-[560px]:py-16">
+      <section className={cn("bg-pale", sectionY)}>
         <div className={cn(wrap, "grid grid-cols-[1.15fr_1fr] gap-5 max-[900px]:grid-cols-1")}>
-          <article className="relative overflow-hidden rounded-lg bg-ink p-9 text-white max-[560px]:p-6">
-            <div aria-hidden="true" className="absolute -top-20 -right-20 size-64 rounded-full bg-brand/40 blur-3xl" />
+          {/* TODO(client): colour scheme of this card to be discussed and settled with Ritesh. */}
+          <article className="relative overflow-hidden rounded-lg bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] p-9 text-white max-[560px]:p-6">
+            <div aria-hidden="true" className="absolute -top-20 -right-20 size-64 rounded-full bg-white/10 blur-3xl" />
             <Eyebrow className="relative text-sun">FINANCE ADVISORY</Eyebrow>
-            <h2 className="relative max-w-[520px] text-[clamp(26px,3vw,38px)] leading-[1.1] font-extrabold tracking-[-0.03em]">
-              Capital advisory, from mandate to close.
+            <h2 className={cn("relative max-w-[520px]", h2Class)}>
+              <TwoTone text="Capital advisory, from mandate to closure" light />
             </h2>
-            <p className="relative mt-4 max-w-[560px] text-[15px] leading-[1.75] text-white/75">
-              End-to-end capital advisory for companies and financial institutions, from structuring the mandate to closing with the right lender, across banks, NBFCs and alternative credit.
+            <p className="relative mt-4 max-w-[560px] text-[15px] leading-[1.75] font-semibold text-white/85">
+              End-to-end capital advisory and transaction support for companies and MSME units with tailored financing strategies — from structuring the mandate to closing with the right lender, across banks, NBFCs and alternative credit.
             </p>
             <ul className="ae-list relative mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] font-semibold max-[560px]:grid-cols-1">
               {[
-                "Project Finance & Term Loan Structuring",
-                "Working Capital Solutions",
-                "Co-lending Arrangements",
-                "Asset Finance and Operational Lease",
-              ].map((s) => (
+                ["Project Finance & Term Loan Structuring", "Project Finance & Term Loans Structuring"],
+                ["Working Capital Solutions"],
+                ["Co-lending Arrangements"],
+                ["Asset Finance and Operational Lease"],
+              ].map(([s, page]) => (
                 <li key={s}>
-                  <a href={menuLinks.service(s)} className="hover:text-sun">{s}</a>
+                  <Link href={menuLinks.service(page ?? s)} className="hover:text-sun">{s}</Link>
                 </li>
               ))}
             </ul>
           </article>
           <article id="outsourcing" className="relative scroll-mt-28 overflow-hidden rounded-lg border border-line bg-white p-9 max-[560px]:p-6">
             <Eyebrow>OUTSOURCING TO INDIA</Eyebrow>
-            <h2 className="text-[clamp(26px,3vw,38px)] leading-[1.1] font-extrabold tracking-[-0.03em] text-brand">
+            <h2 className={cn("text-brand", h2Class)}>
               Operating outside India? <span className="text-sun">Work with us.</span>
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.75] text-mute">
-              If you are operating out of India and would like to assign or outsource any project or work to Aeon Corporate, share your details and brief requirements and our team will get in touch with you immediately. Even if you are not yet ready to outsource, you are always welcome to talk to us and find out more about outsourcing to India. Concerned about moving your project? Ask us about our transition management process.
-            </p>
-            <a className={cn(btnBlue, "mt-7")} href="/contact-us">
+            <div className="mt-4 grid gap-3 text-[15px] leading-[1.75] text-mute">
+              <p>
+                Whether you are looking to outsource a specific project, delegate ongoing business functions or
+                establish a long-term professional partnership in India, <b className="text-ink">Aeon Corporate</b> offers
+                a seamless gateway to experienced professionals and integrated business solutions.
+              </p>
+              <p>
+                Share your contact details and a brief outline of your requirements, our team will promptly connect
+                with you to explore an engagement tailored to your business objectives.
+              </p>
+              <p>
+                Even if you are at an exploratory stage, evaluating the merits of outsourcing to India or considering
+                a transition from your existing service providers, we welcome an initial, no-obligation conversation.
+                Our team will help you navigate your options with clarity, confidence and informed professional
+                guidance.
+              </p>
+              <p className="font-bold text-ink">Your business priorities. Our expertise. A partnership without borders.</p>
+            </div>
+            <Link className={cn(btnBlue, "mt-7")} href={GET_IN_TOUCH}>
               Share your requirement <ArrowRight size={16} />
-            </a>
+            </Link>
           </article>
         </div>
       </section>
 
-      <section
-        id="story"
-        className={cn(
-          wrap,
-          "grid grid-cols-[1fr_1.1fr] items-center gap-16 py-[110px] max-[1024px]:gap-10 max-[900px]:grid-cols-1 max-[560px]:py-16",
-        )}
-      >
-        <div className="max-[900px]:order-2">
-          <Eyebrow>ONLINE EASE, LOCAL REACH</Eyebrow>
-          <h2 className="text-brand text-[clamp(30px,3.9vw,50px)] leading-[1.06] font-extrabold tracking-[-0.035em]">
-            Technology with a{" "}
-            <span className="text-sun">
-              Personal
-            </span>{" "}
-            Touch.
-          </h2>
-          <p className="mt-5 max-w-[500px] text-[15px] leading-[1.75] text-mute">
-            We combine technology with a personalised human approach to deliver
-            business and professional services across India and select
-            international jurisdictions, backed by a network of independent
-            professionals in more than 15 cities and towns.
-          </p>
+      {/* Client doc 30.11.2026: "The Aeon Difference" back on Home, then "Online Ease, Local Reach" */}
+      <AeonDifference />
 
-          <ul className="mt-7 grid gap-3">
-            {[
-              [
-                "Presence across India",
-                "Delhi, Mumbai, Bangalore, Raipur and Dehradun.",
-              ],
-              [
-                "40+ professional experts",
-                "Our in-house team works with experienced independent professionals.",
-              ],
-              [
-                "Just a call away",
-                "Our team gets back to you promptly, within 24 hours.",
-              ],
-            ].map(([title, description]) => (
-              <li key={title} className="flex items-start gap-3.5">
-                <AeBullet className="mt-0.5 size-7" />
-                <span>
-                  <b className="block text-[15px]">{title}</b>
-                  <span className="mt-0.5 block text-[13px] leading-[1.6] text-mute">
-                    {description}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button className={btnBlue} onClick={() => setVideoOpen(true)}>
-              <Play size={15} fill="currentColor" /> Watch our process
-            </button>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 py-2 text-[14px] font-bold text-brand hover:underline"
-            >
-              Talk to an expert <ArrowRight size={15} />
-            </a>
-          </div>
-        </div>
-
-        <div className="relative max-[900px]:order-1">
-          <div
-            aria-hidden="true"
-            className="absolute -top-5 -right-5 size-40 bg-[radial-gradient(circle,rgba(2,72,169,.45)_1.6px,transparent_2.2px)] [background-size:16px_16px] max-[560px]:size-24"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-5 -left-5 size-44 rounded-xl bg-sun max-[560px]:size-28 max-[560px]:rounded-xl"
-          />
-          <div className="relative min-h-[460px] overflow-hidden rounded-xl shadow-[0_30px_70px_rgba(11,27,77,.2)] max-[900px]:min-h-[380px] max-[560px]:min-h-[300px]">
-            <Image
-              src="/photos/team-meeting.jpg"
-              alt="A team of professionals working together around a laptop"
-
-              className="absolute inset-0 size-full object-cover"
-              width={1400}
-              height={932}
-              sizes="(max-width: 900px) 100vw, 640px"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(11,27,77,.55))]" />
-            <button
-              onClick={() => setVideoOpen(true)}
-              aria-label="Open brand story"
-              className="group absolute top-1/2 left-1/2 grid size-[84px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-brand shadow-[0_0_0_12px_rgba(255,255,255,.22)] transition duration-300 hover:scale-110 max-[560px]:size-16"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 animate-ping rounded-full bg-white/60 motion-reduce:animate-none"
-              />
-              <Play
-                size={26}
-                fill="currentColor"
-                className="relative ml-1 transition-transform group-hover:scale-110"
-              />
-            </button>
-            <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-[13px] font-bold whitespace-nowrap text-white backdrop-blur-md">
-              Watch our process
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className={cn(
-          wrap,
-          "grid grid-cols-[0.8fr_1.2fr] gap-16 pb-[120px] max-[1024px]:gap-10 max-[900px]:grid-cols-1 max-[560px]:pb-20",
-        )}
-      >
-        <div className="self-start min-[901px]:sticky min-[901px]:top-28">
-          <Eyebrow>THE AEON DIFFERENCE</Eyebrow>
-          <h2 className="text-brand text-[clamp(30px,3.7vw,48px)] leading-[1.06] font-extrabold tracking-[-0.035em]">
-            Beyond Advice.{" "}
-            <span className="text-sun">
-              Building Business Confidence.
-            </span>
-          </h2>
-          <p className="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-mute">
-            Exceptional advisory goes beyond providing answers. It is about
-            creating clarity, enabling informed decisions and delivering
-            meaningful outcomes. With Aeon, you gain more than an advisor: a
-            partner invested in your progress.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a className={btnBlue} href="#contact">
-              Request a consultation <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 max-[560px]:grid-cols-1">
-          {features.map(([title, description], i) => {
-            const featureIcon = featureIcons[i]
-            const tone = featureTones[i]
-            return (
-              <motion.article
-                key={title}
-                className={cn(
-                  "group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-xl border p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_44px_rgba(11,27,77,.14)] motion-reduce:transition-none",
-                  tone.card,
-                  i === features.length - 1 &&
-                    "col-span-2 max-[560px]:col-span-1",
-                )}
-                initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: (i % 2) * 0.12 }}
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute -top-3 right-4 text-[88px] leading-none font-black tracking-[-0.06em]",
-                    tone.number,
-                  )}
-                >
-                  0{i + 1}
-                </span>
-                <span
-                  className={cn(
-                    "relative grid size-16 place-items-center rounded-lg",
-                    tone.icon,
-                  )}
-                >
-                  <ColorIcon name={featureIcon} size={46} />
-                </span>
-                <div className="relative mt-8">
-                  <h3 className="text-[19px] leading-[1.2] font-bold tracking-[-0.02em]">
-                    {title}
-                  </h3>
-                  <p
-                    className={cn(
-                      "mt-2 max-w-[420px] text-[13px] leading-[1.65]",
-                      tone.text,
-                    )}
-                  >
-                    {description}
-                  </p>
-                </div>
-              </motion.article>
-            )
-          })}
-        </div>
-      </section>
+      <OnlineEase />
 
       <section className="relative overflow-hidden border-y border-line bg-[linear-gradient(180deg,#f2f8ff,#ffffff_55%,#f2f8ff)] py-16 max-[560px]:py-12">
         <div
@@ -1321,7 +899,7 @@ export default function Page() {
       <section
         id="testimonials"
         ref={testimonialRef}
-        className={cn(wrap, "py-[110px] max-[560px]:py-20")}
+        className={cn(wrap, sectionY)}
       >
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <SectionHeading
@@ -1330,7 +908,6 @@ export default function Page() {
             description="Sample reviews shown for presentation until verified customer feedback is supplied."
           />
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-[#f2f8ff] px-4 py-2 text-xs font-bold text-mute">
-            <i className="size-2 rounded-full bg-sun ring-2 ring-[#e6bd00]/40" />
             Sample content for presentation
           </span>
         </div>
@@ -1477,7 +1054,7 @@ export default function Page() {
 
       <section
         id="contact"
-        className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-[87px] text-white"
+        className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-14 text-white max-[560px]:py-10"
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:21px_21px] opacity-[.33] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
         <div
@@ -1488,23 +1065,24 @@ export default function Page() {
         >
           <div>
             <Eyebrow className="text-sun">
-              YOUR NEXT MILESTONE STARTS HERE
+              {/* TODO(client): final entity/brand name to be confirmed */}
+              FREE FIRST CONSULTATION
             </Eyebrow>
             <h2 className="max-w-[700px] text-[clamp(38px,5vw,68px)] leading-[.96] font-bold tracking-[-0.04em] text-white max-[560px]:text-[44px]">
-              Ready for Your Next Business Milestone?
+              <TwoTone text="One call. A clear plan for your next step." light />
             </h2>
             <p className="mt-[17px] text-[13px] text-white/[.72]">
-              Tell us what you need and discover the right next steps for your
-              business.
+              Share your requirement and an Aeon expert will call you back within
+              24 hours with the scope, documents and timeline. No obligation.
             </p>
           </div>
           <div className="flex min-w-[205px] flex-col items-stretch gap-[9px] max-[900px]:w-full max-[900px]:flex-row max-[560px]:flex-col">
-            <a className={btnYellow} href="mailto:support@aeoncorporate.com">
-              Request a consultation <ArrowRight size={16} />
-            </a>
-            <a className={btnWhite} href="#services">
+            <Link className={btnYellow} href={GET_IN_TOUCH}>
+              Get in Touch <ArrowRight size={16} />
+            </Link>
+            <Link className={btnWhite} href="#services">
               Explore services
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -1534,13 +1112,13 @@ export default function Page() {
               team to see how a structured, business-focused process can help
               you move forward.
             </p>
-            <a
+            <Link
               className={btnBlue}
-              href="#contact"
+              href={GET_IN_TOUCH}
               onClick={() => setVideoOpen(false)}
             >
               Start a conversation <ArrowRight size={15} />
-            </a>
+            </Link>
           </div>
         </div>
       )}

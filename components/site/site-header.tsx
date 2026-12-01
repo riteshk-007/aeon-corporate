@@ -21,8 +21,9 @@ import {
   btnBlue,
   btnOutline,
 } from "@/components/site/ui"
-import { companyLinks } from "@/lib/site-data"
-import { TopBar } from "@/components/site/top-bar"
+import { GET_IN_TOUCH, companyLinks } from "@/lib/site-data"
+import { MobileContacts, TopBar } from "@/components/site/top-bar"
+import { catSlug } from "@/lib/categories"
 import type { MenuTop } from "@/lib/menu"
 
 const companyIcons: Record<string, string> = {
@@ -32,6 +33,22 @@ const companyIcons: Record<string, string> = {
   Career: "briefcase",
   "Client Reviews": "approved",
   "Contact Us": "mail",
+}
+
+/**
+ * Small menus (one group, or a few groups with few links, like "More") open as a short list under the
+ * item instead of the wide panel. Groups show as an item with their links indented below it.
+ */
+function isCompact(categories: MenuTop["categories"]) {
+  if (categories.length === 1) return true
+  return categories.length > 1 && categories.reduce((n, c) => n + c.links.length, 0) <= 10
+}
+function compactItems(categories: MenuTop["categories"]) {
+  if (categories.length === 1) return categories[0].links.map((l) => ({ ...l, sub: false }))
+  return categories.flatMap((c) => [
+    { label: c.label, href: c.href || c.links[0]?.href || "", sub: false },
+    ...c.links.map((l) => ({ ...l, sub: true })),
+  ])
 }
 
 export function SiteHeader({ menu }: { menu: MenuTop[] }) {
@@ -95,7 +112,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
     setPanelOpen(false)
   }, [pathname])
 
-  const openTop = menu.find((m) => m.label === openNav && m.categories.length > 1)
+  const openTop = menu.find((m) => m.label === openNav && m.categories.length > 1 && !isCompact(m.categories))
   // The menu that owns the page you are on (a service page belongs to the menu that lists it).
   const activeTop = menu.find(
     (m) => m.href === pathname || m.categories.some((c) => c.href === pathname || c.links.some((l) => l.href === pathname)),
@@ -135,7 +152,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
             </Link>
             {menu.map(({ label, href, categories }, mi) => {
               const plain = categories.length === 0
-              const small = categories.length === 1
+              const small = isCompact(categories)
               return plain ? (
                 <Link
                   key={label}
@@ -191,16 +208,18 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                     )}
                   >
                     <ul className="overflow-hidden rounded-lg border border-line bg-white p-2 shadow-[0_24px_60px_rgba(11,27,77,.18)]">
-                      {categories[0].links.map((l, i) => (
+                      {compactItems(categories).map((l, i) => (
                         <li key={l.label + i}>
                           <Link
                             href={l.href || "/contact-us"}
                             onClick={closeNow}
                             className={cn(
-                              "block rounded-md px-3.5 py-2.5 text-[14px] font-semibold text-ink/85 transition-colors hover:bg-pale hover:text-brand",
+                              "flex items-center gap-2.5 rounded-lg px-3.5 text-[14px] transition-colors hover:bg-pale hover:text-brand",
+                              l.sub ? "ml-2 py-1.5 pl-4 text-[13.5px] font-medium text-ink/65" : cn("py-2.5 font-bold text-ink/90", i > 0 && "mt-1"),
                               l.href === pathname && "bg-pale text-brand",
                             )}
                           >
+                            {l.sub && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-sun" />}
                             {l.label}
                           </Link>
                         </li>
@@ -212,7 +231,8 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
               )
             })}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-[360px]:gap-1">
+            <MobileContacts />
             <button
               className="hidden size-10 items-center justify-center rounded-md border border-line bg-white max-[1024px]:flex"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -280,6 +300,10 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                                 <Link href={cat.href} onClick={closeNow} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-[13px] font-bold text-white transition hover:bg-[#01398a]">
                                   View overview <ArrowRight size={14} />
                                 </Link>
+                              ) : cat.links.length > 0 ? (
+                                <Link href={`/categories/${catSlug(cat.label)}`} onClick={closeNow} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-[13px] font-bold text-white transition hover:bg-[#01398a]">
+                                  View all {cat.links.length} <ArrowRight size={14} />
+                                </Link>
                               ) : (
                                 <span className="shrink-0 text-[12px] font-bold text-mute">{cat.links.length} services</span>
                               )}
@@ -311,7 +335,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                     </div>
                     <div className="col-span-2 flex items-center justify-between gap-4 border-t border-line bg-[#fbfdff] px-6 py-3 text-[13px]">
                       <span className="text-mute">Not sure which service you need? Our team replies within 24 hours.</span>
-                      <Link href="/contact-us" onClick={closeNow} className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">
+                      <Link href={GET_IN_TOUCH} onClick={closeNow} className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">
                         Talk to an expert <ArrowRight size={14} />
                       </Link>
                     </div>
@@ -373,19 +397,22 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                       {label}
                       <ChevronRight size={18} className="text-mute" />
                     </Link>
-                  ) : categories.length === 1 ? (
+                  ) : isCompact(categories) ? (
                     <details key={label} className="group border-b border-line">
                       <summary className="flex cursor-pointer list-none items-center gap-3 px-2 py-4 text-[15px] font-bold [&::-webkit-details-marker]:hidden">
                         <span className="flex-1">{label}</span>
                         <ChevronDown size={18} className="shrink-0 text-mute transition-transform duration-200 group-open:rotate-180" />
                       </summary>
                       <div className="grid pb-3 pl-3">
-                        {categories[0].links.map((l, li) => (
+                        {compactItems(categories).map((l, li) => (
                           <Link
                             key={l.label + li}
                             href={l.href || "/contact-us"}
                             onClick={() => setMenuOpen(false)}
-                            className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-mute hover:bg-[#f6faff] hover:text-brand"
+                            className={cn(
+                              "rounded-lg px-3 text-[14px] text-mute hover:bg-[#f6faff] hover:text-brand",
+                              l.sub ? "ml-3 py-2 pl-4 text-[13.5px] before:mr-2 before:inline-block before:size-1.5 before:rounded-full before:bg-sun before:align-middle" : "py-2.5 font-semibold",
+                            )}
                           >
                             {l.label}
                           </Link>
@@ -440,7 +467,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                 </div>
                 <Link
                   className={cn(btnBlue, "mt-2")}
-                  href="/#contact"
+                  href={GET_IN_TOUCH}
                   onClick={() => setMenuOpen(false)}
                 >
                   Get consultation <ArrowRight size={15} />
@@ -533,7 +560,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                       <Mail size={18} className="text-brand" /> Email
                     </Link>
                     <Link
-                      href="/contact-us"
+                      href={GET_IN_TOUCH}
                       className="flex flex-col items-center gap-1.5 rounded-lg bg-[#eaf3ff] px-2 py-3.5 text-[12px] font-bold hover:bg-[#dcebff]"
                     >
                       <MessageCircle size={18} className="text-brand" />{" "}
@@ -541,7 +568,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                     </Link>
                   </div>
                   <Link
-                    href="/#contact"
+                    href={GET_IN_TOUCH}
                     onClick={() => setPanelOpen(false)}
                     className={cn(btnBlue, "mt-3 w-full")}
                   >

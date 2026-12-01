@@ -41,7 +41,7 @@ export function ProcessBoard({ steps }: { steps: ProcessStep[] }) {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
             className={cn(
-              "relative z-10 w-[min(500px,calc(100%-24px))] min-[901px]:w-[46%] min-[901px]:-mt-14 first:mt-0",
+              "relative z-10 w-[min(500px,calc(100%-24px))] min-[901px]:w-[46%] min-[901px]:-mt-14 first-of-type:mt-0",
               right ? "self-end" : "self-start",
             )}
           >

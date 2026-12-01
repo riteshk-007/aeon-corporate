@@ -48,7 +48,7 @@ function blocks(ls0: Ln[]) {
     const label = /^[-•–]\s*(.+)$/.exec(t)
     const body = label ? label[1] : t
     const kv = /^([^:.]{3,80}):\s+(.+)$/.exec(body)
-    if ((/^Heading[45]$/.test(st) || (st.startsWith("Heading") && /^[A-Z].s/.test(t))) && t.length < 140) { flush(); listMode = false; group = true; out += `<h4>${esc(unnum(t).replace(/^[A-Z]\.\s+/, ""))}</h4>`; continue }
+    if ((/^Heading[45]$/.test(st) || (st.startsWith("Heading") && /^[A-Z]\.\s/.test(t))) && t.length < 140) { flush(); listMode = false; group = true; out += `<h4>${esc(unnum(t).replace(/^[A-Z]\.\s+/, ""))}</h4>`; continue }
     if (st.startsWith("Heading") && t.length < 140) { flush(); listMode = false; group = false; out += `<h3>${esc(t)}</h3>`; continue }
     if (isNum(t) && t.length <= 110) { flush(); listMode = false; group = true; out += `<h4>${esc(unnum(t))}</h4>`; continue }
     if (t.endsWith(":") && t.length < 120) { flush(); out += `<p><strong>${esc(t)}</strong></p>`; listMode = true; continue }
@@ -107,6 +107,31 @@ function dropButtonLine(ls: Ln[]) {
   return last && prev && last.t.length <= 60 && !/[.!?]$/.test(last.t) && prev.t.length > 40 ? c.slice(0, -1) : c
 }
 
+/** In some pages the section sub-heading has no Word heading style: treat a short first line as the heading. */
+function headFirst(ls: Ln[]): Ln[] {
+  const c = ls.filter((l) => l.t)
+  if (!c.length) return ls
+  const f = c[0]
+  if (!f.st.startsWith("Heading") && f.t.length <= 120 && !f.t.endsWith(":") && !/^(\d{1,2}\s*[.)|]|step\s*\d)/i.test(f.t)) {
+    return [{ ...f, st: "Heading3" }, ...c.slice(1)]
+  }
+  return ls
+}
+
+/** Call to action as written in the doc: optional caps eyebrow, heading, short tagline, paragraphs. */
+function ctaHtml(ls: Ln[]) {
+  const c = dropButtonLine(ls)
+  if (!c.length) return ""
+  const out: string[] = []
+  let i = 0
+  const caps = (t: string) => /[A-Z]/.test(t) && t === t.toUpperCase() && t.length <= 80
+  if (caps(c[0].t) && c.length > 1) out.push(`<h4>${esc(c[i++].t)}</h4>`)
+  if (c[i]) out.push(`<h3>${esc(c[i++].t)}</h3>`)
+  if (c[i] && c[i].t.length <= 110 && c.length - i > 1) out.push(`<p><strong>${esc(c[i++].t)}</strong></p>`)
+  for (; i < c.length; i++) out.push(`<p>${esc(c[i].t)}</p>`)
+  return out.join("")
+}
+
 function faqs(ls0: Ln[]) {
   const out: { q: string; a: string }[] = []
   for (const { t } of clean(ls0)) {
@@ -157,11 +182,11 @@ async function main() {
     void rest
     const secList: { key: string; html: string; title?: string }[] = [
       { key: "hero", title: btnsOf(s.hero ?? []) || undefined, html: `<p>${esc(headline)}</p>${tagline ? `<p>${esc(tagline)}</p>` : ""}` },
-      { key: "overview", html: blocks(s.overview ?? []) },
-      { key: "services", html: pairCount(s.services ?? []) >= 3 && !(s.services ?? []).some((l) => /^Heading[45]$/.test(l.st)) ? steps(s.services ?? [], "ul") : blocks(s.services ?? []) },
-      { key: "process", html: steps(s.how ?? [], "ol") },
-      { key: "why-us", html: steps(s.why ?? [], "ul") },
-      { key: "cta", title: btnsOf(s.cta ?? []) || undefined, html: blocks(dropButtonLine(s.cta ?? [])) },
+      { key: "overview", html: blocks(headFirst(s.overview ?? [])) },
+      { key: "services", html: pairCount(s.services ?? []) >= 3 && !(s.services ?? []).some((l) => /^Heading[45]$/.test(l.st)) ? steps(headFirst(s.services ?? []), "ul") : blocks(headFirst(s.services ?? [])) },
+      { key: "process", html: steps(headFirst(s.how ?? []), "ol") },
+      { key: "why-us", html: steps(headFirst(s.why ?? []), "ul") },
+      { key: "cta", title: btnsOf(s.cta ?? []) || undefined, html: ctaHtml(s.cta ?? []) },
     ].filter((x) => x.html && !x.html.includes("<p></p>"))
     const labels = [...(secList.find((x) => x.key === "services")?.html.matchAll(/<li><strong>([^<:]{3,60}):/g) ?? [])].map((m) => m[1].replace(/&amp;/g, "&"))
     const heads = [...(secList.find((x) => x.key === "services")?.html.matchAll(/<h4>([^<]{3,60})<\/h4>/g) ?? [])].map((m) => m[1].replace(/&amp;/g, "&"))

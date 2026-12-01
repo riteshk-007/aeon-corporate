@@ -6,7 +6,7 @@ export type NavItem = {
   /** one short line under the label, so a new admin knows what the page is for */
   hint: string
   /** lucide icon name, resolved in the (client) shell */
-  icon: "dashboard" | "navigation" | "careers" | "enquiries" | "users" | "roles" | "audit"
+  icon: "dashboard" | "navigation" | "careers" | "media" | "enquiries" | "newsletter" | "users" | "roles" | "audit"
   module: ModuleKey
 }
 
@@ -40,6 +40,13 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         icon: "careers",
         module: "careers",
       },
+      {
+        href: "/admin/media",
+        label: "Media",
+        hint: "Photos on the Media page",
+        icon: "media",
+        module: "media",
+      },
     ],
   },
   {
@@ -51,6 +58,13 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         hint: "Messages from the website forms",
         icon: "enquiries",
         module: "enquiries",
+      },
+      {
+        href: "/admin/newsletter",
+        label: "Newsletter",
+        hint: "Aeon Express subscribers",
+        icon: "newsletter",
+        module: "newsletter",
       },
     ],
   },

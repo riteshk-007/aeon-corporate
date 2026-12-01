@@ -14,7 +14,8 @@ import { SectionNav } from "@/components/site/section-nav"
 import { StepsDialog } from "@/components/site/steps-dialog"
 import { splitGroups, splitList } from "@/lib/section-items"
 import { BarChart3, Clock, FileText, Globe2, Handshake, Landmark, Scale, Search, SlidersHorizontal, Sparkles, Users, Zap, type LucideIcon } from "lucide-react"
-import { ColorIcon, Eyebrow, btnBlue, btnYellow } from "@/components/site/ui"
+import { ColorIcon, Eyebrow, btnBlue, btnOutline, btnYellow } from "@/components/site/ui"
+import { GET_IN_TOUCH } from "@/lib/site-data"
 import { RichContent } from "@/components/editor/rich-content"
 import { SITE_URL, breadcrumbLd, pageMetadata } from "@/lib/seo"
 import { autoSeoDescription, autoSeoTitle } from "@/lib/seo-auto"
@@ -161,15 +162,57 @@ function Chips({ items }: { items: { title: string }[] }) {
   )
 }
 
+/** "Why Aeon": numbered points with icons next to an image (client to supply per-service images). */
+function WhyAeon({ items, image }: { items: { title: string; text: string }[]; image: string }) {
+  const icons = pickIcons(items.map((x) => x.title))
+  return (
+    <div className="mt-5 grid grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] items-stretch gap-5 max-[900px]:grid-cols-1">
+      <ol className="grid gap-3">
+        {items.map((it, i) => {
+          const Icon = icons[i]
+          return (
+            <li key={it.title + i} className="grid grid-cols-[auto_1fr] items-start gap-4 rounded-xl border border-line bg-white p-4">
+              <span className="relative grid size-12 place-items-center rounded-xl bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] text-white">
+                <Icon size={22} strokeWidth={1.8} />
+                <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-sun text-[11px] font-black text-white">{String(i + 1).padStart(2, "0")}</span>
+              </span>
+              <div className="min-w-0">
+                <b className="block text-[15.5px] leading-snug text-brand [overflow-wrap:anywhere]">{it.title}</b>
+                {it.text && <p className="mt-1 text-[13.5px] leading-[1.65] text-mute">{it.text}</p>}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image} alt="" loading="lazy" className="h-full max-h-[520px] min-h-[260px] w-full rounded-xl border border-line object-cover max-[900px]:max-h-[280px]" />
+    </div>
+  )
+}
+
+const cn = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ")
+
 function Flow({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <ol className="mt-6 grid gap-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 min-[1025px]:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" style={{ "--n": Math.min(items.length, 5) } as React.CSSProperties}>
+    // 3 steps per row on desktop, 2 on tablets, 1 on phones (all service pages).
+    <ol className="mt-6 grid grid-cols-3 gap-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1">
       {items.map((it, i) => (
-        <li key={it.title + i} className="relative rounded-xl border border-line bg-white p-4 pt-6 shadow-[0_8px_22px_rgba(11,27,77,.05)]">
-          <span className="absolute -top-3.5 left-4 grid size-8 place-items-center rounded-full bg-[linear-gradient(135deg,#0248A9,#FD6902)] text-[13px] font-black text-white shadow-[0_6px_14px_rgba(2,72,169,.3)]">{i + 1}</span>
-          {i < items.length - 1 && <span aria-hidden="true" className="absolute top-0 -right-[17px] z-10 hidden h-px w-[17px] translate-y-0 bg-transparent min-[1025px]:block" />}
-          <b className="block text-[14.5px] leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</b>
-          {it.text && <p className="mt-1.5 text-[13px] leading-[1.6] text-mute">{it.text}</p>}
+        <li
+          key={it.title + i}
+          className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white p-5 shadow-[0_8px_22px_rgba(11,27,77,.05)] transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_16px_34px_rgba(2,72,169,.12)]"
+        >
+          <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-1", i % 2 ? "bg-sun" : "bg-brand")} />
+          <span aria-hidden="true" className="absolute -top-2 right-3 text-[64px] leading-none font-black text-brand/[.06]">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div className="relative flex items-center gap-3">
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-full text-[15px] font-black text-white shadow-[0_6px_14px_rgba(11,27,77,.18)]", i % 2 ? "bg-sun" : "bg-brand")}>
+              {i + 1}
+            </span>
+            <span className="text-[11px] font-black tracking-[.16em] text-brand/70">STEP {String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <b className="relative mt-3 block text-[16px] leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</b>
+          {it.text && <p className="relative mt-1.5 text-[13.5px] leading-[1.65] text-mute">{it.text}</p>}
         </li>
       ))}
     </ol>
@@ -183,7 +226,7 @@ function Cta({ title }: { title: string }) {
         <b className="block text-[18px] tracking-[-0.02em]">{title}</b>
         <p className="mt-1 text-[13px] text-white/70">Share a few details and our team will get back to you.</p>
       </div>
-      <Link href="#enquire" className={btnYellow}>
+      <Link href={GET_IN_TOUCH} className={btnYellow}>
         Request a call back <ArrowRight size={15} />
       </Link>
     </div>
@@ -203,15 +246,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const url = `${SITE_URL}/services/${s.slug}`
   const heroBtns = (all.find((x) => x.key === "hero")?.title ?? "").split("|").map((x) => x.trim()).filter(Boolean)
   const ctaBtns = (all.find((x) => x.key === "cta")?.title ?? "").split("|").map((x) => x.trim()).filter(Boolean)
-  const sectionsHaveCards = sections.some((x) => x.key === "services")
 
   // Path shown above the title: Home > menu > category > service (from the admin-edited menu).
   const menu = await getMenu()
   const here = `/services/${s.slug}`
   let trail: { label: string; href: string }[] = []
+  let groupLinks: { label: string; href: string }[] = []
   for (const t of menu) {
     const c = t.categories.find((x) => x.links.some((l) => l.href === here))
     if (c) {
+      groupLinks = c.links.filter((l) => l.href !== here && l.href.startsWith("/services/"))
       trail = [
         { label: t.label, href: t.href || t.categories[0]?.links[0]?.href || "/" },
         { label: c.label, href: c.href || c.links[0]?.href || "/" },
@@ -220,10 +264,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     }
   }
 
-  const visual = VISUAL(trail[1]?.label ?? "", trail[0]?.label ?? "", s.category)
+  const visual = trail.length ? VISUAL(trail[1]?.label ?? "", trail[0]?.label ?? "", "") : VISUAL("", "", s.category)
+  const groupLabel = trail[1]?.label || s.category
 
-  let similar: { slug: string; title: string }[] = []
-  try {
+  let similar: { slug: string; title: string }[] = groupLinks.map((l) => ({ slug: l.href.replace("/services/", ""), title: l.label }))
+  if (!similar.length) try {
     similar = await db.service.findMany({
       where: { isPublished: true, category: s.category, NOT: { id: s.id } },
       select: { slug: true, title: true },
@@ -273,9 +318,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top: title + what is included, with the enquiry form beside it */}
-        <header className="relative grid grid-cols-[minmax(0,1fr)_500px] items-center gap-8 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#eaf3ff,#cfe5ff_60%,#dcebff)] p-6 max-[1100px]:grid-cols-[minmax(0,1fr)] max-[900px]:p-6 max-[560px]:rounded-xl max-[560px]:p-5">
+        <header className="relative grid grid-cols-[minmax(0,1fr)_400px] items-center gap-8 overflow-hidden rounded-xl bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_50%,#f6efe0_100%)] p-8 max-[1024px]:grid-cols-[minmax(0,1fr)] max-[560px]:p-5">
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-white/50 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 size-72 rounded-full bg-sun/25 blur-3xl" />
           <div className="relative min-w-0">
             <nav aria-label="Breadcrumb" className="mb-3 flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-[12.5px] font-semibold text-mute">
               <Link href="/" className="hover:text-brand">Home</Link>
@@ -288,74 +332,37 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
               <span className="min-w-0 truncate text-brand" aria-current="page">{s.title}</span>
             </nav>
-            <div className="flex items-center gap-3">
-              {s.icon && (
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white text-brand shadow-[0_8px_20px_rgba(11,27,77,.12)] ring-1 ring-line">
-                  {(() => { const PageIcon = iconFor(s.icon); return <PageIcon size={22} /> })()}
-                </span>
-              )}
-              {s.category && <Eyebrow className="mb-0">{s.category.toUpperCase()}</Eyebrow>}
-            </div>
-            <h1 className="mt-3 text-[clamp(26px,3.2vw,40px)] leading-[1.08] font-extrabold tracking-[-0.04em] [overflow-wrap:anywhere] text-brand">{s.title}</h1>
-            {heroLines[0] && <p className="mt-3 text-[clamp(17px,1.7vw,21px)] leading-snug font-extrabold tracking-[-0.02em] text-sun [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[0] }} />}
+            {/* Client asked to remove the icon and group label above the title (all service pages). */}
+            <h1 className="text-[clamp(26px,3.2vw,40px)] leading-[1.08] font-extrabold tracking-[-0.04em] [overflow-wrap:anywhere] text-brand">{s.title}</h1>
+            {heroLines[0] && <p className="mt-3 text-[clamp(18px,1.9vw,24px)] leading-snug font-extrabold tracking-[-0.02em] text-sun [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[0] }} />}
+            {heroLines[1] && <p className="mt-1.5 text-[clamp(15px,1.3vw,17px)] leading-snug font-bold text-ink/80 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[1] }} />}
             {s.summary && <p className="mt-3 line-clamp-4 text-[15px] leading-[1.65] text-mute max-[560px]:line-clamp-6">{s.summary}</p>}
-            {s.highlights.length > 0 && (
-              <ul className="mt-5 grid grid-cols-2 gap-2.5 max-[640px]:grid-cols-1">
-                {s.highlights.slice(0, 4).map((h, i) => (
-                  <li key={h} className="flex items-center gap-3 rounded-lg bg-white/85 p-2.5 pr-3 text-[13.5px] leading-[1.35] font-bold text-ink/90 shadow-[0_6px_18px_rgba(11,27,77,.05)] ring-1 ring-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <ColorIcon name={includedIcon(h, i)} size={40} />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            )}
             <div className="mt-5 flex flex-wrap gap-3 max-[560px]:grid max-[560px]:grid-cols-1">
-              <Link href="#enquire" className={`${btnBlue} max-[560px]:w-full`}>
+              <Link href={GET_IN_TOUCH} className={`${btnBlue} max-[560px]:w-full`}>
                 {heroBtns[0] ?? "Schedule a call"} <ArrowRight size={16} />
               </Link>
-              {processHtml && <StepsDialog title={s.title} html={processHtml} className="max-[560px]:w-full" />}
+              <Link href={GET_IN_TOUCH} className={`${btnOutline} max-[560px]:w-full`}>{heroBtns[1] ?? "Speak to an expert"}</Link>
             </div>
           </div>
-
-          <aside id="enquire" className="relative scroll-mt-28 overflow-hidden rounded-xl border border-white bg-white shadow-[0_22px_54px_rgba(11,27,77,.16)]">
-            <div className="relative flex items-center gap-3 bg-[linear-gradient(135deg,#0248A9,#0a44b8)] px-5 py-3.5 text-white">
-              <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
-              <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <ColorIcon name="svc-support" size={30} />
-              </span>
-              <div className="min-w-0">
-                <b className="block text-[17px] leading-tight tracking-[-0.02em]">Get free expert consultation</b>
-                <p className="mt-0.5 truncate text-[12.5px] text-white/80">About {s.title}</p>
-              </div>
-            </div>
-            <div className="p-5 max-[560px]:p-4">
-            <LeadForm
-              fields={fields}
-              kind="contact"
-              extra={{ service: s.title }}
-              className="gap-3"
-              submitLabel="Get started"
-              successTitle="Thanks, we got your request"
-              successText="Our team will contact you shortly."
-            />
-            </div>
-          </aside>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={s.heroImageUrl || `/photos/svc/${visual}.jpg`} alt="" className="relative aspect-[4/3] w-full rounded-xl border-4 border-white object-cover shadow-[0_22px_54px_rgba(11,27,77,.16)] max-[1024px]:hidden" />
         </header>
 
-        <ol className="mt-6 grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
-          {how.map(({ icon: HI, title, text }, i) => (
-            <li key={title} className="flex items-start gap-3 rounded-lg border border-line bg-white p-4 shadow-[0_8px_24px_rgba(11,27,77,.04)]">
-              <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-pale text-brand"><HI size={22} /></span>
-              <div className="min-w-0">
-                <span className="text-[11px] font-black tracking-[.12em] text-brand">STEP {i + 1}</span>
-                <b className="block text-[14.5px] leading-snug">{title}</b>
-                <p className="mt-0.5 text-[12.5px] leading-[1.5] text-mute">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        {/* Generic steps only for pages without their own How It Works */}
+        {!processHtml && (
+          <ol className="mt-6 grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+            {how.map(({ icon: HI, title, text }, i) => (
+              <li key={title} className="flex items-start gap-3 rounded-lg border border-line bg-white p-4 shadow-[0_8px_24px_rgba(11,27,77,.04)]">
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-pale text-brand"><HI size={22} /></span>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-black tracking-[.12em] text-brand">STEP {i + 1}</span>
+                  <b className="block text-[14.5px] leading-snug">{title}</b>
+                  <p className="mt-0.5 text-[12.5px] leading-[1.5] text-mute">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
 
         {/* Content: section list beside it on large screens, a sticky bar on small ones */}
         <div className="mt-8 grid grid-cols-[250px_1fr] items-start gap-8 max-[1024px]:grid-cols-[minmax(0,1fr)] max-[1024px]:gap-5">
@@ -379,13 +386,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                       <h2 className="min-w-0 flex-1 text-[22px] font-extrabold tracking-[-0.03em] max-[560px]:text-[20px]">{look.title}</h2>
                       {sec.key === "process" && <StepsDialog title={s.title} html={sec.html} className="h-10 px-4 max-[560px]:order-last max-[560px]:w-full">Open as pop-up</StepsDialog>}
                     </div>
-                    {sec.key === "overview" && (s.heroImageUrl || sectionsHaveCards) ? (
-                      <div className="grid grid-cols-[1fr_300px] items-start gap-6 max-[900px]:grid-cols-1">
-                        <RichContent html={sec.html} className="text-[15.5px]" />
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={s.heroImageUrl || `/photos/svc/${visual}.jpg`} alt="" loading="lazy" className="w-full rounded-lg border border-line object-cover" />
-                      </div>
-                    ) : (() => {
+                    {(() => {
                       const sp = (sec.key === "services" || sec.key === "why-us" || sec.key === "process") ? splitList(sec.html, sec.key === "why-us" ? 2 : 3) : null
                       const gp = sec.key === "services" && !sp ? splitGroups(sec.html) : null
                       if (gp) {
@@ -407,7 +408,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                       return (
                         <>
                           {sp.before && <RichContent html={sp.before} className="text-[15.5px]" />}
-                          {sec.key === "process" ? <Flow items={sp.items} /> : sp.items.every((x) => !x.text) ? <Chips items={sp.items} /> : <Cards items={sp.items} cols={sec.key === "why-us" ? 2 : 3} />}
+                          {sec.key === "process" ? <Flow items={sp.items} /> : sec.key === "why-us" ? <WhyAeon items={sp.items} image={s.heroImageUrl || `/photos/svc/${visual}.jpg`} /> : sp.items.every((x) => !x.text) ? <Chips items={sp.items} /> : <Cards items={sp.items} cols={3} />}
                           {sp.after && <RichContent html={sp.after} className="mt-5 text-[15.5px]" />}
                         </>
                       )
@@ -440,19 +441,53 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               )}
             </div>
 
+            {/* Enquiry form, after the page has explained the service */}
+            <section className="mt-8 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-8 rounded-xl border border-line bg-[linear-gradient(135deg,#f3f8ff,#ffffff)] p-7 max-[900px]:grid-cols-1 max-[560px]:p-5">
+              <div>
+                <span className="text-[12px] font-black tracking-[.16em] text-sun">FREE CONSULTATION</span>
+                <h2 className="mt-2 text-[clamp(22px,2.4vw,30px)] leading-tight font-extrabold tracking-[-0.03em] text-brand">Get free expert consultation</h2>
+                <p className="mt-2 text-[15px] leading-[1.7] text-ink/75">Tell us about your requirement for {s.title}. An Aeon expert will call you back within 24 hours.</p>
+              </div>
+              <aside id="enquire" className="relative scroll-mt-32 overflow-hidden rounded-xl border border-white bg-white shadow-[0_22px_54px_rgba(11,27,77,.16)]">
+                <div className="relative flex items-center gap-3 bg-[linear-gradient(135deg,#0248A9,#0a44b8)] px-5 py-3.5 text-white">
+                  <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
+                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <ColorIcon name="svc-support" size={30} />
+                  </span>
+                  <div className="min-w-0">
+                    <b className="block text-[17px] leading-tight tracking-[-0.02em]">Get free expert consultation</b>
+                    <p className="mt-0.5 truncate text-[12.5px] text-white/80">About {s.title}</p>
+                  </div>
+                </div>
+                <div className="p-5 max-[560px]:p-4">
+                <LeadForm
+                  fields={fields}
+                  kind="contact"
+                  extra={{ service: s.title }}
+                  formName="Service page form"
+                  className="gap-3"
+                  submitLabel="Get started"
+                  successTitle="Thanks, we got your request"
+                  successText="Our team will contact you shortly."
+                />
+                </div>
+              </aside>
+            </section>
+
             {ctaHtml && (
               <section className="mt-5 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#0b1b4d,#0248A9)] p-7 text-white max-[560px]:p-5">
-                <RichContent html={ctaHtml} className="text-[15px] text-white/85 [&_h1]:text-white [&_h2]:text-white [&_h3]:mt-0 [&_h3]:text-[clamp(22px,2.4vw,30px)] [&_h3]:leading-tight [&_h3]:!text-white [&_h4]:!text-white [&_p:nth-of-type(1)]:text-[18px] [&_p:nth-of-type(1)]:font-bold [&_p:nth-of-type(1)]:!text-sun [&_strong]:!text-white [&_p]:text-white/85" />
+                <RichContent html={ctaHtml} className="text-[15px] text-white/85 [&_h3]:mt-1 [&_h3]:text-[clamp(22px,2.6vw,32px)] [&_h3]:leading-tight [&_h3]:!text-white [&_h4]:mt-0 [&_h4]:!border-0 [&_h4]:!pl-0 [&_h4]:text-[13px] [&_h4]:font-black [&_h4]:tracking-[.16em] [&_h4]:!text-sun [&_strong]:text-[18px] [&_strong]:!text-sun [&_p]:text-white/85" />
                 <div className="mt-5 flex flex-wrap gap-3 max-[560px]:grid">
-                  <Link href="#enquire" className={btnYellow}>{ctaBtns[0] ?? "Request a call back"} <ArrowRight size={15} /></Link>
-                  <Link href="#enquire" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/40 px-5 text-[14px] font-bold hover:bg-white/10">{ctaBtns[1] ?? "Talk to our experts"}</Link>
+                  <Link href={GET_IN_TOUCH} className={btnYellow}>{ctaBtns[0] ?? "Request a call back"} <ArrowRight size={15} /></Link>
+                  <Link href={GET_IN_TOUCH} className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/40 px-5 text-[14px] font-bold hover:bg-white/10">{ctaBtns[1] ?? "Talk to our experts"}</Link>
                 </div>
               </section>
             )}
 
             {similar.length > 0 && (
               <section className="mt-10" aria-labelledby="similar">
-                <h2 id="similar" className="text-[20px] font-extrabold tracking-[-0.02em]">Other services in {s.category}</h2>
+                <h2 id="similar" className="text-[20px] font-extrabold tracking-[-0.02em]">Other services in {groupLabel}</h2>
                 <ul className="mt-4 grid grid-cols-3 gap-3 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
                   {similar.map((x) => (
                     <li key={x.slug}>
@@ -473,7 +508,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className="mt-1 text-[14px] text-white/70">Talk to our team. We will explain the process in simple words.</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link href="#enquire" className={btnYellow}>Request a call back <ArrowRight size={15} /></Link>
+                <Link href={GET_IN_TOUCH} className={btnYellow}>Request a call back <ArrowRight size={15} /></Link>
                 <Link href="mailto:support@aeoncorporate.com" className="inline-flex h-12 items-center gap-2 rounded-lg border border-white/30 px-5 text-[14px] font-bold hover:bg-white/10"><Mail size={16} /> Email us</Link>
               </div>
             </div>
@@ -488,7 +523,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* Small screens: always-visible call-back button */}
       <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 p-3 backdrop-blur min-[1025px]:hidden">
-        <Link href="#enquire" className={`${btnBlue} w-full`}>
+        <Link href={GET_IN_TOUCH} className={`${btnBlue} w-full`}>
           Request a call back <ArrowRight size={16} />
         </Link>
       </div>

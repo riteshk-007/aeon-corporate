@@ -14,8 +14,7 @@ import {
   btnYellow,
   reveal,
   wrap,
-  btnBlue,
-} from "@/components/site/ui"
+  btnBlue, TwoTone } from "@/components/site/ui"
 import { Highlight, PageHero } from "@/components/site/page-hero"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
 import { STATES } from "@/lib/states"
@@ -152,7 +151,7 @@ export function PartnerContent() {
         />
 
         {/* Benefits */}
-        <section className={cn(wrap, "py-[100px] max-[560px]:py-16")}>
+        <section className={cn(wrap, "py-14 max-[560px]:py-10")}>
           <SectionHeading
             eyebrow="BENEFITS OF PARTNERING"
             title="Why partner with Aeon Corporate?"
@@ -175,7 +174,7 @@ export function PartnerContent() {
         {/* Enquiry */}
         <section
           id="enquiry"
-          className="scroll-mt-24 bg-sky py-[100px] max-[560px]:py-16"
+          className="scroll-mt-24 bg-sky py-14 max-[560px]:py-10"
         >
           <div
             className={cn(
@@ -186,7 +185,7 @@ export function PartnerContent() {
             <motion.div {...reveal()}>
               <Eyebrow>REQUEST INFORMATION</Eyebrow>
               <h2 className="text-[clamp(28px,3.4vw,42px)] leading-[1.08] font-extrabold tracking-[-0.03em]">
-                Tell us about yourself and we&apos;ll get in touch.
+                <TwoTone text="Tell us about yourself and we'll get in touch." />
               </h2>
               <p className="mt-5 max-w-[460px] text-[15px] leading-[1.75] text-mute">
                 Share a few details and our team will reach out about
@@ -232,8 +231,9 @@ export function PartnerContent() {
               <LeadForm
                 fields={fields}
                 kind="partner"
+                formName="Partner with us form"
                 marketing
-                captcha={{ a: 4, b: 7 }}
+                captcha
                 submitLabel="Request information"
                 successTitle="Thanks, we'll be in touch"
                 successText="Our team will review your details and reach out about partnership options."
@@ -243,7 +243,7 @@ export function PartnerContent() {
         </section>
 
         {/* Who can partner */}
-        <section className={cn(wrap, "py-[100px] max-[560px]:py-16")}>
+        <section className={cn(wrap, "py-14 max-[560px]:py-10")}>
           <SectionHeading
             eyebrow="WHO CAN PARTNER"
             title="Open to professionals across disciplines."
@@ -262,7 +262,7 @@ export function PartnerContent() {
         </section>
 
         {/* Why choose */}
-        <section className="relative overflow-hidden bg-ink py-[100px] text-white max-[560px]:py-16">
+        <section className="relative overflow-hidden bg-ink py-14 text-white max-[560px]:py-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(2,72,169,.4),transparent_35%)]" />
           <div className={cn(wrap, "relative")}>
             <SectionHeading
@@ -293,7 +293,7 @@ export function PartnerContent() {
         </section>
 
         {/* CTA */}
-        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-20 text-white max-[560px]:py-14">
+        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-14 text-white max-[560px]:py-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:22px_22px] opacity-[.2] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
           <div
             className={cn(
@@ -304,7 +304,7 @@ export function PartnerContent() {
             <div>
               <Eyebrow className="text-sun">JOIN US</Eyebrow>
               <h2 className="max-w-[640px] text-[clamp(30px,4vw,52px)] leading-[1.02] font-bold tracking-[-0.04em]">
-                Become a member of this growing business.
+                <TwoTone text="Become a member of this growing business." light />
               </h2>
             </div>
             <Link href="#enquiry" className={btnWhite}>

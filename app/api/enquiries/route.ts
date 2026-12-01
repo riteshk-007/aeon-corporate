@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto"
 import { NextResponse, after } from "next/server"
 import { z } from "zod"
 import { db } from "@/lib/db"
-import { notifyAdmin } from "@/lib/mail"
+import { notifyAdmin, sendAcknowledgement } from "@/lib/mail"
 import { keyFromUrl, storageConfigured } from "@/lib/storage"
 import {
   ApiError,
@@ -26,6 +26,8 @@ const base = {
   consent: z.literal(true, { error: "Please tick the consent box to continue" }),
   marketingOptIn: z.boolean().optional().default(false),
   source: text(120).optional(),
+  /** which form on the site this came from, shown to the team (e.g. "Contact page form") */
+  form: text(80).optional(),
   company_website: z.string().optional(), // honeypot
 }
 
@@ -98,7 +100,17 @@ export const POST = route(async (req: Request) => {
   }
 
   if (input.kind === "newsletter") {
-    await db.lead.create({ data: common })
+    // One record per email. Signing up again after unsubscribing records fresh consent (DPDP).
+    const existing = await db.lead.findFirst({ where: { kind: "newsletter", email: common.email }, orderBy: { createdAt: "desc" } })
+    if (existing?.status === "subscribed") return NextResponse.json({ ok: true, already: true })
+    if (existing) {
+      await db.lead.update({
+        where: { id: existing.id },
+        data: { ...common, status: "subscribed", consentGiven: true, consentAt: new Date(), details: { form: input.form || "Newsletter" } },
+      })
+    } else {
+      await db.lead.create({ data: { ...common, status: "subscribed", details: { form: input.form || "Newsletter" } } })
+    }
   } else {
     await db.lead.create({
       data: {
@@ -107,39 +119,42 @@ export const POST = route(async (req: Request) => {
         phone: input.phone,
         state: input.state || null,
         message: input.message || null,
-        details: input.details,
+        details: { ...(input.details ?? {}), ...(input.form ? { form: input.form } : {}) },
       },
     })
   }
 
-  // Tell the team by email after the response is sent; the enquiry is already saved.
+  // After the response is sent: tell the team, and confirm to the person (the lead is already saved).
   const kindLabel = { contact: "Contact enquiry", partner: "Partner enquiry", career: "Job application", newsletter: "Newsletter signup" }[input.kind]
   const d = input.kind === "newsletter" ? {} : (input.details ?? {})
   const who = input.kind === "newsletter" ? input.email : input.name
-  after(() =>
-    notifyAdmin(
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "")
+  const pageUrl = input.source ? `${site}${input.source}` : undefined
+  after(async () => {
+    await notifyAdmin(
       `New ${kindLabel.toLowerCase()}: ${d.service || d.job || who}`,
-      `${kindLabel} received on the Aeon Corporate website.`,
+      `${kindLabel} received on the Aeon Corporate website${input.form ? ` through the ${input.form}` : ""}.`,
       [
         ["Type", kindLabel],
+        ["Form", input.form],
+        ["Page", pageUrl],
         ["Service / role", d.service || d.job],
         ["Name", input.kind === "newsletter" ? undefined : input.name],
         ["Email", input.email],
         ["Mobile", input.kind === "newsletter" ? undefined : input.phone],
-        ["State", input.kind === "newsletter" ? undefined : input.state],
         ...Object.entries(d)
-          .filter(([k]) => k !== "service" && k !== "job" && k !== "resumeUrl")
-          .map(([k, v]): [string, string] => [k, v]),
+          .filter(([k]) => !["service", "job", "jobId", "resumeUrl", "resumeName", "form"].includes(k))
+          .map(([k, v]): [string, string] => [k.replace(/([a-z])([A-Z])/g, "$1 $2"), v]),
         ["Resume", d.resumeUrl],
         ["Message", input.kind === "newsletter" ? undefined : input.message],
-        ["Page", input.source],
-        ["Consent", "Given on the form (policy version " + PRIVACY_VERSION + ")"],
+        ["Consent", `Given on the form (Privacy Policy v${PRIVACY_VERSION}) on ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}`],
         ["Updates opt-in", common.marketingOptIn ? "Yes" : "No"],
       ],
       input.email,
       d.resumeUrl,
       d.resumeName,
-    ),
-  )
+    )
+    await sendAcknowledgement(input.kind, input.email, input.kind === "newsletter" ? null : input.name, d.service || d.job || null)
+  })
   return NextResponse.json({ ok: true }, { status: 201 })
 })

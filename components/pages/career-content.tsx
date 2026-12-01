@@ -102,10 +102,7 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
     <MotionConfig reducedMotion="user">
       <main id="top" className="overflow-hidden">
         <PageHero
-          crumbs={[
-            { label: "Work at Aeon", href: "/work-at-aeon" },
-            { label: "Careers" },
-          ]}
+          crumbs={[{ label: "Careers" }]}
           eyebrow="CAREERS"
           title={
             <>
@@ -134,9 +131,46 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
           icons={["briefcase", "target", "chip"]}
         />
 
+        {/* Work with Us / Intern with Us (client doc 30.11.2026) */}
+        <section className={cn(wrap, "grid grid-cols-2 gap-5 pt-14 max-[900px]:grid-cols-1 max-[560px]:pt-10")}>
+          {[
+            {
+              id: "work-with-us",
+              eyebrow: "WORK WITH US",
+              title: "Together we can accomplish",
+              text: "At Aeon Corporate, we welcome ambitious lawyers, Chartered Accountants, Company Secretaries and finance professionals driven by excellence, integrity and a passion for continuous learning. Join a multidisciplinary team, work across diverse industries and contribute to delivering exceptional client outcomes.",
+              cta: "If interested, you can share your CV at",
+              tone: "bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] text-white",
+            },
+            {
+              id: "intern-with-us",
+              eyebrow: "INTERN WITH US",
+              title: "Learn. Explore. Evolve.",
+              text: "We offer short-term, long-term and assessment-based internships to aspiring professionals with strong analytical, communication and interpersonal skills. Gain meaningful industry exposure, hands-on experience and structured mentorship in a collaborative professional environment.",
+              cta: "To apply send your request to",
+              tone: "bg-[#fff4ec] text-ink ring-1 ring-[#ffd9bf]",
+            },
+          ].map((c, i) => (
+            <motion.article key={c.id} id={c.id} {...reveal(i)} className={cn("scroll-mt-32 rounded-xl p-8 max-[560px]:p-6", c.tone)}>
+              <Eyebrow className={i === 0 ? "text-sun" : undefined}>{c.eyebrow}</Eyebrow>
+              <h2 className={cn("text-[clamp(26px,3vw,36px)] leading-[1.1] font-extrabold tracking-[-0.03em]", i === 1 && "text-brand")}>
+                {c.title}
+              </h2>
+              <p className={cn("mt-4 text-[15.5px] leading-[1.75]", i === 0 ? "text-white/85" : "text-ink/75")}>{c.text}</p>
+              <p className="mt-5 text-[15px] font-semibold">
+                {c.cta}{" "}
+                <a href="mailto:team@aeoncorporate.com" className={cn("font-extrabold underline-offset-2 hover:underline", i === 0 ? "text-sun" : "text-brand")}>
+                  team@aeoncorporate.com
+                </a>
+                .
+              </p>
+            </motion.article>
+          ))}
+        </section>
+
         <section
           id="openings"
-          className={cn(wrap, "scroll-mt-24 py-[100px] max-[560px]:py-16")}
+          className={cn(wrap, "scroll-mt-24 py-14 max-[560px]:py-10")}
         >
           <SectionHeading
             eyebrow="OPEN POSITIONS"
@@ -240,7 +274,7 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
           </motion.div>
         </section>
 
-        <section className="bg-sky py-[90px] max-[560px]:py-14">
+        <section className="bg-sky py-14 max-[560px]:py-10">
           <div className={wrap}>
             <Eyebrow>WHY WORK WITH US</Eyebrow>
             <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
@@ -294,6 +328,7 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
                   fields={baseFields}
                   kind="career"
                   extra={{ job: role.title, jobId: role.id }}
+                  formName="Job application form"
                   submitLabel="Submit application"
                   successTitle="Application received"
                   successText="Thank you for applying. Our HR team will review your details and get in touch."

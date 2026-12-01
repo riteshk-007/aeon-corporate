@@ -1,6 +1,7 @@
 import {
   DeleteObjectCommand,
   DeleteObjectsCommand,
+  HeadObjectCommand,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3"
@@ -92,3 +93,17 @@ export async function deleteObjects(keys: string[]) {
     }),
   )
 }
+
+/** Size and type of a stored object, or null if it is not there. */
+export async function headObject(key: string) {
+  try {
+    const r = await s3().send(new HeadObjectCommand({ Bucket: bucketName(), Key: key }))
+    return { size: Number(r.ContentLength ?? 0), mime: r.ContentType ?? "" }
+  } catch {
+    return null
+  }
+}
+
+/** True when the key was made by us under the given folder (so a client can't claim someone else's file). */
+export const ownsKey = (key: string, folder: string) =>
+  key.startsWith([prefix(), folder].filter(Boolean).join("/") + "/") && !key.includes("..")

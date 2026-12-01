@@ -1,7 +1,7 @@
 "use client"
 
-import { useId, useState } from "react"
-import { ArrowRight, Check } from "lucide-react"
+import { useEffect, useId, useState } from "react"
+import { ArrowRight, Check, RefreshCw } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -35,8 +35,8 @@ type LeadFormProps = {
   submitLabel: string
   successTitle: string
   successText: string
-  /** simple arithmetic check, e.g. { a: 4, b: 7 } */
-  captcha?: { a: number; b: number }
+  /** turn on the simple arithmetic check; fresh random numbers are drawn on every visit and retry */
+  captcha?: boolean | { a: number; b: number }
   /** which enquiry this is; decides how it is stored and how long it is kept */
   kind: "contact" | "partner" | "career"
   /** show the separate, optional "send me updates" checkbox */
@@ -46,6 +46,10 @@ type LeadFormProps = {
   /** 1 = every field on its own row (narrow cards); 2 = two per row */
   columns?: 1 | 2
   className?: string
+  /** name of this form, saved with the enquiry so the team knows where it came from */
+  formName?: string
+  /** shown next to the submit button after an "or", e.g. a "Book a consultation" link */
+  secondaryAction?: React.ReactNode
 }
 
 const inputBase =
@@ -62,12 +66,14 @@ export function LeadForm({
   submitLabel,
   successTitle,
   successText,
-  captcha,
+  captcha: captchaOn,
   kind,
   marketing = false,
   extra,
   columns = 2,
   className,
+  secondaryAction,
+  formName,
 }: LeadFormProps) {
   const [selects, setSelects] = useState<Record<string, string>>({})
   const [files, setFiles] = useState<Record<string, File | null>>({})
@@ -76,6 +82,15 @@ export function LeadForm({
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [serverError, setServerError] = useState("")
+  // Random sum drawn in the browser (after mount, so server and client HTML match), re-drawn after a wrong answer.
+  const [captcha, setCaptcha] = useState<{ a: number; b: number } | null>(null)
+  const newCaptcha = () => {
+    const r = () => 2 + Math.floor(Math.random() * 9)
+    setCaptcha({ a: r(), b: r() })
+  }
+  useEffect(() => {
+    if (captchaOn) newCaptcha()
+  }, [captchaOn])
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -97,8 +112,7 @@ export function LeadForm({
         next[f.name] = "Enter a valid mobile number"
       else if (
         f.type === "captcha" &&
-        captcha &&
-        Number(value) !== captcha.a + captcha.b
+        (!captcha || Number(value) !== captcha.a + captcha.b)
       )
         next[f.name] = "That answer is not correct"
     }
@@ -111,13 +125,17 @@ export function LeadForm({
     }
     setErrors(next)
     setServerError("")
-    if (Object.keys(next).length > 0) return
+    if (Object.keys(next).length > 0) {
+      if (next.captcha || Object.keys(next).some((k) => fields.find((f) => f.name === k)?.type === "captcha")) newCaptcha()
+      return
+    }
 
     const body: Record<string, unknown> = {
       kind,
       consent: true,
       marketingOptIn: data.get("marketing") === "on",
       source: window.location.pathname,
+      ...(formName ? { form: formName } : {}),
     }
     const details: Record<string, string> = { ...extra }
     for (const f of fields) {
@@ -232,10 +250,25 @@ export function LeadForm({
                 : "",
             )}
           >
-            <Label htmlFor={id} className="text-[13px] font-bold text-ink">
-              {label}
-              {f.required && <span className="text-red-500"> *</span>}
-            </Label>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor={id} className="text-[13px] font-bold text-ink">
+                {f.type === "captcha" && !captcha ? `${f.label}: …` : label}
+                {f.required && <span className="text-red-500"> *</span>}
+              </Label>
+              {f.type === "captcha" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    newCaptcha()
+                    const el = document.getElementById(id) as HTMLInputElement | null
+                    if (el) el.value = ""
+                  }}
+                  className="inline-flex items-center gap-1 text-[12px] font-bold text-brand hover:underline"
+                >
+                  <RefreshCw size={12} /> New question
+                </button>
+              )}
+            </div>
             {f.type === "select" ? (
               <Select
                 value={selects[f.name] ?? null}
@@ -326,16 +359,24 @@ export function LeadForm({
             {serverError}
           </p>
         )}
-        <Button
-          type="submit"
-          disabled={busy}
-          className={cn(
-            "h-12 rounded-lg bg-brand px-8 text-[15px] font-bold text-white shadow-[0_10px_24px_rgba(2,72,169,.28)] hover:bg-brand/90",
-            columns === 1 ? "w-full" : "w-full sm:w-auto",
+        <div className={cn(secondaryAction && "flex flex-wrap items-center gap-3 max-[560px]:grid max-[560px]:grid-cols-1 max-[560px]:justify-items-stretch")}>
+          <Button
+            type="submit"
+            disabled={busy}
+            className={cn(
+              "h-12 rounded-lg bg-brand px-8 text-[15px] font-bold text-white shadow-[0_10px_24px_rgba(2,72,169,.28)] hover:bg-brand/90",
+              columns === 1 && !secondaryAction ? "w-full" : "w-full sm:w-auto",
+            )}
+          >
+            {busy ? "Sending…" : submitLabel} <ArrowRight size={16} />
+          </Button>
+          {secondaryAction && (
+            <>
+              <span className="text-[13px] font-semibold text-mute max-[560px]:text-center">or</span>
+              {secondaryAction}
+            </>
           )}
-        >
-          {busy ? "Sending…" : submitLabel} <ArrowRight size={16} />
-        </Button>
+        </div>
       </div>
     </form>
   )

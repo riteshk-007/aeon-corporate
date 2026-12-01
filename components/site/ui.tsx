@@ -12,6 +12,14 @@ export const btnYellow = `${btn} bg-sun text-ink`
 export const btnWhite = `${btn} bg-white text-ink`
 export const btnOutline = `${btn} border border-[#bfcbe0] bg-white/70 text-ink`
 
+/**
+ * Site-wide standard (client doc 30.11.2026): one main-head size, one sub-head size and one section
+ * spacing everywhere, so every section looks the same.
+ */
+export const h2Class = "text-[clamp(30px,3.6vw,46px)] leading-[1.08] font-extrabold tracking-[-0.035em]"
+export const subClass = "text-[16px] leading-[1.7] font-medium max-[560px]:text-[15px]"
+export const sectionY = "py-14 max-[560px]:py-10"
+
 const LINE: Record<string, string> = {
   accountant: "tax", advisory: "consulting", bag: "briefcase", bolt: "rocket", bulb: "idea", chip: "network",
   company: "government", factory: "briefcase", form: "checklist", health: "shield", laptop: "network",
@@ -19,27 +27,42 @@ const LINE: Record<string, string> = {
   "svc-registration": "license", "svc-review": "folder", "svc-support": "consulting",
 }
 
-/** Black outline icon (Magnific set in /icons/line). Old colourful names map to the closest outline. */
+/**
+ * Outline icon (set in /icons/line) painted in the site colours (client request): a blue-to-orange
+ * brand gradient by default, or plain white on dark backgrounds. Old names map to the closest outline.
+ */
 export function ColorIcon({
   name,
   size = 28,
   className,
+  tone = "brand",
 }: {
   name: string
   size?: number
   className?: string
+  tone?: "brand" | "white"
 }) {
+  const url = `url(/icons/line/${LINE[name] ?? name}.svg)`
   return (
-    <img
-      src={`/icons/line/${LINE[name] ?? name}.svg`}
-      alt=""
+    <span
       aria-hidden="true"
-      width={size}
-      height={size}
-      loading="lazy"
-      decoding="async"
-      style={{ width: size, height: size }}
-      className={cn("shrink-0 object-contain [filter:brightness(0)]", className)}
+      style={{
+        width: size,
+        height: size,
+        maskImage: url,
+        WebkitMaskImage: url,
+        maskSize: "contain",
+        WebkitMaskSize: "contain",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+        maskPosition: "center",
+        WebkitMaskPosition: "center",
+      }}
+      className={cn(
+        "inline-block shrink-0",
+        tone === "white" ? "bg-white" : "bg-[linear-gradient(135deg,#0248A9_35%,#e05a00_100%)] [filter:drop-shadow(0_0_.4px_#0248A9)]",
+        className,
+      )}
     />
   )
 }
@@ -68,7 +91,7 @@ export function Logo({
             ? "h-24 max-[560px]:h-[76px]"
             : compact
               ? "h-12 max-[560px]:h-[42px]"
-              : "h-[62px] max-[1100px]:h-14 max-[560px]:h-[50px]",
+              : "h-[62px] max-[1100px]:h-14 max-[560px]:h-[50px] max-[380px]:h-10",
         )}
       />
     </Link>
@@ -88,11 +111,36 @@ export function Eyebrow({
         className,
       )}
     >
-      <i className="inline-block size-[7px] rounded-full bg-sun" />
       {children}
     </p>
   )
 }
+/**
+ * Site heading colour rule: blue text with the closing part in orange. The orange part is the last
+ * sentence when the heading has two ("Your Business. Our Expertise."), otherwise the last two words
+ * (last word for short headings). On dark backgrounds the first part is white.
+ */
+export function TwoTone({ text, light = false }: { text: string; light?: boolean }) {
+  const t = text.trim()
+  const cut = t.slice(0, -1).lastIndexOf(". ")
+  let head: string
+  let tail: string
+  if (cut > 0) {
+    head = t.slice(0, cut + 1)
+    tail = t.slice(cut + 2)
+  } else {
+    const w = t.split(" ")
+    const n = w.length > 3 ? 2 : 1
+    head = w.slice(0, -n).join(" ")
+    tail = w.slice(-n).join(" ")
+  }
+  return (
+    <>
+      <span className={light ? "text-white" : "text-brand"}>{head}</span> <span className="text-sun">{tail}</span>
+    </>
+  )
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -107,27 +155,15 @@ export function SectionHeading({
   return (
     <div>
       <Eyebrow className={light ? "text-sun" : undefined}>{eyebrow}</Eyebrow>
-      <h2
-        className={cn(
-          "max-w-[680px] text-[clamp(34px,4.5vw,58px)] leading-none font-bold tracking-[-0.04em] max-[560px]:text-[37px]",
-        )}
-      >
-        {(() => {
-          const w = title.split(" ")
-          const n = w.length > 3 ? 2 : 1
-          return (
-            <>
-              <span className={light ? "text-white" : "text-brand"}>{w.slice(0, -n).join(" ")} </span>
-              <span className="text-sun">{w.slice(-n).join(" ")}</span>
-            </>
-          )
-        })()}
+      <h2 className={cn("max-w-[680px]", h2Class)}>
+        <TwoTone text={title} light={light} />
       </h2>
       {description && (
         <p
           className={cn(
-            "mt-[19px] max-w-[570px] text-sm leading-[1.75] max-[560px]:text-[15px] max-[560px]:leading-[1.65]",
-            light ? "text-white/60" : "text-mute",
+            "mt-4 max-w-[570px]",
+            subClass,
+            light ? "text-white/80" : "text-ink/75",
           )}
         >
           {description}

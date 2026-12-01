@@ -7,6 +7,7 @@
 import "dotenv/config"
 import { db } from "../lib/db"
 import { saveMenu } from "../lib/menu"
+import { MORE_MENU } from "../lib/site-data"
 import { sanitizeRich, slugify } from "../lib/rich-text"
 import { buildContent } from "../lib/startup-content"
 import { ADVISORY_CATEGORY_ICON } from "../lib/advisory-content"
@@ -135,20 +136,9 @@ async function main() {
     }
     tree.push({ label: t.label, href: t.href, categories })
   }
-  // "More": the company pages
+  // "More": the company pages (client doc 30.11.2026)
   const more = tree.find((t) => t.label === "More")!
-  more.categories = [
-    {
-      label: "More",
-      href: "",
-      links: [
-        { label: "Partner With Us", href: "/partner-with-us" },
-        { label: "Work at Aeon", href: "/work-at-aeon" },
-        { label: "Career", href: "/career" },
-        { label: "Client Reviews", href: "/reviews" },
-      ],
-    },
-  ]
+  more.categories = MORE_MENU
   await saveMenu(tree)
   console.log(`Menu saved: ${tree.map((t) => `${t.label}(${t.categories.reduce((n, c) => n + c.links.length, 0)})`).join(", ")}. ${created} new pages.`)
 }

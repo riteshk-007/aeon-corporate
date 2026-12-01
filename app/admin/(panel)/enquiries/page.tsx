@@ -26,9 +26,10 @@ const maskEmail = (email: string | null) => {
 /** Where the person came from: the service or job they asked about, else the page. */
 function fromOf(details: unknown, source: string | null) {
   const d = (details ?? {}) as Record<string, string>
-  if (d.service) return { label: d.service, hint: "Service page" }
-  if (d.job) return { label: d.job, hint: "Job applied for" }
-  return { label: source ?? "–", hint: "Page" }
+  const where = [d.form, source ? `page ${source}` : null].filter(Boolean).join(" · ")
+  if (d.service) return { label: d.service, hint: where || "Service page" }
+  if (d.job) return { label: d.job, hint: where || "Job applied for" }
+  return { label: d.form ?? source ?? "–", hint: source ? `page ${source}` : "Page" }
 }
 
 export default async function Page({

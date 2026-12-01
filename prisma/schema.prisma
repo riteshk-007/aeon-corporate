@@ -233,3 +233,23 @@ model AuditLog {
   @@index([actorId])
   @@index([action])
 }
+
+/// A photo or video on the public /media page, managed from Admin > Media. Files live in R2.
+model MediaItem {
+  id          String   @id @default(cuid())
+  /// image | video
+  type        String
+  title       String
+  caption     String?
+  key         String
+  url         String
+  mime        String
+  size        Int
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  uploadedBy  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}

@@ -102,7 +102,7 @@ export function StatsStrip() {
   }, [])
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ink py-20 text-white max-[560px]:py-14" aria-label="Aeon in numbers">
+    <section ref={ref} className="relative overflow-hidden bg-ink py-14 text-white max-[560px]:py-10" aria-label="Aeon in numbers">
       <div aria-hidden="true" className="absolute -top-24 -left-20 size-80 rounded-full bg-brand/35 blur-[110px]" />
       <div aria-hidden="true" className="absolute -right-16 -bottom-24 size-72 rounded-full bg-sun/20 blur-[110px]" />
       <div

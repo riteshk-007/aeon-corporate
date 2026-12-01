@@ -3,48 +3,73 @@
 import Image from "next/image"
 import Link from "next/link"
 import { MotionConfig, motion } from "framer-motion"
-import { ArrowRight, Clock, Cpu, Handshake, Mail, MapPin, Network, Phone, Quote, Target, UserRound } from "lucide-react"
+import { ArrowRight, Cpu, Handshake, Network, Phone, Quote, Target } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { LoopVideo } from "@/components/site/loop-video"
-import { contactInfo } from "@/lib/site-data"
+import { OnlineEase } from "@/components/site/online-ease"
+import { ProcessFlow } from "@/components/about/process-flow"
+import { Business360 } from "@/components/about/business-360"
+import { ServicesRoof } from "@/components/site/services-roof"
+import { TeamGrid, type Member } from "@/components/about/team-grid"
+import { GET_IN_TOUCH } from "@/lib/site-data"
+import { useMenuLinks } from "@/components/site/menu-links"
 import { Highlight, PageHero } from "@/components/site/page-hero"
-import { ColorIcon, Eyebrow, SectionHeading, btnBlue, btnYellow, wrap } from "@/components/site/ui"
+import { ColorIcon, Eyebrow, SectionHeading, btnBlue, h2Class, sectionY, wrap, TwoTone } from "@/components/site/ui"
 
 /* Content from the client's "About Us" brief (12.11.2026) and team profile. */
 
-const focusAreas = ["Corporate laws", "Regulatory compliance", "Finance & accounts", "Legal advisory"]
-
+/** Text of the client's 7-step process artwork, for screen readers. */
 const workingProcess = [
-  ["Request / Enquiry", "You fill in your details and submit the enquiry form."],
-  ["Understanding your requirements", "An Aeon representative reaches you over a phone call or email."],
-  ["Service formalities", "We complete the agreed documentation, SLA and payment requirements, where applicable."],
-  ["Assignment initiation", "Resources are deployed, with a kick-off meeting if required."],
-  ["Advice", "We tell you the options, the risks and what we recommend, in easy-to-understand language."],
-  ["Execution & delivery", "You get a confirmation email and stay informed through every milestone."],
+  ["Fill Enquiry Form", "You submit details online"],
+  ["Representative Contact", "Aeon connects via Phone or E-mail"],
+  ["Understand Requirements", "Detailed assessment of needs"],
+  ["Pricing & Estimates", "Receive tailored cost calculations"],
+  ["Agreement & Sign-off", "SLA defined, mutually agreed, & e-signed"],
+  ["Assignment Initiation", "Work begins"],
+  ["Execution & Delivery", "Project completion and successful delivery"],
 ] as const
 
-const expertise = [
-  "Banking and Finance",
-  "Corporate and Commercial",
-  "Corporate Governance",
-  "Corporate Restructuring",
-  "Data Protection and Privacy",
-  "Dispute Resolution and Litigation",
-  "Employment and Labour",
-  "Startups and Emerging Companies",
-  "Energy, Infrastructure and Resources",
-  "Estate Planning, Trusts and Private Client Services",
-  "Intellectual Property",
-  "Mergers and Acquisitions",
+/** "Please replace the bullet points with the following services" (client doc 30.11.2026): [label, menu page]. */
+const expertise: [string, string?][] = [
+  ["Startup Legal Support"],
+  ["Corporate Laws And Secretarial", "Company Secretarial Services"],
+  ["Legal & Compliance - Retainer Ship Services", "Legal Retainership: Monthly/Annual"],
+  ["Financial Modelling"],
+  ["Regulatory Registration and Support", "Regulatory Advisory"],
+  ["AIF Registration and Compliance Support", "AIF Lifecycle & Compliance Support"],
+  ["Gift City IFSC Setup", "GIFT IFSC Setup Assistance"],
+  ["Virtual CFO Support"],
+  ["ISO Certifications"],
+  ["Due Diligence Management And Advisory", "Due Diligence Management and Advisory"],
+  ["ESOP implementation & Support", "ESOP & Advisor Equity"],
+  ["Securities Valuation Support"],
+  ["Finance Advisory", "Project Finance & Term Loans Structuring"],
+  ["Project Finance & Working Capital Solutions", "Working Capital Solutions"],
+  ["Intellectual Property advisory & Support", "Intellectual Property Rights"],
 ]
-
-const cities = contactInfo.cities
 
 const values = [
   { icon: Target, title: "Precision", text: "Tailored business solutions" },
   { icon: Handshake, title: "Trust", text: "Long-term client partnerships" },
   { icon: Network, title: "Integration", text: "Connected service ecosystem" },
   { icon: Cpu, title: "Innovation", text: "Technology-enabled delivery" },
+]
+
+/** Team (client to send photos and profiles for the others). Photo path goes in `photo`. */
+const team: Member[] = [
+  {
+    name: "Dev Kumar Panda",
+    role: "Founder, Aeon Corporate",
+    brief: "ACS, commerce and law graduate with over two decades in corporate and commercial laws, corporate restructuring and SEBI, IRDA and RBI regulation.",
+    profile: [
+      "Mr. Dev Kumar Panda has over two decades of experience in corporate and commercial laws. He has worked with renowned corporates, where he led the legal, compliance and corporate secretarial function, before moving into practice. He has advised clients on business structuring, day-to-day corporate and commercial legal needs, labour law matters, drafting and negotiating commercial contracts, and intellectual property rights.",
+      "He is also involved in investment advisory, and has advised early-stage startups, growth-stage companies and private equity funds, including structuring and day-to-day legal support for a YC startup and investee group. He has worked on private equity and business transfer transactions from term sheet and due diligence through to drafting, negotiation and execution, and advises extensively on SEBI, IRDA and RBI regulations, foreign direct investment and overseas direct investment.",
+      "He specialises in corporate restructuring, including mergers, demergers, compromises and arrangements, reduction of capital, slump sales, minority squeeze-outs, family settlements and succession planning."
+    ],
+  },
+  { name: "Team member", role: "Designation", brief: "Short profile to be shared by the client.", profile: [] },
+  { name: "Team member", role: "Designation", brief: "Short profile to be shared by the client.", profile: [] },
+  { name: "Team member", role: "Designation", brief: "Short profile to be shared by the client.", profile: [] },
 ]
 
 const reveal = (i = 0) => ({
@@ -55,9 +80,10 @@ const reveal = (i = 0) => ({
 })
 
 export function AboutContent() {
+  const links = useMenuLinks()
   return (
     <MotionConfig reducedMotion="user">
-      <main id="top" className="overflow-hidden">
+      <main id="top" className="overflow-x-clip">
         <PageHero
           crumbs={[{ label: "About Us" }]}
           eyebrow="ABOUT AEON CORPORATE"
@@ -66,8 +92,9 @@ export function AboutContent() {
               Your Business. <Highlight>Our Expertise.</Highlight>
             </>
           }
-          description="An AI and tech-enabled corporate and business advisory platform, offering curated services and solutions tailored to the unique needs of each client across industries and sectors."
-          chips={focusAreas}
+          description="Everything your business needs, all under One Roof."
+          below={<ServicesRoof />}
+          // TODO(client): "Picture in the right hand side to be changed" — new image to be shared by the client.
           image={{
             src: "/photos/office-2.jpg",
             alt: "A modern Aeon advisory office with a meeting room",
@@ -80,35 +107,68 @@ export function AboutContent() {
           icons={["advisory", "shield", "accountant"]}
         />
 
-        {/* About */}
-        <section className={cn(wrap, "grid grid-cols-[1.1fr_0.9fr] items-center gap-14 py-[100px] max-[900px]:grid-cols-1 max-[560px]:py-16")}>
-          <motion.div {...reveal()}>
-            <Eyebrow>WHO WE ARE</Eyebrow>
-            <h2 className="max-w-[580px] text-[clamp(30px,3.7vw,46px)] leading-[1.06] font-extrabold tracking-[-0.035em]">
-              Guiding you through the complexities of your business journey.
-            </h2>
-            <div className="mt-6 grid gap-4 text-[15.5px] leading-[1.8] text-mute">
-              <p>
-                With a deep commitment to timely, seamless and proficient support, we guide and handhold our clients through the complexities of their business and organisational journey. Whether it is corporate consultancy on day-to-day or complex issues, regulatory compliance, business registrations and approvals, outsourcing, fundraising or capital structuring, we prioritise solutions aligned with your strategic and long-term goals.
-              </p>
-              <p>
-                The platform is an initiative led by <b className="text-ink">Mr. Dev Kumar Panda</b>, with a vision to redefine the delivery of legal and business advisory services. By integrating technology with experienced professional expertise, Aeon gives founders, entrepreneurs and startups comprehensive legal, regulatory and business advisory support through a cost-effective, accessible and founder-centric approach. Our objective is to make high-quality professional advice and business support more accessible, without the complexity and cost structures traditionally associated with large firms.
-              </p>
-              <p>
-                Our core team and professional partners specialise in financial services, regulatory matters and approvals, corporate laws, intellectual property, commercial transactions and other legal and finance services. Their working knowledge comes from decades with renowned corporates and independent professional practices, along with practical experience at the grass-root level.
-              </p>
-              <p>
-                Our approach is founded on legal expertise, professional integrity and a steadfast commitment to protecting your interests while facilitating your objectives.
+        {/* Write-up from the client doc (30.11.2026) with a coded "360° Business Support" panel */}
+        <section className="py-12 max-[560px]:py-9">
+          <div className={cn(wrap, "grid grid-cols-[0.9fr_1.1fr] items-center gap-12 max-[900px]:grid-cols-1 max-[900px]:gap-8")}>
+            {/* 360° Business Support orbit (animated, responsive) */}
+            <Business360 />
+
+            {/* write-up */}
+            <div>
+              <Eyebrow>OUR APPROACH</Eyebrow>
+              <h2 className={cn("text-brand", h2Class)}>
+                Proactive advisory. <span className="text-sun">Dedicated handholding.</span>
+              </h2>
+              <div className="mt-5 grid gap-3.5 text-[16px] leading-[1.75] text-ink/75">
+                <p>
+                  Aeon Corporate is a tech-enabled Corporate and Business Advisory platform. We provide Proactive advisory
+                  and dedicated handholding, as a <b className="text-sun">Value Integrator</b>, for Future-thinkers who are in
+                  for the long game, not just for now.
+                </p>
+                <p>
+                  We offer curated corporate and business advisory services and solutions that are tailored to meet the
+                  unique needs of each client across various industries and sector. We guide and handhold our clients by
+                  assisting with corporate consultancy on various day-to-day or complex issues, regulatory compliance,
+                  business registrations/approvals, outsourcing, fundraising and capital structuring support and more.
+                </p>
+              </div>
+              <p className="mt-5 flex items-start gap-3 rounded-xl border-l-4 border-sun bg-[#fff4ec] px-5 py-4 text-[16px] leading-snug font-bold text-ink">
+                We deliver effective solutions that are aligned with your strategic and long-term goals.
               </p>
             </div>
-            <div className="mt-6 rounded-lg border-l-4 border-flame bg-[#fff4ec] px-5 py-4">
-              <b className="block text-[16px] text-ink">Support doesn&apos;t mean charging for a chat.</b>
-              <p className="mt-1 text-[14.5px] leading-[1.7] text-mute">
-                We believe in providing proactive advisory and handholding, as a value integrator. For future-thinkers who are in for the long game, not just for now.
+          </div>
+        </section>
+
+        {/* Who we are */}
+        <section className={cn(wrap, "grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-start gap-14 pb-14 max-[1024px]:gap-10 max-[900px]:grid-cols-1 max-[560px]:pb-10")}>
+          <motion.div {...reveal()} className="min-w-0">
+            <Eyebrow>WHO WE ARE</Eyebrow>
+            <h2 className={cn("max-w-[580px]", h2Class)}>
+              <TwoTone text="Guiding you through the complexities of your business journey." />
+            </h2>
+            <p className="mt-4 text-[18px] leading-snug font-bold text-brand">
+              Your Trusted Partner in Legal, Financial and <span className="text-sun">Strategic Advisory</span>
+            </p>
+            <div className="mt-5 grid max-w-[68ch] gap-4 text-[16px] leading-[1.85] text-ink/75 [text-wrap:pretty]">
+              <p>
+                The Platform is an initiative lead by <b className="text-ink">Mr. Dev Kumar Panda</b> with a vision to redefine the delivery of legal and business advisory services.
+              </p>
+              <p>
+                By seamlessly integrating technology with experienced professional expertise, We aim to provide founders, entrepreneurs and start-ups with comprehensive legal, regulatory and business advisory support through a cost-effective, accessible and founder-centric approach. Our objective is to make high-quality professional advice and business support more accessible, without the complexity and cost structures traditionally associated with large firms.
+              </p>
+              <p>
+                The core team, professional partners and senior advisors, specializes in Financial Services, regulatory matters, Corporate Laws, Intellectual Property, Commercial Transactions and various legal and finance related services. The team derives significant part of their working knowledge from being part of renowned corporates and independent professional practices over decades, besides their practical experience at the grass-root level.
+              </p>
+              <p>
+                Whether you are an established business or a newly incorporated company or a start-up seeking to establish your business or an individual requiring professional advisory support, we are just a call away and committed to providing comprehensive and commercially prudent solutions tailored to your specific requirements.
+              </p>
+              <p>
+                We are passionate towards our work and constantly introduce innovative ways for client service delivery and satisfaction. We believe that these factors will differentiate Aeon Corporate from others.
               </p>
             </div>
           </motion.div>
-          <motion.div {...reveal(1)} className="relative">
+          {/* Artwork aligned with the content ("Uplift this image/art work parallel to the content") */}
+          <motion.div {...reveal(1)} className="relative min-[901px]:sticky min-[901px]:top-28 min-[901px]:mt-10">
             <LoopVideo
               src="/video/connected-loop.mp4"
               poster="/video/connected-loop-poster.jpg"
@@ -117,6 +177,17 @@ export function AboutContent() {
             />
           </motion.div>
         </section>
+
+        {/* Client's three-point strip */}
+        <div className={cn(wrap, "pb-14 max-[560px]:pb-10")}>
+          <Image
+            src="/photos/client/aeon-promise-strip.png"
+            alt="Support doesn't mean charging for a chat. We believe in providing Proactive advisory and handholding, as a value integrator. For Future-thinkers who are in for the long game, not just for now."
+            width={1479}
+            height={118}
+            className="h-auto w-full"
+          />
+        </div>
 
         {/* Mission */}
         <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-16 text-white max-[560px]:py-12">
@@ -134,59 +205,37 @@ export function AboutContent() {
           </div>
         </section>
 
-        {/* Working process */}
-        <section className="bg-pale py-[100px] max-[560px]:py-16">
+        {/* Working process: the client's 7-step artwork (client doc 30.11.2026) */}
+        <section className={cn("bg-pale", sectionY)}>
           <div className={wrap}>
             <SectionHeading
               eyebrow="OUR WORKING PROCESS"
               title="Your Journey, Clearly Mapped Out."
               description="Plan • Protect • Grow. A seamless journey from your first interaction to continuous business support."
             />
-            <ol className="mt-12 grid grid-cols-3 gap-4 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
-              {workingProcess.map(([title, text], i) => (
-                <motion.li
-                  key={title}
-                  {...reveal(i)}
-                  className="relative overflow-hidden rounded-lg border border-line bg-white p-6 shadow-[0_10px_30px_rgba(11,27,77,.05)]"
-                >
-                  <span aria-hidden="true" className="absolute -top-3 right-4 text-[80px] leading-none font-black text-brand/[.07]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="relative text-[11px] font-black tracking-[.16em] text-brand">STEP {i + 1}</span>
-                  <h3 className="relative mt-2 text-[18px] font-bold tracking-[-0.02em]">{title}</h3>
-                  <p className="relative mt-2 text-[14px] leading-[1.65] text-mute">{text}</p>
-                </motion.li>
-              ))}
-            </ol>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-ink px-6 py-5 text-white">
-              <div>
-                <b className="block text-[17px]">Continuous client relationship</b>
-                <p className="mt-1 text-[14px] text-white/70">There is a process, but we are always just a call away.</p>
-              </div>
-              <Link href="/contact-us" className={btnYellow}>
-                Talk to us <ArrowRight size={15} />
-              </Link>
-            </div>
+            {/* Coded 7-step process (client doc 30.11.2026), animated and responsive */}
+            <ProcessFlow />
           </div>
         </section>
 
-        {/* Expertise */}
-        <section className={cn(wrap, "py-[100px] max-[560px]:py-16")}>
+        {/* Expertise: services list from the client doc (30.11.2026), each opening its page */}
+        <section className={cn(wrap, sectionY)}>
           <SectionHeading
             eyebrow="OUR EXPERTISE"
             title="What We Help With."
             description="Our team and professional partners bring practical experience across these areas."
           />
           <ul className="mt-10 grid grid-cols-3 gap-3 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
-            {expertise.map((e, i) => (
-              <motion.li
-                key={e}
-                {...reveal(i % 6)}
-                className="flex items-center gap-3 rounded-lg border border-line bg-white px-4 py-4 text-[15px] font-bold transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_14px_30px_rgba(2,72,169,.1)]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/aeon-bullet.png" alt="" aria-hidden="true" className="size-7 shrink-0" />
-                {e}
+            {expertise.map(([e, page], i) => (
+              <motion.li key={e} {...reveal(i % 6)}>
+                <Link
+                  href={links.service(page ?? e, "") || links.category(page ?? e)}
+                  className="flex h-full items-center gap-3 rounded-lg border border-line bg-white px-4 py-4 text-[15px] font-bold transition hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand hover:shadow-[0_14px_30px_rgba(2,72,169,.1)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/brand/aeon-bullet.png" alt="" aria-hidden="true" className="size-7 shrink-0" />
+                  {e}
+                </Link>
               </motion.li>
             ))}
           </ul>
@@ -198,139 +247,23 @@ export function AboutContent() {
         </section>
 
         {/* Team */}
-        <section className="bg-sky py-[100px] max-[560px]:py-16">
+        {/* TODO(client): team profiles come from the client's separate "Team Profile" document. */}
+        <section className={cn("bg-sky", sectionY)}>
           <div className={wrap}>
             <SectionHeading
               eyebrow="OUR TEAM, OUR STRENGTH"
               title="The People Behind Aeon."
               description="Young, enthusiastic and highly motivated professionals, extensively experienced in their domains, providing a wide range of corporate and business advisory services to clients and their stakeholders."
             />
-            <motion.article
-              {...reveal()}
-              className="mt-10 grid grid-cols-[260px_1fr] gap-8 rounded-lg bg-white p-8 shadow-[0_24px_60px_rgba(11,27,77,.08)] max-[800px]:grid-cols-1 max-[560px]:p-5"
-            >
-              <div>
-                {/* Photo to be supplied by the client. */}
-                <div className="grid aspect-[4/5] w-full place-items-center rounded-lg bg-[linear-gradient(160deg,#eaf3ff,#cfe5ff)] text-brand/50 max-[800px]:max-w-[260px]">
-                  <UserRound size={96} strokeWidth={1.2} />
-                </div>
-                <b className="mt-4 block text-[20px] tracking-[-0.02em]">Dev Kumar Panda</b>
-                <span className="text-[14px] font-semibold text-brand">Founder, Aeon Corporate</span>
-                <p className="mt-1 text-[13px] text-mute">ACS · Commerce and law graduate</p>
-              </div>
-              <div className="grid content-start gap-4 text-[15px] leading-[1.8] text-mute">
-                <p>
-                  Mr. Dev Kumar Panda has over two decades of experience in corporate and commercial laws. He has worked with renowned corporates, where he led the legal, compliance and corporate secretarial function, before moving into practice. He has advised clients on business structuring, day-to-day corporate and commercial legal needs, labour law matters, drafting and negotiating commercial contracts, and intellectual property rights.
-                </p>
-                <p>
-                  He is also involved in investment advisory, and has advised early-stage startups, growth-stage companies and private equity funds, including structuring and day-to-day legal support for a YC startup and investee group. He has worked on private equity and business transfer transactions from term sheet and due diligence through to drafting, negotiation and execution, and advises extensively on SEBI, IRDA and RBI regulations, foreign direct investment and overseas direct investment.
-                </p>
-                <p>
-                  He specialises in corporate restructuring, including mergers, demergers, compromises and arrangements, reduction of capital, slump sales, minority squeeze-outs, family settlements and succession planning.
-                </p>
-              </div>
-            </motion.article>
+            <TeamGrid members={team} />
             <p className="mt-6 rounded-lg bg-white px-6 py-5 text-center text-[17px] font-extrabold tracking-[-0.01em]">
               …and <span className="text-brand">40+ professional experts</span> who make it happen for you!
             </p>
           </div>
         </section>
 
-        {/* Presence */}
-        <section className={cn(wrap, "grid grid-cols-[1fr_1fr] items-center gap-14 py-[100px] max-[900px]:grid-cols-1 max-[560px]:py-16")}>
-          <motion.div {...reveal()}>
-            <Eyebrow>ONLINE EASE, LOCAL REACH</Eyebrow>
-            <h2 className="text-[clamp(28px,3.4vw,42px)] leading-[1.08] font-extrabold tracking-[-0.03em]">
-              Technology with a personal touch, across India.
-            </h2>
-            <p className="mt-5 text-[15.5px] leading-[1.8] text-mute">
-              We combine technology with a personalised human approach to deliver business and professional services across India and select international jurisdictions. Our in-house team works with a network of independent professionals with deep domain expertise in more than 15 cities and towns, so services stay responsive, efficient and locally informed across India&apos;s key business and commercial centres.
-            </p>
-            <Image
-              src="/illustrations/online-ease-local-reach.jpg"
-              alt="Online ease, local reach: digital convenience, expert team, pan-India presence and personalised service"
-              width={650}
-              height={366}
-              className="mt-6 w-full rounded-lg border border-line shadow-[0_18px_44px_rgba(11,27,77,.1)]"
-            />
-          </motion.div>
-          <motion.div {...reveal(1)}>
-            <b className="text-[12px] font-black tracking-[.16em] text-brand">OUR PRESENCE</b>
-            <ul className="mt-4 grid grid-cols-2 gap-3 max-[420px]:grid-cols-1">
-              {cities.map((c) => (
-                <li key={c} className="flex items-center gap-3 rounded-lg border border-line bg-white px-4 py-4 font-bold">
-                  <span className="grid size-10 place-items-center rounded-md bg-pale text-brand">
-                    <MapPin size={19} />
-                  </span>
-                  {c}
-                </li>
-              ))}
-              <li className="flex items-center gap-3 rounded-lg bg-ink px-4 py-4 font-bold text-white">
-                <span className="grid size-10 place-items-center rounded-md bg-white/10 text-sun">
-                  <ColorIcon name="network" size={22} />
-                </span>
-                15+ cities & towns
-              </li>
-            </ul>
-            <b className="mt-7 block text-[12px] font-black tracking-[.16em] text-brand">QUICK ENQUIRIES</b>
-            <div className="mt-4 grid grid-cols-2 gap-3 max-[420px]:grid-cols-1">
-              <a href={`tel:+${contactInfo.phone}`} className="flex items-center gap-3 rounded-lg bg-pale px-4 py-4 text-[14px] font-bold hover:text-brand">
-                <Phone size={18} className="shrink-0 text-brand" /> {contactInfo.phoneDisplay}
-              </a>
-              <a href={`https://wa.me/${contactInfo.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg bg-pale px-4 py-4 text-[14px] font-bold hover:text-brand">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/whatsapp.png" alt="" className="size-[18px] shrink-0" /> WhatsApp us
-              </a>
-              <a href="mailto:support@aeoncorporate.com" className="flex items-center gap-3 rounded-lg bg-pale px-4 py-4 text-[14px] font-bold hover:text-brand">
-                <Mail size={18} className="shrink-0 text-brand" /> support@aeoncorporate.com
-              </a>
-              <span className="flex items-center gap-3 rounded-lg bg-pale px-4 py-4 text-[14px] font-bold">
-                <Clock size={18} className="shrink-0 text-brand" /> We reply within 24 hours
-              </span>
-            </div>
-          </motion.div>
-        </section>
+        <OnlineEase />
 
-        {/* The Aeon difference */}
-        <section className="relative overflow-hidden bg-ink py-[100px] text-white max-[560px]:py-16">
-          <div aria-hidden="true" className="absolute -top-24 left-1/3 size-96 rounded-full bg-brand/30 blur-[120px]" />
-          <div className={cn(wrap, "relative grid grid-cols-[0.9fr_1.1fr] gap-14 max-[900px]:grid-cols-1")}>
-            <div>
-              <Eyebrow className="text-sun">THE AEON DIFFERENCE</Eyebrow>
-              <h2 className="text-[clamp(30px,3.7vw,48px)] leading-[1.06] font-extrabold tracking-[-0.035em]">
-                Beyond Advice. Building Business Confidence.
-              </h2>
-              <Link href="/contact-us" className={cn(btnYellow, "mt-8")}>
-                Start a conversation <ArrowRight size={15} />
-              </Link>
-            </div>
-            <div className="grid gap-4 text-[15.5px] leading-[1.8] text-white/75">
-              <p>
-                At Aeon, we believe that exceptional advisory goes beyond providing answers. It is about creating clarity, enabling informed decisions and delivering meaningful outcomes.
-              </p>
-              <p>
-                We bring together multidisciplinary domain expertise and industry insight with a practical understanding of business realities, gained through our teams&apos; extensive corporate experience, to deliver solutions that are relevant, responsive and result-oriented.
-              </p>
-              <p>
-                From setting up a business to navigating regulatory requirements, managing compliance and facilitating strategic growth, we partner with our clients at every stage of their journey. Our approach is built on professional excellence, personalised attention, proactive support and an unwavering commitment to delivering value.
-              </p>
-              <p className="text-[17px] font-bold text-white">
-                With Aeon, you gain more than an advisor. You gain a partner invested in your progress.
-              </p>
-            </div>
-          </div>
-          <ul className={cn(wrap, "relative mt-14 grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[480px]:grid-cols-1")}>
-            {values.map(({ icon: Icon, title, text }, i) => (
-              <motion.li key={title} {...reveal(i)} className="rounded-lg border border-white/10 bg-white/[.06] p-6">
-                <span className="grid size-11 place-items-center rounded-md bg-white/10 text-sun">
-                  <Icon size={22} />
-                </span>
-                <b className="mt-4 block text-[18px]">{title}</b>
-                <p className="mt-1 text-[14px] text-white/65">{text}</p>
-              </motion.li>
-            ))}
-          </ul>
-        </section>
       </main>
     </MotionConfig>
   )

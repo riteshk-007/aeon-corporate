@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
-  Briefcase, ChevronsUpDown, PanelTop, Inbox, KeyRound, LayoutDashboard, LogOut,
+  Briefcase, ChevronsUpDown, PanelTop, Inbox, KeyRound, Images, LayoutDashboard, LogOut, Mail,
   ScrollText, ShieldCheck, Users,
 } from "lucide-react"
 import { toast } from "sonner"
@@ -29,6 +29,8 @@ const icons: Record<NavItem["icon"], typeof Users> = {
   navigation: PanelTop,
   careers: Briefcase,
   enquiries: Inbox,
+  newsletter: Mail,
+  media: Images,
   users: Users,
   roles: ShieldCheck,
   audit: ScrollText,

@@ -14,8 +14,7 @@ import {
   dots,
   reveal,
   wrap,
-  btnBlue,
-} from "@/components/site/ui"
+  btnBlue, TwoTone } from "@/components/site/ui"
 import { Highlight, PageHero } from "@/components/site/page-hero"
 
 const culture = [
@@ -128,7 +127,7 @@ export function WorkContent() {
         />
 
         {/* Why join */}
-        <section className={cn(wrap, "py-[100px] max-[560px]:py-16")}>
+        <section className={cn(wrap, "py-14 max-[560px]:py-10")}>
           <div className="grid grid-cols-[1.05fr_0.95fr] items-center gap-16 max-[1024px]:gap-10 max-[900px]:grid-cols-1">
             <motion.div {...reveal()}>
               <Eyebrow>WHY JOIN AEON?</Eyebrow>
@@ -172,7 +171,7 @@ export function WorkContent() {
         </section>
 
         {/* Culture */}
-        <section className="bg-sky py-[100px] max-[560px]:py-16">
+        <section className="bg-sky py-14 max-[560px]:py-10">
           <div className={wrap}>
             <SectionHeading
               eyebrow="LIFE AT AEON"
@@ -228,7 +227,7 @@ export function WorkContent() {
         </section>
 
         {/* Benefits */}
-        <section className={cn(wrap, "py-[100px] max-[560px]:py-16")}>
+        <section className={cn(wrap, "py-14 max-[560px]:py-10")}>
           <SectionHeading
             eyebrow="PERKS"
             title="A handful of benefits that matter."
@@ -253,7 +252,7 @@ export function WorkContent() {
         </section>
 
         {/* Moments */}
-        <section className="relative overflow-hidden bg-ink py-[100px] text-white max-[560px]:py-16">
+        <section className="relative overflow-hidden bg-ink py-14 text-white max-[560px]:py-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(2,72,169,.4),transparent_35%)]" />
           <div className={cn(wrap, "relative")}>
             <SectionHeading
@@ -282,7 +281,7 @@ export function WorkContent() {
         </section>
 
         {/* CTA */}
-        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-20 text-white max-[560px]:py-14">
+        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-14 text-white max-[560px]:py-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:22px_22px] opacity-[.2] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
           <div
             className={cn(
@@ -293,7 +292,7 @@ export function WorkContent() {
             <div>
               <Eyebrow className="text-sun">JOIN THE TEAM</Eyebrow>
               <h2 className="max-w-[640px] text-[clamp(30px,4vw,52px)] leading-[1.02] font-bold tracking-[-0.04em]">
-                Ready to build your career with Aeon?
+                <TwoTone text="Ready to build your career with Aeon?" light />
               </h2>
             </div>
             <Link href="/career" className={btnWhite}>

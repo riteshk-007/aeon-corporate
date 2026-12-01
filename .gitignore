@@ -60,3 +60,6 @@ __v0_jsx-dev-runtime.ts
 .design-cache/
 .v0-trash/
 .vercel/
+
+# Client feedback notes, prompts and doc images (private, not for the repo)
+client-feedback/

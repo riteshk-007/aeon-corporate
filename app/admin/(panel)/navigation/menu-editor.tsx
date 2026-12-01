@@ -233,7 +233,7 @@ export function MenuEditor({
       ) : (
         <>
           {/* Menu name + where clicking it goes */}
-          <Card className="grid gap-4 p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+          <Card className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
             <label className="grid gap-1.5 text-[13px] font-bold">
               Menu name
               <Input value={top.label} disabled={ro} maxLength={80} onChange={(e) => change((t) => { t[topIdx].label = e.target.value })} />
@@ -253,21 +253,22 @@ export function MenuEditor({
 
           {/* 2 + 3. Same layout as the website dropdown */}
           <Card className="overflow-hidden">
-            <div className="grid min-h-[360px] md:grid-cols-[270px_1fr]">
+            <div className="grid min-h-[360px] md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,290px)_minmax(0,1fr)]">
               {/* Left: categories */}
-              <div className="border-b border-line bg-[#f6faff] p-3 md:border-r md:border-b-0">
+              <div className="min-w-0 border-b border-line bg-[#f6faff] p-3 md:border-r md:border-b-0">
                 <p className="mb-2 px-1 text-[12px] font-black tracking-[.12em] text-mute uppercase">2. Categories (left side)</p>
-                <ul className="grid gap-1">
+                {/* Phones/tablets: one scrollable row of chips. Desktop: a vertical list. */}
+                <ul className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin] md:grid md:max-h-[560px] md:gap-1 md:overflow-x-visible md:overflow-y-auto md:pb-0">
                   {top.categories.map((c, i) => (
-                    <li key={i}>
+                    <li key={i} className="shrink-0 md:min-w-0">
                       <button
                         type="button"
                         onClick={() => setCi(i)}
                         aria-pressed={i === catIdx}
-                        className={cn("flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-[14px] font-semibold transition", i === catIdx ? "bg-brand text-white shadow-[0_8px_18px_rgba(2,72,169,.25)]" : "text-ink hover:bg-pale")}
+                        className={cn("flex w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-[14px] font-semibold whitespace-nowrap transition max-md:border max-md:border-line max-md:bg-white", i === catIdx ? "bg-brand text-white shadow-[0_8px_18px_rgba(2,72,169,.25)] max-md:border-brand max-md:bg-brand" : "text-ink hover:bg-pale")}
                       >
-                        <span className="truncate">{c.label || "Untitled"}</span>
-                        <ChevronRight size={15} className="shrink-0 opacity-70" />
+                        <span className="min-w-0 truncate">{c.label || "Untitled"}</span>
+                        <ChevronRight size={15} className="shrink-0 opacity-70 max-md:hidden" />
                       </button>
                     </li>
                   ))}
@@ -288,7 +289,7 @@ export function MenuEditor({
               </div>
 
               {/* Right: links of the chosen category */}
-              <div className="p-4 sm:p-5">
+              <div className="min-w-0 p-4 sm:p-5">
                 {!cat ? (
                   <p className="text-[14px] text-mute">Add a category on the left to start adding links.</p>
                 ) : (
@@ -310,7 +311,7 @@ export function MenuEditor({
                     <p className="text-[12px] font-black tracking-[.12em] text-mute uppercase">3. Links shown on the right</p>
                     <ul className="grid gap-2">
                       {cat.links.map((l, li) => (
-                        <li key={li} className="grid gap-2 rounded-xl bg-[#f8fbff] p-2.5 ring-1 ring-line sm:grid-cols-[1fr_1fr_auto] sm:items-start">
+                        <li key={li} className="grid min-w-0 gap-2 rounded-xl bg-[#f8fbff] p-2.5 ring-1 ring-line xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] xl:items-start">
                           <Input aria-label="Link name" placeholder="Link name (what people read)" value={l.label} disabled={ro} maxLength={80} onChange={(e) => change((t) => { t[topIdx].categories[catIdx].links[li].label = e.target.value })} />
                           <PagePicker services={services} key={`l-${topIdx}-${catIdx}-${li}`} label="Page this link opens" value={l.href} disabled={ro} onChange={(v) => change((t) => { t[topIdx].categories[catIdx].links[li].href = v })} />
                           <div className="flex flex-wrap items-center gap-0.5">

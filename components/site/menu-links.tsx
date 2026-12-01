@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo } from "react"
 import type { MenuTop } from "@/lib/menu"
+import { catSlug } from "@/lib/categories"
 
 const MenuContext = createContext<MenuTop[]>([])
 
@@ -33,11 +34,30 @@ export function useMenuLinks() {
           all.find((l) => norm(l.label).includes(n) || n.includes(norm(l.label)))
         return hit?.href ?? fallback
       },
+      /** A menu group (e.g. "Legal Support") by name: its category page listing all its services. */
+      category(name: string, fallback = "/contact-us") {
+        const n = norm(name)
+        const cats = menu.flatMap((t) => t.categories)
+        const hit =
+          cats.find((c) => norm(c.label) === n) ??
+          cats.find((c) => norm(c.label).includes(n) || n.includes(norm(c.label)))
+        if (!hit) return fallback
+        return hit.links.length ? `/categories/${catSlug(hit.label)}` : hit.href || fallback
+      },
+      /** A top menu (e.g. "Startup"): its category page with all its groups. */
       section(name: string, fallback = "/contact-us") {
         const n = norm(name)
         const top = menu.find((t) => norm(t.label) === n)
-        return top?.categories[0]?.links[0]?.href ?? top?.href ?? fallback
+        if (!top) return fallback
+        if (top.categories.length > 1) return `/categories/${catSlug(top.label)}`
+        if (top.categories[0]?.links.length) return `/categories/${catSlug(top.categories[0].label)}`
+        return top.href || fallback
       },
     }
   }, [menu])
+}
+
+/** The whole admin-edited menu (for components that list it). */
+export function useMenu() {
+  return useContext(MenuContext)
 }

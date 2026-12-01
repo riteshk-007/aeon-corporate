@@ -32,9 +32,21 @@ export const MODULES = [
     actions: ["view", "create", "edit", "delete"],
   },
   {
+    key: "media",
+    label: "Media",
+    description: "Photos on the public Media page: upload, replace, order, hide and delete.",
+    actions: ["view", "create", "edit", "delete"],
+  },
+  {
     key: "enquiries",
     label: "Enquiries",
     description: "Leads from contact and partner forms.",
+    actions: ["view", "edit", "delete"],
+  },
+  {
+    key: "newsletter",
+    label: "Newsletter",
+    description: "Aeon Express subscribers: export the list, unsubscribe or delete a person.",
     actions: ["view", "edit", "delete"],
   },
   {

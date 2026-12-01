@@ -2,27 +2,14 @@
 
 import Link from "next/link"
 import { MotionConfig, motion } from "framer-motion"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Clock,
-  Mail,
-  MapPin,
-  MessageCircle,
-} from "lucide-react"
+import { ArrowRight, ArrowUpRight, CalendarCheck, Clock, Mail, Phone, ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
-import {
-  Eyebrow,
-  SectionHeading,
-  btnWhite,
-  reveal,
-  wrap,
-  btnBlue,
-} from "@/components/site/ui"
+import { Eyebrow, btnBlue, reveal, wrap, TwoTone } from "@/components/site/ui"
 import { Highlight, PageHero } from "@/components/site/page-hero"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
-import { STATES } from "@/lib/states"
-import { contactInfo } from "@/lib/site-data"
+import { GET_IN_TOUCH, contactInfo } from "@/lib/site-data"
+import { FlagIN, FlagUS } from "@/components/site/flags"
+import { SocialIcons } from "@/components/site/social-icons"
 
 const fields: LeadField[] = [
   {
@@ -47,13 +34,7 @@ const fields: LeadField[] = [
     required: true,
     autoComplete: "tel",
     placeholder: "10-digit mobile number",
-  },
-  {
-    name: "state",
-    label: "State",
-    type: "select",
-    required: true,
-    options: STATES,
+    full: true,
   },
   {
     name: "message",
@@ -62,48 +43,6 @@ const fields: LeadField[] = [
     placeholder: "Tell us about your requirement",
   },
 ]
-
-const channels = [
-  {
-    icon: MessageCircle,
-    label: "Quick enquiries",
-    lines: [
-      { text: `Call ${contactInfo.phoneDisplay}`, href: `tel:+${contactInfo.phone}` },
-      { text: "WhatsApp us", href: `https://wa.me/${contactInfo.whatsapp}` },
-      { text: "Our team gets back to you within 24 hours", href: "#quick-support" },
-    ],
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    lines: [
-      {
-        text: "Sales: support@aeoncorporate.com",
-        href: "mailto:support@aeoncorporate.com",
-      },
-      {
-        text: "Support: help@aeoncorporate.com",
-        href: "mailto:help@aeoncorporate.com",
-      },
-      {
-        text: "Careers: hr@aeoncorporate.com",
-        href: "mailto:hr@aeoncorporate.com",
-      },
-    ],
-  },
-  {
-    icon: Clock,
-    label: "Support",
-    lines: [
-      {
-        text: "Our team replies promptly during working days.",
-        href: undefined,
-      },
-    ],
-  },
-]
-
-const socials = ["Facebook", "X", "Instagram", "LinkedIn", "YouTube"]
 
 export function ContactContent() {
   return (
@@ -134,113 +73,101 @@ export function ContactContent() {
           icons={["mail", "advisory", "bolt"]}
         />
 
-        <section
-          id="quick-support"
-          className={cn(wrap, "scroll-mt-24 py-[100px] max-[560px]:py-16")}
-        >
-          <div className="grid grid-cols-[1.05fr_0.95fr] items-start gap-12 max-[1024px]:gap-8 max-[900px]:grid-cols-1">
-            <motion.div
+        <section id="quick-support" className={cn(wrap, "scroll-mt-24 py-14 max-[560px]:py-10")}>
+          <div className="grid grid-cols-[0.85fr_1.15fr] items-stretch gap-6 max-[960px]:grid-cols-1">
+            {/* Left: ways to reach us */}
+            <motion.aside
               {...reveal()}
-              className="rounded-xl bg-white p-8 shadow-[0_30px_70px_rgba(11,27,77,.14)] ring-1 ring-line max-[560px]:rounded-lg max-[560px]:p-5"
+              className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#0b1b4d,#0248A9_75%,#1a6fe0)] p-8 text-white shadow-[0_28px_70px_rgba(2,72,169,.3)] max-[560px]:p-5"
             >
+              <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-sun/30 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
+              <div className="relative">
+                <p className="text-[12px] font-black tracking-[.2em] text-sun">TALK TO US</p>
+                <h2 className="mt-1 text-[clamp(24px,2.6vw,32px)] leading-tight font-extrabold tracking-[-0.03em]">We&apos;re a call away.</h2>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-white/75">Pick what suits you. Our team replies within 24 hours on working days.</p>
+
+                <div className="mt-6 grid gap-3">
+                  {[
+                    { href: `tel:+${contactInfo.phone}`, label: "Call us", sub: contactInfo.phoneDisplay, icon: <Phone size={19} />, bg: "bg-[linear-gradient(135deg,#1a6fe0,#0248A9)]" },
+                    {
+                      href: `https://wa.me/${contactInfo.whatsapp}`,
+                      label: "WhatsApp",
+                      sub: "Chat with us",
+                      // eslint-disable-next-line @next/next/no-img-element
+                      icon: <img src="/brand/whatsapp.png" alt="" aria-hidden="true" width={24} height={24} className="size-6" />,
+                      bg: "bg-white",
+                      ext: true,
+                    },
+                    { href: GET_IN_TOUCH, label: "Book a consultation", sub: "Pick a 30-minute slot", icon: <CalendarCheck size={19} />, bg: "bg-[linear-gradient(135deg,#ff9a52,#FD6902)]", booking: true },
+                  ].map((x) => (
+                    <a
+                      key={x.label}
+                      href={x.booking && contactInfo.bookingUrl ? contactInfo.bookingUrl : x.href}
+                      {...(x.ext || (x.booking && contactInfo.bookingUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group flex items-center gap-4 rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/15"
+                    >
+                      <span className={`grid size-12 shrink-0 place-items-center rounded-full text-white shadow-[0_8px_18px_rgba(0,0,0,.25)] transition group-hover:scale-110 ${x.bg}`}>{x.icon}</span>
+                      <span className="min-w-0 flex-1">
+                        <b className="block text-[16px]">{x.label}</b>
+                        <span className="text-[13px] text-white/70">{x.sub}</span>
+                      </span>
+                      <ArrowUpRight size={18} className="shrink-0 text-sun" />
+                    </a>
+                  ))}
+                </div>
+
+                <div className="mt-6 grid gap-2 border-t border-white/15 pt-5 text-[14px]">
+                  <b className="text-[12px] font-black tracking-[.18em] text-white/60">EMAIL US</b>
+                  {[
+                    ["Business enquiries", "support@aeoncorporate.com"],
+                    ["Help & support", "help@aeoncorporate.com"],
+                    ["Careers", "hr@aeoncorporate.com"],
+                  ].map(([k, v]) => (
+                    <a key={v} href={`mailto:${v}`} className="flex flex-wrap items-center justify-between gap-x-3 rounded-lg px-1 py-1 hover:text-sun">
+                      <span className="text-white/65">{k}</span>
+                      <span className="flex items-center gap-1.5 font-semibold"><Mail size={14} className="text-sun" /> {v}</span>
+                    </a>
+                  ))}
+                </div>
+
+                <div className="mt-5 border-t border-white/15 pt-5">
+                  <b className="text-[12px] font-black tracking-[.18em] text-white/60">OUR OFFICES</b>
+                  <p className="mt-2 flex items-center gap-2 text-[14px]"><FlagIN className="h-3.5 w-5 shrink-0" /> {contactInfo.cities.join(" · ")}</p>
+                  {contactInfo.globalCities.map((c) => (
+                    <p key={c} className="mt-1.5 flex items-center gap-2 text-[14px]"><FlagUS className="h-3.5 w-5 shrink-0" /> {c}</p>
+                  ))}
+                  <p className="mt-2 flex items-center gap-2 text-[13px] text-white/70"><Clock size={14} className="text-sun" /> We reply within 24 hours on working days</p>
+                </div>
+
+                <div className="mt-5 border-t border-white/15 pt-5">
+                  <b className="text-[12px] font-black tracking-[.18em] text-white/60">FOLLOW US</b>
+                  <SocialIcons className="mt-3" />
+                </div>
+              </div>
+            </motion.aside>
+
+            {/* Right: the form */}
+            <motion.div {...reveal(1)} className="rounded-3xl bg-white p-8 shadow-[0_24px_60px_rgba(11,27,77,.1)] ring-1 ring-line max-[560px]:p-5">
               <Eyebrow>QUICK SUPPORT</Eyebrow>
-              <h2 className="mb-6 text-[clamp(26px,3vw,36px)] leading-[1.1] font-extrabold tracking-[-0.03em]">
-                Send us a message
+              <h2 className="text-[clamp(26px,3vw,36px)] leading-[1.1] font-extrabold tracking-[-0.03em]">
+                <TwoTone text="Send us a message" />
               </h2>
+              <p className="mt-2 mb-6 text-[14.5px] text-mute">Tell us what you need. Fields marked * are required.</p>
               <LeadForm
                 fields={fields}
                 kind="contact"
+                formName="Contact page form"
                 marketing
-                submitLabel="Submit"
+                submitLabel="Send message"
                 successTitle="Thanks, we got your message"
-                successText="A member of our team will get back to you shortly."
+                successText="A member of our team will get back to you within 24 hours. We have also emailed you a confirmation."
               />
-              <div className="mt-8 border-t border-line pt-6">
-                <p className="mb-3 text-[12px] font-black tracking-[.14em] text-mute uppercase">
-                  Follow us
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {socials.map((s) => (
-                    <li key={s}>
-                      <a
-                        href="/#contact"
-                        aria-label={`Aeon Corporate on ${s}`}
-                        className="rounded-full border border-line px-4 py-2 text-[13px] font-bold transition hover:border-brand hover:bg-brand hover:text-white"
-                      >
-                        {s}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <p className="mt-4 flex items-start gap-2 text-[12.5px] leading-relaxed text-mute">
+                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-brand" />
+                Your details are used only to reply to you, as per our Privacy Policy (DPDP Act, 2023). You can ask us to delete them any time.
+              </p>
             </motion.div>
-
-            <div className="grid gap-5">
-              {channels.map((c, i) => (
-                <motion.div
-                  key={c.label}
-                  {...reveal(i)}
-                  className="flex gap-4 rounded-xl border border-line bg-[#f2f8ff] p-6 transition hover:border-brand/40 hover:bg-white hover:shadow-[0_18px_40px_rgba(2,72,169,.1)]"
-                >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand text-white">
-                    <c.icon size={21} />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-[17px] font-bold">{c.label}</h3>
-                    <ul className="mt-2 grid gap-1.5">
-                      {c.lines.map((l) => (
-                        <li
-                          key={l.text}
-                          className="text-[14px] leading-snug text-mute"
-                        >
-                          {l.href ? (
-                            <a
-                              href={l.href}
-                              className="break-words hover:text-brand"
-                            >
-                              {l.text}
-                            </a>
-                          ) : (
-                            l.text
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-sky py-[100px] max-[560px]:py-16">
-          <div className={wrap}>
-            <SectionHeading
-              eyebrow="OUR PRESENCE"
-              title="Online ease, local reach."
-              description="Our in-house team and network of independent professionals serve clients across India's key business centres. Please reach out before visiting."
-            />
-            <motion.article
-              {...reveal()}
-              className="mt-10 grid max-w-[720px] grid-cols-[auto_1fr] gap-5 rounded-xl bg-white p-7 shadow-[0_24px_60px_rgba(11,27,77,.1)] max-[560px]:grid-cols-1 max-[560px]:p-5"
-            >
-              <span className="grid size-14 place-items-center rounded-lg bg-[#eaf3ff] text-brand">
-                <MapPin size={26} />
-              </span>
-              <div>
-                <h3 className="text-xl font-bold">Where we are</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {["Delhi", "Mumbai", "Bangalore", "Raipur", "Dehradun"].map((c) => (
-                    <li key={c} className="rounded-md bg-[#eaf3ff] px-3 py-1.5 text-[14px] font-bold text-ink">
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-[14px] leading-[1.7] text-mute">
-                  With professionals in more than 15 cities and towns across India.
-                </p>
-              </div>
-            </motion.article>
           </div>
         </section>
       </main>

@@ -13,8 +13,7 @@ import {
   btnWhite,
   btnYellow,
   reveal,
-  wrap,
-} from "@/components/site/ui"
+  wrap, TwoTone } from "@/components/site/ui"
 import { Highlight, PageHero } from "@/components/site/page-hero"
 
 const filters = [
@@ -122,7 +121,7 @@ export function ReviewsContent() {
         <section
           className={cn(
             wrap,
-            "pt-[90px] pb-[100px] max-[560px]:pt-14 max-[560px]:pb-16",
+            "py-14 max-[560px]:py-10",
           )}
         >
           <motion.div
@@ -208,7 +207,7 @@ export function ReviewsContent() {
         </section>
 
         {/* Feedback banner */}
-        <section className="bg-sky py-[90px] max-[560px]:py-14">
+        <section className="bg-sky py-14 max-[560px]:py-10">
           <div
             className={cn(
               wrap,
@@ -218,7 +217,7 @@ export function ReviewsContent() {
             <motion.div {...reveal()}>
               <Eyebrow>YOUR FEEDBACK MATTERS</Eyebrow>
               <h2 className="text-[clamp(28px,3.4vw,42px)] leading-[1.08] font-extrabold tracking-[-0.03em]">
-                Happy with our service? Tell others. Not happy? Tell us.
+                <TwoTone text="Happy with our service? Tell others. Not happy? Tell us." />
               </h2>
               <p className="mt-5 max-w-[520px] text-[15px] leading-[1.75] text-mute">
                 If something fell short, write to us and we&apos;ll work to put

@@ -144,7 +144,48 @@ export const contactInfo = {
   whatsapp: "919873269737",
   phoneDisplay: "+91 98732 69737",
   cities: ["Delhi", "Mumbai", "Bangalore", "Raipur", "Dehradun"],
+  /** Offices outside India (client doc 30.11.2026). */
+  globalCities: ["Houston, Texas"],
+  /**
+   * "Book a consultation" slot-booking link (e.g. a Calendly page). TODO(client): Ritesh to share the
+   * booking link; while empty, the button opens the contact page.
+   */
+  bookingUrl: "https://calendly.com/aeoncorporate/30min",
 }
+
+/**
+ * "More" dropdown in the header (client doc 30.11.2026). The live menu lives in the database (Admin >
+ * Navigation); `pnpm exec tsx prisma/apply-more-menu.ts` writes this into it.
+ */
+export const MORE_MENU = [
+  { label: "Partner with us", href: "/partner-with-us", links: [] },
+  {
+    label: "Aeon Insights",
+    href: "/aeon-insights",
+    links: [
+      { label: "Newsletters", href: "/aeon-insights#newsletters" },
+      { label: "Articles", href: "/aeon-insights#articles" },
+      { label: "E-Books", href: "/aeon-insights#e-books" },
+    ],
+  },
+  // Career without sub-items (Work with us / Intern with us stay as sections on the Careers page).
+  { label: "Career", href: "/career", links: [] },
+  { label: "Media", href: "/media", links: [] },
+]
+
+/**
+ * Social profiles. TODO(client): add each profile URL; an icon without a URL shows but is not clickable.
+ */
+export const SOCIALS: { key: "facebook" | "x" | "instagram" | "linkedin" | "youtube"; label: string; href: string }[] = [
+  { key: "linkedin", label: "LinkedIn", href: "" },
+  { key: "facebook", label: "Facebook", href: "" },
+  { key: "instagram", label: "Instagram", href: "" },
+  { key: "x", label: "X", href: "" },
+  { key: "youtube", label: "YouTube", href: "" },
+]
+
+/** Hash that opens the site-wide "Get in Touch" form from any link or button. */
+export const GET_IN_TOUCH = "#get-in-touch"
 
 export const companyLinks = [
   { label: "About Us", href: "/about" },
