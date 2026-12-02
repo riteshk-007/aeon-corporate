@@ -140,13 +140,7 @@ export function PartnerContent() {
             </Link>
           }
           chips={["Advocates", "CAs & CSs", "Tax experts", "Investors", "CXOs"]}
-          image={{
-            src: "/illustrations/about-team.png",
-            alt: "Illustration of consultants partnering on a compliance project",
-            width: 900,
-            height: 900,
-            position: "object-top",
-          }}
+          image={{ src: "/illustrations/hero/partner-t.webp", alt: "Illustration of two professionals shaking hands on a bridge between two growing islands", width: 1400, height: 1050, blend: true }}
           note={{ title: "Grow together", sub: "Shared expertise" }}
           icons={["network", "expert", "approved"]}
         />

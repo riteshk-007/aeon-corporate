@@ -22,7 +22,7 @@ export default function AeonInsightsPage() {
         </>
       }
       description="Curated insights on the latest legal developments, regulatory changes, corporate updates and emerging business trends."
-      image="/illustrations/insight-compliance.png"
+      image="/illustrations/hero/insights-t.webp"
       blocks={[
         { id: "newsletters", icon: "email", title: "Newsletters", text: "Aeon Express, our complimentary newsletter, delivered straight to your inbox." },
         { id: "articles", icon: "folder", title: "Articles", text: "Practical reads on compliance, regulation, startups and business growth." },

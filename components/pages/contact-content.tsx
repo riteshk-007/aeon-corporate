@@ -65,12 +65,7 @@ export function ContactContent() {
             </Link>
           }
           chips={["Consulting", "Compliance", "Tax filing", "Business support"]}
-          image={{
-            src: "/illustrations/hero.png",
-            alt: "Illustration of a consultant presenting a compliance dashboard",
-            width: 1400,
-            height: 1032,
-          }}
+          image={{ src: "/illustrations/hero/contact-t.webp", alt: "Illustration of a support desk with phone, email, chat and a booked calendar", width: 1400, height: 1050, blend: true }}
           note={{ title: "We reply promptly", sub: "Working days" }}
           icons={["mail", "advisory", "bolt"]}
         />

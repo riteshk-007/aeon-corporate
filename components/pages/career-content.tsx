@@ -122,12 +122,7 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
             "Business development",
             "Creative",
           ]}
-          image={{
-            src: "/illustrations/story-process.png",
-            alt: "Illustration of a team presenting a process, representing life at Aeon",
-            width: 1400,
-            height: 910,
-          }}
+          image={{ src: "/illustrations/hero/career-t.webp", alt: "Illustration of professionals climbing a staircase of career growth toward a trophy", width: 1400, height: 1050, blend: true }}
           note={{ title: "We are hiring", sub: "Join our team" }}
           icons={["briefcase", "target", "chip"]}
         />

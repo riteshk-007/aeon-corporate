@@ -79,15 +79,7 @@ export function AboutContent() {
           }
           description="Everything your business needs, all under One Roof."
           below={<ServicesRoof />}
-          // TODO(client): "Picture in the right hand side to be changed" — new image to be shared by the client.
-          image={{
-            src: "/photos/office-2.jpg",
-            alt: "A modern Aeon advisory office with a meeting room",
-            width: 1200,
-            height: 1500,
-            position: "object-center",
-            photo: true,
-          }}
+          image={{ src: "/illustrations/hero/about-t.webp", alt: "Illustration of Aeon advisors and the founder meeting around a table in front of a corporate building", width: 1400, height: 1050, blend: true }}
           note={{ title: "Plan • Protect • Grow", sub: "From first call to ongoing support" }}
           icons={["advisory", "shield", "accountant"]}
         />
