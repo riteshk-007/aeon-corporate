@@ -47,7 +47,6 @@ import { Expertise } from "@/components/site/expertise"
 import { ServiceExplorer } from "@/components/site/service-explorer"
 import { ProcessBoard } from "@/components/site/process-board"
 import { HeroLoop } from "@/components/site/hero-loop"
-import { LeadForm } from "@/components/site/lead-form"
 import { SectionShapes } from "@/components/site/section-shapes"
 
 const explorerServices: Record<string, { title: string; description: string }[]> = {
@@ -483,18 +482,17 @@ export default function Page() {
       </section>
 
       {/* "Find your next step": centred search with popular services and an expert prompt */}
-      <section className={cn("relative overflow-hidden bg-[linear-gradient(180deg,#eaf3ff,#f6faff)]", "py-10 max-[560px]:py-8")}>
+      <section className={cn("relative overflow-hidden bg-[linear-gradient(180deg,#eaf3ff,#f6faff)]", sectionY)}>
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
         <span aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-brand/10 blur-3xl" />
         <SectionShapes variant="b" />
         <span aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-sun/15 blur-3xl" />
-        <div className={cn(wrap, "relative grid grid-cols-2 items-center gap-x-10 gap-y-10 max-[1024px]:gap-x-8 max-[900px]:grid-cols-1")}>
-         <div className="min-w-0">
-          <Eyebrow className="mb-2.5">FIND YOUR NEXT STEP</Eyebrow>
+        <div className={cn(wrap, "relative max-w-[900px] text-center")}>
+          <Eyebrow className="mb-2.5 justify-center">FIND YOUR NEXT STEP</Eyebrow>
           <h2 className={cn("text-brand", h2Class)}>
             What can we <span className="text-sun">help you with?</span>
           </h2>
-          <p className="mt-3 max-w-[520px] text-[15.5px] leading-relaxed text-ink/70">
+          <p className="mx-auto mt-3 max-w-[520px] text-[15.5px] leading-relaxed text-ink/70">
             Search for a service, pick a popular one, or simply tell us what you need and an expert will guide you.
           </p>
 
@@ -554,7 +552,7 @@ export default function Page() {
           <p className="mt-8 mb-3 text-[12px] font-black tracking-[.18em] text-brand/80">
             {term.length >= 2 ? "MATCHING SERVICES" : "POPULAR SERVICES"}
           </p>
-          <div className="flex flex-wrap justify-start gap-2.5">
+          <div className="flex flex-wrap justify-center gap-2.5 max-[560px]:-mx-4 max-[560px]:flex-nowrap max-[560px]:justify-start max-[560px]:overflow-x-auto max-[560px]:px-4 max-[560px]:pb-2 max-[560px]:[scrollbar-width:none]">
             {(term.length >= 2
               ? results.map((r) => ({ label: r.title, href: `/services/${r.slug}`, hint: r.category }))
               : (showAllQuick ? quickServices : quickServices.slice(0, QUICK_FIRST)).map(([label, page]) => ({
@@ -567,7 +565,7 @@ export default function Page() {
                 key={item.href + item.label}
                 href={item.href}
                 title={item.hint || undefined}
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-white py-2 pr-3 pl-4 text-[14px] font-semibold text-ink max-[560px]:py-1.5 max-[560px]:pl-3 max-[560px]:text-[13px] shadow-[0_4px_12px_rgba(11,27,77,.04)] transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand hover:shadow-[0_10px_22px_rgba(2,72,169,.12)] motion-reduce:transition-none"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-white py-2 pr-3 pl-4 text-[14px] font-semibold whitespace-nowrap text-ink shadow-[0_4px_12px_rgba(11,27,77,.04)] transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand hover:shadow-[0_10px_22px_rgba(2,72,169,.12)] motion-reduce:transition-none"
               >
                 {item.label}
                 <span className="grid size-6 place-items-center rounded-full bg-[#eaf3ff] text-brand transition group-hover:bg-brand group-hover:text-white">
@@ -596,38 +594,22 @@ export default function Page() {
             )}
           </div>
 
-         </div>
 
-          {/* ask an expert: a short form */}
-          <aside className="relative min-w-0 overflow-hidden rounded-3xl bg-white p-6 shadow-[0_24px_60px_rgba(11,27,77,.12)] ring-1 ring-line max-[560px]:p-5">
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#FD6902)]" />
-            <div className="flex items-center gap-3">
+          {/* expert prompt */}
+          <div className="mx-auto mt-8 flex max-w-[640px] items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 pl-5 text-left shadow-[0_10px_28px_rgba(11,27,77,.06)] max-[560px]:flex-col max-[560px]:items-stretch max-[560px]:text-center">
+            <div className="flex items-center gap-3 max-[560px]:flex-col">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#ff9a52,#FD6902)] text-white shadow-[0_6px_14px_rgba(253,105,2,.35)]">
                 <Sparkles size={18} />
               </span>
               <span>
-                <b className="block text-[18px] leading-tight text-brand">Not sure where to start?</b>
+                <b className="block text-[15.5px] text-ink">Not sure where to start?</b>
                 <span className="text-[13.5px] text-mute">Tell us what you need. An expert replies within 24 hours.</span>
               </span>
             </div>
-            <LeadForm
-              className="mt-4"
-              columns={2}
-              kind="contact"
-              formName="Home page: What can we help you with"
-              marketing
-              fields={[
-                { name: "name", label: "Full name", required: true, autoComplete: "name", placeholder: "Your name" },
-                { name: "email", label: "Email ID", type: "email", required: true, autoComplete: "email", placeholder: "you@example.com" },
-                { name: "phone", label: "Mobile number", type: "tel", required: true, autoComplete: "tel", placeholder: "10-digit mobile number" },
-                { name: "service", label: "Service you need", type: "select", options: [...quickServices.map(([l]) => l), "Something else"], placeholder: "Select a service" },
-                { name: "message", label: "How can we help you?", type: "textarea", rows: 2, placeholder: "Tell us about your requirement" },
-              ]}
-              submitLabel="Talk to an expert"
-              successTitle="Thanks, we got your request"
-              successText="An expert will get back to you within 24 hours. We have also emailed you a confirmation."
-            />
-          </aside>
+            <Link href={GET_IN_TOUCH} className={cn(btnBlue, "shrink-0")}>
+              Talk to an expert <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
       </section>
 

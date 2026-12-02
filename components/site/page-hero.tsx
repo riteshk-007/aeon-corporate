@@ -265,7 +265,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
               </motion.div>
             </motion.div>
           </div>
-          {below && <div className="relative mt-12 pb-6 max-[560px]:mt-9">{below}</div>}
+          {below && <div className="relative mt-12 max-[560px]:mt-9">{below}</div>}
         </div>
       </section>
     </MotionConfig>
