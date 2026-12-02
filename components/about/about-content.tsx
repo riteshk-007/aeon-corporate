@@ -10,7 +10,8 @@ import { OnlineEase } from "@/components/site/online-ease"
 import { ProcessFlow } from "@/components/about/process-flow"
 import { Business360 } from "@/components/about/business-360"
 import { ServicesRoof } from "@/components/site/services-roof"
-import { TeamGrid, type Member } from "@/components/about/team-grid"
+import { TeamGrid } from "@/components/about/team-grid"
+import { team } from "@/components/about/team-data"
 import { GET_IN_TOUCH } from "@/lib/site-data"
 import { useMenuLinks } from "@/components/site/menu-links"
 import { Highlight, PageHero } from "@/components/site/page-hero"
@@ -53,23 +54,6 @@ const values = [
   { icon: Handshake, title: "Trust", text: "Long-term client partnerships" },
   { icon: Network, title: "Integration", text: "Connected service ecosystem" },
   { icon: Cpu, title: "Innovation", text: "Technology-enabled delivery" },
-]
-
-/** Team (client to send photos and profiles for the others). Photo path goes in `photo`. */
-const team: Member[] = [
-  {
-    name: "Dev Kumar Panda",
-    role: "Founder, Aeon Corporate",
-    brief: "ACS, commerce and law graduate with over two decades in corporate and commercial laws, corporate restructuring and SEBI, IRDA and RBI regulation.",
-    profile: [
-      "Mr. Dev Kumar Panda has over two decades of experience in corporate and commercial laws. He has worked with renowned corporates, where he led the legal, compliance and corporate secretarial function, before moving into practice. He has advised clients on business structuring, day-to-day corporate and commercial legal needs, labour law matters, drafting and negotiating commercial contracts, and intellectual property rights.",
-      "He is also involved in investment advisory, and has advised early-stage startups, growth-stage companies and private equity funds, including structuring and day-to-day legal support for a YC startup and investee group. He has worked on private equity and business transfer transactions from term sheet and due diligence through to drafting, negotiation and execution, and advises extensively on SEBI, IRDA and RBI regulations, foreign direct investment and overseas direct investment.",
-      "He specialises in corporate restructuring, including mergers, demergers, compromises and arrangements, reduction of capital, slump sales, minority squeeze-outs, family settlements and succession planning."
-    ],
-  },
-  { name: "Team member", role: "Designation", brief: "Short profile to be shared by the client.", profile: [] },
-  { name: "Team member", role: "Designation", brief: "Short profile to be shared by the client.", profile: [] },
-  { name: "Team member", role: "Designation", brief: "Short profile to be shared by the client.", profile: [] },
 ]
 
 const reveal = (i = 0) => ({
