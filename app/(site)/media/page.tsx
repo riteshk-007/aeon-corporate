@@ -4,6 +4,7 @@ import { Highlight, PageHero } from "@/components/site/page-hero"
 import { sectionY, wrap } from "@/components/site/ui"
 import { getPublishedMedia } from "@/lib/media"
 import { pageMetadata } from "@/lib/seo"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 export const metadata = pageMetadata({
   title: "Media",
@@ -19,7 +20,8 @@ export const dynamic = "force-dynamic"
 export default async function MediaPage() {
   const items = await getPublishedMedia()
   return (
-    <main id="top" className="overflow-hidden">
+    <main id="top" className="relative overflow-hidden">
+    <SectionShapes variant="a" />
       <PageHero
         crumbs={[{ label: "Media" }]}
         eyebrow="MEDIA"

@@ -6,6 +6,7 @@ import { categoryPages } from "@/lib/categories"
 import { pageMetadata } from "@/lib/seo"
 import { GET_IN_TOUCH } from "@/lib/site-data"
 import { btnBlue, h2Class, wrap } from "@/components/site/ui"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 async function find(slug: string) {
   return categoryPages(await getMenu()).find((p) => p.slug === slug)
@@ -30,7 +31,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const total = page.groups.reduce((n, g) => n + g.links.length, 0)
 
   return (
-    <main id="top" className="overflow-x-clip pb-14">
+    <main id="top" className="relative overflow-x-clip pb-14">
+    <SectionShapes variant="b" />
       {/* Full-width hero, same look as the other inner pages */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_55%,#f6efe0_100%)] pt-[120px] pb-12 min-[1025px]:pt-[156px] max-[1024px]:pt-[104px] max-[560px]:pt-[92px] max-[560px]:pb-9">
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-[420px] rounded-full bg-sun/35 blur-[120px]" />

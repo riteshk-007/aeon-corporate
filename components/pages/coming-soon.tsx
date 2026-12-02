@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { GET_IN_TOUCH } from "@/lib/site-data"
 import { PageHero } from "@/components/site/page-hero"
 import { ColorIcon, btnBlue, sectionY, wrap } from "@/components/site/ui"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 type Block = { id: string; icon: string; title: string; text: string }
 
@@ -26,7 +27,8 @@ export function ComingSoonPage({
   blocks: Block[]
 }) {
   return (
-    <main id="top" className="overflow-hidden">
+    <main id="top" className="relative overflow-hidden">
+    <SectionShapes variant="a" />
       <PageHero
         crumbs={[{ label: crumb }]}
         eyebrow={eyebrow}

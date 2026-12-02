@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo"
 import { UnsubscribeForm } from "./unsubscribe-form"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 export const metadata = {
   ...pageMetadata({
@@ -12,7 +13,8 @@ export const metadata = {
 
 export default function UnsubscribePage() {
   return (
-    <main id="top" className="bg-[linear-gradient(180deg,#d3e6fd,#f6faff)] px-4 pt-[150px] pb-20 max-[560px]:pt-[110px]">
+    <main id="top" className="relative overflow-hidden bg-[linear-gradient(180deg,#d3e6fd,#f6faff)] px-4 pt-[150px] pb-20 max-[560px]:pt-[110px]">
+    <SectionShapes variant="a" />
       <div className="mx-auto w-full max-w-[520px] rounded-3xl bg-white p-8 shadow-[0_24px_60px_rgba(11,27,77,.1)] ring-1 ring-line max-[560px]:p-6">
         <p className="text-[12px] font-black tracking-[.2em] text-sun">AEON EXPRESS</p>
         <h1 className="mt-1 text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-brand">Unsubscribe</h1>

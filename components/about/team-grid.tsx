@@ -27,7 +27,6 @@ export function TeamGrid({ members }: { members: Member[] }) {
         <article className="group relative mt-10 grid grid-cols-[300px_1fr] overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_rgba(11,27,77,.1)] ring-1 ring-line max-[860px]:grid-cols-1">
           <div className="relative overflow-hidden bg-[linear-gradient(160deg,#0b1b4d,#0248A9)] max-[860px]:h-72">
             <Photo m={lead} className="h-full min-h-72 transition duration-500 group-hover:scale-105" dark />
-            <span className="absolute top-4 left-4 rounded-full bg-sun px-3 py-1 text-[11px] font-black tracking-[.16em] text-white shadow-[0_8px_18px_rgba(253,105,2,.4)]">FOUNDER</span>
           </div>
           <div className="relative flex flex-col justify-center p-8 max-[560px]:p-5">
             <span aria-hidden="true" className="pointer-events-none absolute -top-10 -right-6 text-[180px] leading-none font-black text-brand/[.05]">&ldquo;</span>

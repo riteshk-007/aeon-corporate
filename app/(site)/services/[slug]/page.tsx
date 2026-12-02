@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ServicesOverviewImage, zoneFor } from "@/components/site/services-overview-image"
 import Link from "next/link"
 import { AeBullet } from "@/components/site/ae-bullet"
 import { notFound } from "next/navigation"
@@ -21,6 +22,7 @@ import { SITE_URL, breadcrumbLd, pageMetadata } from "@/lib/seo"
 import { autoSeoDescription, autoSeoTitle } from "@/lib/seo-auto"
 import { readFaqs, readSections, sectionLook } from "@/lib/services"
 import { iconFor } from "@/lib/icons"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 // Pages are built on first visit and refreshed when saved in the admin panel.
 export const revalidate = 300
@@ -283,7 +285,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   ]
 
   return (
-    <main id="top" className="overflow-x-clip pt-[100px] pb-28 min-[1025px]:pt-[140px] max-[1024px]:pt-[110px] max-[560px]:pt-[92px]">
+    <main id="top" className="relative overflow-x-clip pb-28">
+    <SectionShapes variant="a" />
       <JsonLd
         data={[
           breadcrumbLd([
@@ -316,12 +319,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top: title + what is included, with the enquiry form beside it */}
-        <header className="relative grid grid-cols-[minmax(0,1fr)_400px] items-center gap-8 overflow-hidden rounded-xl bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_50%,#f6efe0_100%)] p-8 max-[1024px]:grid-cols-[minmax(0,1fr)] max-[560px]:p-5">
+      {/* Full-width hero: text on the left, the all-services picture on the right, melting into the blue */}
+      <header className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_55%,#f6efe0_100%)] pt-[124px] pb-10 min-[1025px]:pt-[168px] min-[1025px]:pb-16 max-[1024px]:pt-[110px] max-[560px]:pt-[98px] min-[1025px]:min-h-[620px]">
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-white/50 blur-3xl" />
-          <div className="relative min-w-0">
-            <nav aria-label="Breadcrumb" className="mb-3 flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-[12.5px] font-semibold text-mute">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-28 size-80 rounded-full bg-sun/25 blur-[110px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-4 size-40 bg-[radial-gradient(circle,rgba(2,72,169,.35)_1.6px,transparent_2.2px)] [background-size:16px_16px] [mask-image:radial-gradient(circle,black,transparent_72%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-20 right-[30%] size-72 rounded-full border border-brand/15" />
+          <div className="relative z-[1] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative min-w-0 min-[1025px]:max-w-[40%]">
+            <nav aria-label="Breadcrumb" className="mb-4 flex w-fit max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 rounded-2xl bg-white/85 px-4 py-2 text-[13px] leading-snug font-semibold text-mute shadow-[0_6px_18px_rgba(11,27,77,.06)] ring-1 ring-white">
               <Link href="/" className="hover:text-brand">Home</Link>
               <ChevronRight size={14} className="shrink-0 text-brand/50" />
               {trail.map((t) => (
@@ -344,9 +350,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <Link href={GET_IN_TOUCH} className={`${btnOutline} max-[560px]:w-full`}>{heroBtns[1] ?? "Speak to an expert"}</Link>
             </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.heroImageUrl || `/photos/svc/${visual}.jpg`} alt="" className="relative aspect-[4/3] w-full rounded-xl border-4 border-white object-cover shadow-[0_22px_54px_rgba(11,27,77,.16)] max-[1024px]:hidden" />
+          </div>
+          {s.heroImageUrl ? (
+            <div className="relative z-0 mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 min-[1025px]:absolute min-[1025px]:inset-y-0 min-[1025px]:right-0 min-[1025px]:mt-0 min-[1025px]:flex min-[1025px]:pt-[132px] min-[1025px]:pb-6 min-[1025px]:w-[54%] min-[1025px]:max-w-none min-[1025px]:items-center min-[1025px]:px-0 min-[1025px]:pr-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.heroImageUrl} alt="" className="aspect-[4/3] w-full rounded-xl border-4 border-white object-cover shadow-[0_22px_54px_rgba(11,27,77,.16)]" />
+            </div>
+          ) : (
+            <ServicesOverviewImage
+              zone={zoneFor(trail[0]?.label ?? "", trail[1]?.label ?? "", s.category, s.title)}
+              group={trail[1]?.label || s.category}
+              className="relative mx-auto mt-6 w-full max-w-[760px] max-[1024px]:px-2 min-[1025px]:absolute min-[1025px]:inset-y-0 min-[1025px]:right-0 min-[1025px]:mt-0 min-[1025px]:flex min-[1025px]:w-[58%] min-[1025px]:max-w-none min-[1025px]:items-center min-[1025px]:pt-[132px] min-[1025px]:pb-6"
+            />
+          )}
         </header>
+      <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Generic steps only for pages without their own How It Works */}
         {!processHtml && (

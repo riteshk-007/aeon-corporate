@@ -10,6 +10,7 @@ import { LeadForm, type LeadField } from "@/components/site/lead-form"
 import { GET_IN_TOUCH, contactInfo } from "@/lib/site-data"
 import { FlagIN, FlagUS } from "@/components/site/flags"
 import { SocialIcons } from "@/components/site/social-icons"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 const fields: LeadField[] = [
   {
@@ -47,7 +48,8 @@ const fields: LeadField[] = [
 export function ContactContent() {
   return (
     <MotionConfig reducedMotion="user">
-      <main id="top" className="overflow-hidden">
+      <main id="top" className="relative overflow-hidden">
+      <SectionShapes variant="b" />
         <PageHero
           crumbs={[{ label: "Contact Us" }]}
           eyebrow="CONTACT US"
