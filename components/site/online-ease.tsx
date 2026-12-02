@@ -9,7 +9,7 @@ import { ColorIcon, Eyebrow, TwoTone, h2Class, sectionY, wrap } from "@/componen
 import { FlagIN, FlagUS } from "@/components/site/flags"
 
 const reveal = (i = 0) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: -24 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.2 },
   transition: { duration: 0.5, delay: i * 0.06 },
