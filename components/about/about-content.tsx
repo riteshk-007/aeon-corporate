@@ -16,6 +16,7 @@ import { GET_IN_TOUCH } from "@/lib/site-data"
 import { useMenuLinks } from "@/components/site/menu-links"
 import { Highlight, PageHero } from "@/components/site/page-hero"
 import { ColorIcon, Eyebrow, SectionHeading, btnBlue, h2Class, sectionY, wrap, TwoTone } from "@/components/site/ui"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 /* Content from the client's "About Us" brief (12.11.2026) and team profile. */
 
@@ -190,8 +191,9 @@ export function AboutContent() {
         </section>
 
         {/* Working process: the client's 7-step artwork (client doc 30.11.2026) */}
-        <section className={cn("bg-pale", sectionY)}>
-          <div className={wrap}>
+        <section className={cn("relative overflow-hidden bg-pale", sectionY)}>
+        <SectionShapes variant="a" />
+          <div className={cn(wrap, "relative")}>
             <SectionHeading
               eyebrow="OUR WORKING PROCESS"
               title="Your Journey, Clearly Mapped Out."
@@ -232,8 +234,9 @@ export function AboutContent() {
 
         {/* Team */}
         {/* TODO(client): team profiles come from the client's separate "Team Profile" document. */}
-        <section className={cn("bg-sky", sectionY)}>
-          <div className={wrap}>
+        <section className={cn("relative overflow-hidden bg-sky", sectionY)}>
+        <SectionShapes variant="b" />
+          <div className={cn(wrap, "relative")}>
             <SectionHeading
               eyebrow="OUR TEAM, OUR STRENGTH"
               title="The People Behind Aeon."

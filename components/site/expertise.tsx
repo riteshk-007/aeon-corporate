@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ColorIcon, SectionHeading, sectionY, wrap } from "@/components/site/ui"
 import { useMenuLinks } from "@/components/site/menu-links"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 type Box = { icon: string; image: string; title: string; text: string; group: string }
 
@@ -29,8 +30,9 @@ const VERTICALS: (Box & { section: string; sub: string })[] = [
 export function Expertise() {
   const links = useMenuLinks()
   return (
-    <section id="services" className={cn("bg-sky", sectionY)}>
-      <div className={wrap}>
+    <section id="services" className={cn("relative overflow-hidden bg-sky", sectionY)}>
+    <SectionShapes variant="a" />
+      <div className={cn(wrap, "relative")}>
         <SectionHeading
           eyebrow="OUR EXPERTISE"
           title="Everything Your Business Needs. All in One Place."

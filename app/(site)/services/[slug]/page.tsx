@@ -449,8 +449,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className="mt-2 text-[15px] leading-[1.7] text-ink/75">Tell us about your requirement for {s.title}. An Aeon expert will call you back within 24 hours.</p>
               </div>
               <aside id="enquire" className="relative scroll-mt-32 overflow-hidden rounded-xl border border-white bg-white shadow-[0_22px_54px_rgba(11,27,77,.16)]">
+              <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
                 <div className="relative flex items-center gap-3 bg-[linear-gradient(135deg,#0248A9,#0a44b8)] px-5 py-3.5 text-white">
-                  <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
                   <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <ColorIcon name="svc-support" size={30} />

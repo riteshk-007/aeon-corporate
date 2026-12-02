@@ -11,11 +11,11 @@ import {
   SectionHeading,
   btnWhite,
   btnYellow,
-  dots,
   reveal,
   wrap,
   btnBlue, TwoTone } from "@/components/site/ui"
 import { Highlight, PageHero } from "@/components/site/page-hero"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 const culture = [
   {
@@ -151,10 +151,7 @@ export function WorkContent() {
               </Link>
             </motion.div>
             <motion.div {...reveal(1)} className="relative">
-              <div
-                aria-hidden="true"
-                className={cn("absolute -top-5 -right-5 size-36", dots)}
-              />
+            <div aria-hidden="true" className="absolute -top-5 -right-5 size-36 bg-[radial-gradient(circle,rgba(2,72,169,.4)_1.6px,transparent_2.2px)] [background-size:16px_16px]" />
               <div className="relative">
                 <Image
                   src="/illustrations/hero.png"
@@ -171,7 +168,8 @@ export function WorkContent() {
         </section>
 
         {/* Culture */}
-        <section className="bg-sky py-14 max-[560px]:py-10">
+        <section className="relative overflow-hidden bg-sky py-14 max-[560px]:py-10">
+        <SectionShapes variant="b" />
           <div className={wrap}>
             <SectionHeading
               eyebrow="LIFE AT AEON"
@@ -282,7 +280,7 @@ export function WorkContent() {
 
         {/* CTA */}
         <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-14 text-white max-[560px]:py-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:22px_22px] opacity-[.2] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:22px_22px] opacity-[.2] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
           <div
             className={cn(
               wrap,

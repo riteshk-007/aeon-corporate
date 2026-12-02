@@ -15,6 +15,7 @@ import {
   reveal,
   wrap, TwoTone } from "@/components/site/ui"
 import { Highlight, PageHero } from "@/components/site/page-hero"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 const filters = [
   "All",
@@ -207,7 +208,8 @@ export function ReviewsContent() {
         </section>
 
         {/* Feedback banner */}
-        <section className="bg-sky py-14 max-[560px]:py-10">
+        <section className="relative overflow-hidden bg-sky py-14 max-[560px]:py-10">
+        <SectionShapes variant="a" />
           <div
             className={cn(
               wrap,

@@ -17,6 +17,7 @@ import {
 import { Highlight, PageHero } from "@/components/site/page-hero"
 import { RichContent } from "@/components/editor/rich-content"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 export type PublicJob = {
   id: string
@@ -274,7 +275,8 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
           </motion.div>
         </section>
 
-        <section className="bg-sky py-14 max-[560px]:py-10">
+        <section className="relative overflow-hidden bg-sky py-14 max-[560px]:py-10">
+        <SectionShapes variant="a" />
           <div className={wrap}>
             <Eyebrow>WHY WORK WITH US</Eyebrow>
             <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">

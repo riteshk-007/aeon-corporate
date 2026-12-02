@@ -103,12 +103,9 @@ export function StatsStrip() {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink py-14 text-white max-[560px]:py-10" aria-label="Aeon in numbers">
+    <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
       <div aria-hidden="true" className="absolute -top-24 -left-20 size-80 rounded-full bg-brand/35 blur-[110px]" />
       <div aria-hidden="true" className="absolute -right-16 -bottom-24 size-72 rounded-full bg-sun/20 blur-[110px]" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
-      />
       <div className={cn(wrap, "relative")}>
         <div className="mb-10 text-center max-[560px]:mb-8">
           <Eyebrow className="justify-center text-sun">AEON IN NUMBERS</Eyebrow>

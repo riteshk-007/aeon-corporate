@@ -64,25 +64,16 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
   return (
     <>
       <footer className="relative overflow-hidden bg-ink pt-16 pb-6 text-white max-[560px]:pt-12">
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
+      <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full border border-sun/20" />
+      <div aria-hidden="true" className="absolute -top-10 -right-2 size-44 rounded-full border border-sun/20" />
         <div
           aria-hidden="true"
           className="absolute -top-32 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px]"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_60%)]"
-        />
         <div className={cn(wrap, "relative")}>
           {/* TODO(client): shape and colour of this box to be settled with Ritesh ("too dark"); lighter version for now. */}
           <div className="relative overflow-hidden rounded-xl bg-[#fff4ec] p-9 text-ink ring-1 ring-[#ffd9bf] max-[560px]:rounded-lg max-[560px]:p-6">
-            <div
-              aria-hidden="true"
-              className="absolute -top-24 -right-16 size-72 rounded-full border border-sun/20"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -top-10 -right-2 size-44 rounded-full border border-sun/20"
-            />
             <div className="relative grid grid-cols-[1.1fr_1fr] items-center gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-6">
               <div>
                 <Eyebrow>

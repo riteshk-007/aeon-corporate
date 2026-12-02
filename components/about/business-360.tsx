@@ -22,9 +22,9 @@ export function Business360() {
 
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#0b1b4d,#0248A9_70%,#1a6fe0)] p-8 text-white shadow-[0_28px_70px_rgba(2,72,169,.32)] max-[560px]:p-5">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-sun/30 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-64 rounded-full bg-[#22c1c3]/25 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
 
       <div className="relative text-center">
         <p className="text-[12px] font-black tracking-[.22em] text-sun">ALL-ROUND SUPPORT</p>

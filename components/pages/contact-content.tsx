@@ -80,8 +80,8 @@ export function ContactContent() {
               {...reveal()}
               className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#0b1b4d,#0248A9_75%,#1a6fe0)] p-8 text-white shadow-[0_28px_70px_rgba(2,72,169,.3)] max-[560px]:p-5"
             >
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
               <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-sun/30 blur-3xl" />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
               <div className="relative">
                 <p className="text-[12px] font-black tracking-[.2em] text-sun">TALK TO US</p>
                 <h2 className="mt-1 text-[clamp(24px,2.6vw,32px)] leading-tight font-extrabold tracking-[-0.03em]">We&apos;re a call away.</h2>

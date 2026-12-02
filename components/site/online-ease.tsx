@@ -38,8 +38,8 @@ export function OnlineEase() {
       <motion.div {...reveal(1)} className="grid gap-4">
         {/* Our presence */}
         <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#0b1b4d,#0248A9_75%,#1a6fe0)] p-6 text-white shadow-[0_24px_60px_rgba(2,72,169,.28)] max-[560px]:p-5">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-sun/30 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
           <div className="relative flex items-start justify-between gap-4">
             <div>
               <p className="text-[12px] font-black tracking-[.2em] text-sun">OUR PRESENCE</p>

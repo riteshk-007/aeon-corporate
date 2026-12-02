@@ -53,10 +53,10 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
     <MotionConfig reducedMotion="user">
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_48%,#f6efe0_100%)] pt-[120px] pb-14 min-[1025px]:pt-[156px] max-[1024px]:pt-[104px] max-[560px]:pt-[92px] max-[560px]:pb-10">
         {/* decoration */}
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-[460px] rounded-full bg-sun/35 blur-[120px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[6%] size-[420px] rounded-full bg-white/70 blur-[110px]" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,72,169,.18)_1.4px,transparent_2px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_50%_80%_at_85%_45%,black,transparent_75%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-16 size-80 rounded-full border border-brand/15" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-[460px] rounded-full bg-sun/35 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[6%] size-[420px] rounded-full bg-white/70 blur-[110px]" />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
 
         <div className={cn(wrap, "relative")}>

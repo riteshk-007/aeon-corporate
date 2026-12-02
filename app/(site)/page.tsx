@@ -48,6 +48,7 @@ import { ServiceExplorer } from "@/components/site/service-explorer"
 import { ProcessBoard } from "@/components/site/process-board"
 import { HeroLoop } from "@/components/site/hero-loop"
 import { LeadForm } from "@/components/site/lead-form"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 const explorerServices: Record<string, { title: string; description: string }[]> = {
   "Start Your Business": [
@@ -485,6 +486,7 @@ export default function Page() {
       <section className={cn("relative overflow-hidden bg-[linear-gradient(180deg,#eaf3ff,#f6faff)]", "py-10 max-[560px]:py-8")}>
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
         <span aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-brand/10 blur-3xl" />
+        <SectionShapes variant="b" />
         <span aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-sun/15 blur-3xl" />
         <div className={cn(wrap, "relative grid grid-cols-2 items-center gap-x-10 gap-y-10 max-[1024px]:gap-x-8 max-[900px]:grid-cols-1")}>
          <div className="min-w-0">
@@ -640,14 +642,8 @@ export default function Page() {
         {/* the wrapper is only as tall as the text beside it, so the sticky image stops before the next row */}
         <div className="min-[901px]:self-stretch">
         <div className="relative mx-auto min-h-[600px] w-full max-w-[600px] min-[901px]:sticky min-[901px]:top-28 max-[900px]:min-h-[480px] max-[560px]:min-h-[380px]">
-          <div
-            aria-hidden="true"
-            className="absolute -top-5 -left-5 size-44 bg-[radial-gradient(circle,rgba(2,72,169,.45)_1.6px,transparent_2.2px)] [background-size:16px_16px] max-[560px]:size-28"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-6 left-6 size-40 rounded-full border border-brand/25 max-[560px]:size-24"
-          />
+          <div aria-hidden="true" className="absolute -top-5 -left-5 size-44 bg-[radial-gradient(circle,rgba(2,72,169,.45)_1.6px,transparent_2.2px)] [background-size:16px_16px] max-[560px]:size-28" />
+          <div aria-hidden="true" className="absolute -bottom-6 left-6 size-40 rounded-full border border-brand/25 max-[560px]:size-24" />
           <div className="absolute inset-0 overflow-hidden rounded-xl shadow-[0_30px_70px_rgba(11,27,77,.18)]">
             <Image
               src="/photos/office-1.jpg"
@@ -769,10 +765,7 @@ export default function Page() {
         id="approach"
         className={cn("relative overflow-hidden bg-pale", sectionY)}
       >
-        <div
-          aria-hidden="true"
-          className="absolute -top-10 -right-10 size-80 bg-[radial-gradient(circle,rgba(2,72,169,.3)_1.6px,transparent_2.2px)] [background-size:18px_18px] [mask-image:radial-gradient(circle,black,transparent_70%)]"
-        />
+      <div aria-hidden="true" className="absolute -top-10 -right-10 size-80 bg-[radial-gradient(circle,rgba(2,72,169,.3)_1.6px,transparent_2.2px)] [background-size:18px_18px] [mask-image:radial-gradient(circle,black,transparent_70%)]" />
         <div className={cn(wrap, "relative")}>
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <SectionHeading
@@ -799,8 +792,9 @@ export default function Page() {
 
       <ServiceExplorer />
 
-      <section className={cn("bg-pale", sectionY)}>
-        <div className={cn(wrap, "grid grid-cols-[1.15fr_1fr] gap-5 max-[900px]:grid-cols-1")}>
+      <section className={cn("relative overflow-hidden bg-pale", sectionY)}>
+      <SectionShapes variant="b" />
+        <div className={cn(wrap, "relative grid grid-cols-[1.15fr_1fr] gap-5 max-[900px]:grid-cols-1")}>
           {/* TODO(client): colour scheme of this card to be discussed and settled with Ritesh. */}
           <article className="relative overflow-hidden rounded-lg bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] p-9 text-white max-[560px]:p-6">
             <div aria-hidden="true" className="absolute -top-20 -right-20 size-64 rounded-full bg-white/10 blur-3xl" />
@@ -860,11 +854,12 @@ export default function Page() {
       <OnlineEase />
 
       <section className="relative overflow-hidden border-y border-line bg-[linear-gradient(180deg,#f2f8ff,#ffffff_55%,#f2f8ff)] py-16 max-[560px]:py-12">
+      <SectionShapes variant="a" />
         <div
           aria-hidden="true"
           className="absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,#0248A9,transparent)] opacity-40"
         />
-        <div className={cn(wrap, "text-center")}>
+        <div className={cn(wrap, "relative text-center")}>
           <Eyebrow className="mb-3 justify-center">
             BUILT FOR AMBITIOUS TEAMS
           </Eyebrow>
@@ -932,16 +927,10 @@ export default function Page() {
           <article className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-xl bg-brand p-10 text-white max-[560px]:min-h-[340px] max-[560px]:rounded-lg max-[560px]:p-6">
             <div
               aria-hidden="true"
-              className="absolute -top-20 -right-20 size-72 rounded-full border border-white/20"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -top-8 -right-8 size-44 rounded-full border border-white/20"
-            />
-            <div
-              aria-hidden="true"
               className="absolute -bottom-10 -left-10 size-56 rounded-full bg-white/10 blur-2xl"
             />
+            <div aria-hidden="true" className="absolute -top-20 -right-20 size-72 rounded-full border border-white/20" />
+            <div aria-hidden="true" className="absolute -top-8 -right-8 size-44 rounded-full border border-white/20" />
             <div className="relative flex items-center justify-between">
               <span className="grid size-12 place-items-center rounded-lg bg-white/15">
                 <Quote size={24} className="text-sun" />
@@ -1068,7 +1057,7 @@ export default function Page() {
         id="contact"
         className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-14 text-white max-[560px]:py-10"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:21px_21px] opacity-[.33] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:21px_21px] opacity-[.33] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
         <div
           className={cn(
             wrap,

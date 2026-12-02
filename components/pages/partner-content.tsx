@@ -18,6 +18,7 @@ import {
 import { Highlight, PageHero } from "@/components/site/page-hero"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
 import { STATES } from "@/lib/states"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 const benefits = [
   "Establish a strong reputation",
@@ -174,8 +175,9 @@ export function PartnerContent() {
         {/* Enquiry */}
         <section
           id="enquiry"
-          className="scroll-mt-24 bg-sky py-14 max-[560px]:py-10"
+          className="relative scroll-mt-24 overflow-hidden bg-sky py-14 max-[560px]:py-10"
         >
+        <SectionShapes variant="a" />
           <div
             className={cn(
               wrap,
@@ -294,7 +296,7 @@ export function PartnerContent() {
 
         {/* CTA */}
         <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-14 text-white max-[560px]:py-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:22px_22px] opacity-[.2] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1.5px)] [background-size:22px_22px] opacity-[.2] [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
           <div
             className={cn(
               wrap,

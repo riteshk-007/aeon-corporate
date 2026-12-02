@@ -9,6 +9,7 @@ import { ColorIcon, SectionHeading, sectionY, wrap } from "@/components/site/ui"
 import { useMenu } from "@/components/site/menu-links"
 import { GET_IN_TOUCH } from "@/lib/site-data"
 import { catSlug } from "@/lib/categories"
+import { SectionShapes } from "@/components/site/section-shapes"
 
 const VERTICALS = [
   { key: "Services", note: "Legal, corporate, finance, regulatory and cross-border work", icon: "briefcase" },
@@ -96,6 +97,7 @@ export function ServiceExplorer() {
       className={cn("relative overflow-hidden bg-[linear-gradient(180deg,#f2f8ff,#ffffff)]", sectionY)}
     >
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-sun/15 blur-3xl" />
+      <SectionShapes variant="b" />
       <div className={cn(wrap, "relative")}>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <SectionHeading

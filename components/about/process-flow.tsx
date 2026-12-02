@@ -63,7 +63,7 @@ export function ProcessFlow() {
 
   return (
     <div className="relative mt-10 overflow-hidden rounded-3xl border border-line bg-[linear-gradient(180deg,#ffffff,#f4f8ff)] p-8 shadow-[0_24px_60px_rgba(11,27,77,.09)] max-[1100px]:p-6 max-[560px]:p-5">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,72,169,.08)_1.2px,transparent_1.8px)] [background-size:22px_22px]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,72,169,.08)_1.2px,transparent_1.8px)] [background-size:22px_22px]" />
 
       {/* Desktop: winding road */}
       <motion.div className="relative max-[1100px]:hidden" initial="off" whileInView="on" viewport={inView}>

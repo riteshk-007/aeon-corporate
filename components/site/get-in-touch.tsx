@@ -59,7 +59,7 @@ export function GetInTouchDialog({
           className="grid max-h-[calc(100dvh-24px)] grid-cols-[320px_1fr] overflow-y-auto overscroll-contain rounded-lg bg-white shadow-[0_30px_90px_rgba(0,0,0,.35)] max-[760px]:grid-cols-1 sm:max-h-[calc(100dvh-32px)]"
         >
           <aside className="relative overflow-hidden bg-brand p-8 text-white max-[760px]:order-2 max-[760px]:p-5">
-            <span aria-hidden="true" className="absolute -right-16 -bottom-16 size-56 rounded-full border border-white/15" />
+          <span aria-hidden="true" className="absolute -right-16 -bottom-16 size-56 rounded-full border border-white/15" />
             <b className="relative block text-[18px] font-extrabold tracking-[-0.01em]">For Customer Support</b>
             <ul className="relative mt-6 grid gap-4 text-[14.5px] max-[760px]:mt-4 max-[760px]:gap-3">
               <li className="flex items-start gap-3 border-b border-white/15 pb-4">
