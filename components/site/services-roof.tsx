@@ -7,7 +7,7 @@ import { useMenuLinks } from "@/components/site/menu-links"
 
 /**
  * "All Services Under One Roof" (client doc 30.11.2026), built in code instead of the client's
- * screenshot image: six service tiles with brand-coloured icons and the ribbon underneath.
+ * screenshot image: six service tiles with brand-coloured icons and a closing bar underneath.
  */
 const TILES: { icon: string; title: string; to: { category?: string; section?: string; href?: string } }[] = [
   { icon: "consulting", title: "Corporate Advisory", to: { category: "Corporate Laws and Secretarial" } },
@@ -49,12 +49,13 @@ export function ServicesRoof({ className }: { className?: string }) {
           </li>
         ))}
       </ul>
-      <div className="mt-5 flex items-center gap-4 max-[560px]:mt-4 max-[560px]:gap-2">
-        <span aria-hidden="true" className="h-[3px] flex-1 rounded-full bg-[linear-gradient(90deg,transparent,#FD6902)]" />
-        <p className="rounded-full bg-[linear-gradient(135deg,#0b1b4d,#0248A9)] px-7 py-2.5 text-[clamp(16px,1.6vw,21px)] font-extrabold tracking-[-0.01em] text-white italic shadow-[0_10px_24px_rgba(2,72,169,.25)] ring-2 ring-white max-[560px]:px-4 max-[560px]:py-2">
+      {/* Full-width bar that closes the six tiles */}
+      <div className="relative mt-4 overflow-hidden rounded-xl bg-[linear-gradient(100deg,#0b1b4d_0%,#0248A9_55%,#0b1b4d_100%)] px-5 py-4 text-center shadow-[0_14px_30px_rgba(2,72,169,.22)] max-[560px]:mt-3 max-[560px]:px-3 max-[560px]:py-3.5">
+        <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.14)_1px,transparent_1.5px)] [background-size:18px_18px]" />
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-[#FD6902]" />
+        <p className="relative text-[clamp(16px,2vw,24px)] leading-tight font-extrabold tracking-[-0.02em] text-white">
           All Services Under <span className="text-sun">One Roof</span>
         </p>
-        <span aria-hidden="true" className="h-[3px] flex-1 rounded-full bg-[linear-gradient(90deg,#FD6902,transparent)]" />
       </div>
     </div>
   )

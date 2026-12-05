@@ -66,7 +66,7 @@ export function ContactContent() {
           }
           chips={["Consulting", "Compliance", "Tax filing", "Business support"]}
           image={{ src: "/illustrations/hero/contact-t.webp", alt: "Illustration of a support desk with phone, email, chat and a booked calendar", width: 1400, height: 1050, blend: true }}
-          note={{ title: "We reply promptly", sub: "Working days" }}
+          note={{ title: "We reply promptly", sub: "Within 24 hours" }}
           icons={["mail", "advisory", "bolt"]}
         />
 
@@ -82,7 +82,7 @@ export function ContactContent() {
               <div className="relative">
                 <p className="text-[12px] font-black tracking-[.2em] text-sun">TALK TO US</p>
                 <h2 className="mt-1 text-[clamp(24px,2.6vw,32px)] leading-tight font-extrabold tracking-[-0.03em]">We&apos;re a call away.</h2>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-white/75">Pick what suits you. Our team replies within 24 hours on working days.</p>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-white/75">Pick what suits you. Our team replies within 24 hours.</p>
 
                 <div className="mt-6 grid gap-3">
                   {[
@@ -117,9 +117,8 @@ export function ContactContent() {
                 <div className="mt-6 grid gap-2 border-t border-white/15 pt-5 text-[14px]">
                   <b className="text-[12px] font-black tracking-[.18em] text-white/60">EMAIL US</b>
                   {[
-                    ["Business enquiries", "support@aeoncorporate.com"],
-                    ["Help & support", "help@aeoncorporate.com"],
-                    ["Careers", "hr@aeoncorporate.com"],
+                    ["Enquiries & support", "support@aeoncorporate.com"],
+                    ["Careers", "team@aeoncorporate.com"],
                   ].map(([k, v]) => (
                     <a key={v} href={`mailto:${v}`} className="flex flex-wrap items-center justify-between gap-x-3 rounded-lg px-1 py-1 hover:text-sun">
                       <span className="text-white/65">{k}</span>
@@ -134,7 +133,7 @@ export function ContactContent() {
                   {contactInfo.globalCities.map((c) => (
                     <p key={c} className="mt-1.5 flex items-center gap-2 text-[14px]"><FlagUS className="h-3.5 w-5 shrink-0" /> {c}</p>
                   ))}
-                  <p className="mt-2 flex items-center gap-2 text-[13px] text-white/70"><Clock size={14} className="text-sun" /> We reply within 24 hours on working days</p>
+                  <p className="mt-2 flex items-center gap-2 text-[13px] text-white/70"><Clock size={14} className="text-sun" /> We reply within 24 hours</p>
                 </div>
 
                 <div className="mt-5 border-t border-white/15 pt-5">
@@ -162,7 +161,7 @@ export function ContactContent() {
               />
               <p className="mt-4 flex items-start gap-2 text-[12.5px] leading-relaxed text-mute">
                 <ShieldCheck size={15} className="mt-0.5 shrink-0 text-brand" />
-                Your details are used only to reply to you, as per our Privacy Policy (DPDP Act, 2023). You can ask us to delete them any time.
+                Your details are used only to reply to you, as per our Privacy Policy. You can ask us to delete them any time.
               </p>
             </motion.div>
           </div>

@@ -40,9 +40,9 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
         t.categories.length === 1
           ? t.categories[0].links.map((l) => ({ label: l.label, href: l.href || "/contact-us" }))
           : t.categories.slice(0, 10).map((c) => ({
-              label: c.label,
-              href: c.links.length && t.label.toLowerCase() !== "more" ? `/categories/${catSlug(c.label)}` : c.href || c.links[0]?.href || "/contact-us",
-            })),
+            label: c.label,
+            href: c.links.length && t.label.toLowerCase() !== "more" ? `/categories/${catSlug(c.label)}` : c.href || c.links[0]?.href || "/contact-us",
+          })),
     }))
   // Services: SEBI + IRDAI shown as "Regulatory Services", the four AIF groups as "AIF Services".
   const services = columns.find((c) => c.title.toLowerCase() === "services")
@@ -64,9 +64,9 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
   return (
     <>
       <footer className="relative overflow-hidden bg-ink pt-16 pb-6 text-white max-[560px]:pt-12">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
-      <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full border border-sun/20" />
-      <div aria-hidden="true" className="absolute -top-10 -right-2 size-44 rounded-full border border-sun/20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.07)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
+        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full border border-sun/20" />
+        <div aria-hidden="true" className="absolute -top-10 -right-2 size-44 rounded-full border border-sun/20" />
         <div
           aria-hidden="true"
           className="absolute -top-32 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px]"
@@ -83,7 +83,7 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
                   Insights That Keep You <span className="text-sun">Ahead.</span>
                 </h2>
                 <p className="mt-3 max-w-[500px] text-[14.5px] leading-[1.65] text-ink/80">
-                  <b className="text-sun">Get</b> curated insights on the latest legal developments, regulatory
+                  Get curated insights on the latest legal developments, regulatory
                   changes, corporate updates and emerging business trends — delivered straight to your inbox.
                   Subscribe to Aeon Express. <b className="text-sun">It&apos;s complimentary.</b>
                 </p>

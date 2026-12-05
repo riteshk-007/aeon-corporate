@@ -14,11 +14,11 @@ export const LEGAL = {
   companyName: "Aeon Corporate",
   /** FILL IN: registered office address. */
   address: "Registered office address, City, State, India",
-  privacyEmail: "privacy@aeoncorporate.com",
+  privacyEmail: "support@aeoncorporate.com",
   /** FILL IN: the person you appoint to answer privacy complaints. */
   grievanceOfficer: {
     name: "Grievance Officer (name to be added)",
-    email: "grievance@aeoncorporate.com",
+    email: "support@aeoncorporate.com",
     phone: "+91 00000 00000",
     responseTime: "We acknowledge within 48 hours and aim to resolve within 30 days.",
   },

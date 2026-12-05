@@ -7,7 +7,6 @@ export const SITE_PAGES: { path: string; name: string }[] = [
   { path: "/about", name: "About Us" },
   { path: "/contact-us", name: "Contact Us" },
   { path: "/partner-with-us", name: "Partner With Us" },
-  { path: "/work-at-aeon", name: "Work at Aeon" },
   { path: "/career", name: "Careers" },
   { path: "/reviews", name: "Client Reviews" },
   { path: "/aeon-insights", name: "Aeon Insights" },

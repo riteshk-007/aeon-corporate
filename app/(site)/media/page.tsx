@@ -27,7 +27,7 @@ export default async function MediaPage() {
         eyebrow="MEDIA"
         title={
           <>
-            Moments from <Highlight>Aeon.</Highlight>
+            People, Events and <Highlight>Milestones.</Highlight>
           </>
         }
         description="Photos from our events, team and work. Click any photo to view it full screen."

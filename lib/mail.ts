@@ -136,8 +136,9 @@ export async function notifyAdmin(
   replyTo?: string | null,
   attachmentUrl?: string | null,
   attachmentName?: string | null,
+  sendTo?: string,
 ) {
-  const to = process.env.ADMIN_EMAIL
+  const to = sendTo || process.env.ADMIN_EMAIL
   const mailer = getTransport()
   if (!to || !mailer) return false
   const shown = rows.filter((r): r is [string, string] => !!r[1])
@@ -189,7 +190,7 @@ export async function sendAcknowledgement(kind: AckKind, to: string, name?: stri
       title: "Thank you for reaching out",
       paras: [
         hi,
-        `We have received your enquiry${about ? ` about "${about}"` : ""}. An Aeon expert will review it and get back to you within 24 hours on working days.`,
+        `We have received your enquiry${about ? ` about "${about}"` : ""}. An Aeon expert will review it and get back to you within 24 hours.`,
         "If it is urgent, you can call or WhatsApp us on +91 98732 69737.",
       ],
       cta: { label: "Explore our services", url: `${site}/#services` },

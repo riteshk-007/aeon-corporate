@@ -51,7 +51,6 @@ export default async function CareerPage() {
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Work at Aeon", path: "/work-at-aeon" },
           { name: "Careers", path: "/career" },
         ])}
       />

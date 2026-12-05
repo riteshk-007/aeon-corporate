@@ -1,11 +1,11 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { MotionConfig, motion } from "framer-motion"
 import { ArrowRight, Cpu, Handshake, Network, Phone, Quote, Target } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { LoopVideo } from "@/components/site/loop-video"
+import { PromiseStrip } from "@/components/about/promise-strip"
 import { OnlineEase } from "@/components/site/online-ease"
 import { ProcessFlow } from "@/components/about/process-flow"
 import { Business360 } from "@/components/about/business-360"
@@ -157,17 +157,11 @@ export function AboutContent() {
 
         {/* Client's three-point strip */}
         <div className={cn(wrap, "pb-14 max-[560px]:pb-10")}>
-          <Image
-            src="/photos/client/aeon-promise-strip.png"
-            alt="Support doesn't mean charging for a chat. We believe in providing Proactive advisory and handholding, as a value integrator. For Future-thinkers who are in for the long game, not just for now."
-            width={1479}
-            height={118}
-            className="h-auto w-full"
-          />
+          <PromiseStrip />
         </div>
 
         {/* Mission */}
-        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-16 text-white max-[560px]:py-12">
+        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0248A9,#0a44b8)] py-8 text-white max-[560px]:py-7">
           <div aria-hidden="true" className="absolute -right-24 -bottom-24 size-80 rounded-full bg-sun/25 blur-3xl" />
           <div className={cn(wrap, "relative grid grid-cols-[auto_1fr] items-center gap-8 max-[700px]:grid-cols-1")}>
             <span className="grid size-20 place-items-center rounded-lg bg-white/15">

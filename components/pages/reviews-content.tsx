@@ -226,8 +226,8 @@ export function ReviewsContent() {
                 it right. We read every message.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href="mailto:help@aeoncorporate.com" className={btnBlue}>
-                  <Mail size={16} /> help@aeoncorporate.com
+                <a href="mailto:support@aeoncorporate.com" className={btnBlue}>
+                  <Mail size={16} /> support@aeoncorporate.com
                 </a>
                 <Link href="/contact-us" className={btnWhite}>
                   Contact us <ArrowRight size={16} />

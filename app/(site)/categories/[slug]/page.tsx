@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = await find(slug)
   if (!page) return {}
   return pageMetadata({
-    title: `${page.title.replace(/\s*services$/i, "")} Services`,
+    title: page.title.toLowerCase() === "services" ? "All Services" : `${page.title.replace(/\s*services$/i, "")} Services`,
     description: `All ${page.title} services from Aeon Corporate: ${page.groups.flatMap((g) => g.links.map((l) => l.label)).slice(0, 8).join(", ")} and more.`,
     path: `/categories/${slug}`,
   })
@@ -51,10 +51,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             )}
           </nav>
           <h1 className={`${h2Class} text-brand`}>
-            {page.title.replace(/\s*services$/i, "")} <span className="text-sun">Services</span>
+            {page.title.toLowerCase() === "services" ? "All" : page.title.replace(/\s*services$/i, "")} <span className="text-sun">Services</span>
           </h1>
           <p className="mt-3 max-w-[620px] text-[16px] leading-[1.7] text-ink/80">
-            {total} services under {page.title}. Pick the one you need, or talk to our team and we will guide you.
+            {page.parent === page.title ? `All ${total} services, grouped by area.` : `${total} services under ${page.title}.`} Pick the one you need, or talk to our team and we will guide you.
           </p>
           <Link href={GET_IN_TOUCH} className={`${btnBlue} mt-6`}>
             Get in Touch <ArrowRight size={16} />

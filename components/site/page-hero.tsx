@@ -10,28 +10,7 @@ import { ColorIcon, Eyebrow, wrap } from "@/components/site/ui"
 
 /** Orange highlight for the key words of a hero title (same as the home hero). */
 export function Highlight({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="relative inline-block text-sun">
-      {children}
-      <motion.svg
-        aria-hidden="true"
-        viewBox="0 0 200 12"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 -bottom-1.5 h-2.5 w-full overflow-visible"
-      >
-        <motion.path
-          d="M2 8 C 50 2, 120 2, 198 7"
-          fill="none"
-          stroke="#FD6902"
-          strokeWidth="4"
-          strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.9 }}
-          transition={{ duration: 0.9, delay: 0.7, ease: "easeOut" }}
-        />
-      </motion.svg>
-    </span>
-  )
+  return <span className="text-sun">{children}</span>
 }
 
 type PageHeroProps = {
@@ -76,8 +55,6 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const parallax = useTransform(scrollYProgress, [0, 1], [0, 70])
-  const markX = useTransform(scrollYProgress, [0, 1], [0, -120])
-  const watermark = (crumbs[crumbs.length - 1]?.label ?? "").toUpperCase()
   // Soft pointer parallax: the picture and its floating chips drift a little in opposite directions.
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
@@ -117,14 +94,6 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
           transition={{ duration: 120, ease: "linear", repeat: Infinity }}
           className="pointer-events-none absolute top-1/2 right-[2%] hidden size-[480px] -translate-y-1/2 rounded-full border border-sun/25 min-[1025px]:block"
         />
-        {/* big outlined page name behind everything */}
-        <motion.span
-          aria-hidden="true"
-          style={{ x: markX, WebkitTextStroke: "1.5px rgba(2,72,169,.14)" }}
-          className="pointer-events-none absolute -bottom-6 left-[-1%] text-[clamp(72px,17vw,250px)] leading-none font-black tracking-[-0.04em] whitespace-nowrap text-transparent select-none max-[560px]:-bottom-2"
-        >
-          {watermark}
-        </motion.span>
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
 
         <div className={cn(wrap, "relative z-[1]")}>
@@ -165,7 +134,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="mt-5 max-w-[560px] border-l-4 border-sun/80 pl-4 text-[17px] leading-[1.7] text-ink/75 max-[1024px]:mx-auto max-[1024px]:border-l-0 max-[1024px]:pl-0 max-[560px]:text-[15.5px]"
+                className="mt-5 max-w-[560px] text-[17px] leading-[1.7] text-ink/75 max-[1024px]:mx-auto max-[560px]:text-[15.5px]"
               >
                 {description}
               </motion.p>

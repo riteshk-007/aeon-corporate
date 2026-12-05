@@ -190,7 +190,6 @@ export const GET_IN_TOUCH = "#get-in-touch"
 export const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Partner With Us", href: "/partner-with-us" },
-  { label: "Work at Aeon", href: "/work-at-aeon" },
   { label: "Career", href: "/career" },
   { label: "Client Reviews", href: "/reviews" },
   { label: "Contact Us", href: "/contact-us" },

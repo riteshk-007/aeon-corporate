@@ -15,7 +15,7 @@ import { SectionNav } from "@/components/site/section-nav"
 import { StepsDialog } from "@/components/site/steps-dialog"
 import { splitGroups, splitList } from "@/lib/section-items"
 import { BarChart3, Clock, FileText, Globe2, Handshake, Landmark, Scale, Search, SlidersHorizontal, Sparkles, Users, Zap, type LucideIcon } from "lucide-react"
-import { ColorIcon, Eyebrow, btnBlue, btnOutline, btnYellow } from "@/components/site/ui"
+import { Eyebrow, btnBlue, btnOutline, btnYellow } from "@/components/site/ui"
 import { GET_IN_TOUCH } from "@/lib/site-data"
 import { RichContent } from "@/components/editor/rich-content"
 import { SITE_URL, breadcrumbLd, pageMetadata } from "@/lib/seo"
@@ -133,6 +133,19 @@ function VISUAL(group: string, top: string, category: string) {
   return "legal"
 }
 
+/** Full-colour icon tiles (gradient with a white icon). */
+const HUES = [
+  "bg-[linear-gradient(135deg,#3b8bff,#0248A9)] shadow-[0_8px_18px_rgba(2,72,169,.3)]",
+  "bg-[linear-gradient(135deg,#ffa24d,#FD6902)] shadow-[0_8px_18px_rgba(253,105,2,.3)]",
+  "bg-[linear-gradient(135deg,#34d399,#059669)] shadow-[0_8px_18px_rgba(5,150,105,.3)]",
+  "bg-[linear-gradient(135deg,#a78bfa,#6d28d9)] shadow-[0_8px_18px_rgba(109,40,217,.3)]",
+  "bg-[linear-gradient(135deg,#fb7185,#e11d48)] shadow-[0_8px_18px_rgba(225,29,72,.3)]",
+  "bg-[linear-gradient(135deg,#22d3ee,#0e7490)] shadow-[0_8px_18px_rgba(14,116,144,.3)]",
+]
+const hue = (i: number) => HUES[i % HUES.length]
+/** Each page section keeps its own colour on every service page. */
+const SECTION_HUE: Record<string, number> = { overview: 0, services: 1, advantages: 2, eligibility: 5, documents: 3, process: 2, features: 4, types: 5, "why-us": 3 }
+
 function Cards({ items, cols = 3 }: { items: { title: string; text: string }[]; cols?: 2 | 3 }) {
   const icons = pickIcons(items.map((x) => x.title))
   return (
@@ -141,7 +154,7 @@ function Cards({ items, cols = 3 }: { items: { title: string; text: string }[]; 
         const Icon = icons[i]
         return (
           <li key={it.title + i} className="group rounded-xl border border-line bg-[#fbfdff] p-4 transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-[0_14px_30px_rgba(2,72,169,.1)]">
-            <span className="grid size-10 place-items-center rounded-lg bg-[#eaf2ff] text-brand transition group-hover:bg-brand group-hover:text-white"><Icon size={20} strokeWidth={1.8} /></span>
+            <span className={`grid size-11 place-items-center rounded-xl text-white transition group-hover:scale-110 group-hover:-rotate-6 ${hue(i)}`}><Icon size={21} strokeWidth={1.9} /></span>
             <b className="mt-3 block text-[15px] leading-snug text-ink [overflow-wrap:anywhere]">{it.title}</b>
             {it.text && <p className="mt-1.5 text-[13.5px] leading-[1.65] text-mute">{it.text}</p>}
           </li>
@@ -156,7 +169,7 @@ function Chips({ items }: { items: { title: string }[] }) {
     <ul className="mt-3 grid grid-cols-3 gap-2.5 max-[1180px]:grid-cols-2 max-[640px]:grid-cols-1">
       {items.map((it, i) => (
         <li key={it.title + i} className="flex items-start gap-2.5 rounded-lg border border-line bg-[#fbfdff] px-3.5 py-2.5 text-[14px] leading-snug font-semibold text-ink/90">
-          <ClipboardCheck size={17} strokeWidth={1.9} className="mt-0.5 shrink-0 text-brand" />
+          <span className={`grid size-6 shrink-0 place-items-center rounded-md text-white ${hue(i)}`}><ClipboardCheck size={14} strokeWidth={2.2} /></span>
           <span className="min-w-0 [overflow-wrap:anywhere]">{it.title}</span>
         </li>
       ))}
@@ -174,7 +187,7 @@ function WhyAeon({ items, image }: { items: { title: string; text: string }[]; i
           const Icon = icons[i]
           return (
             <li key={it.title + i} className="grid grid-cols-[auto_1fr] items-start gap-4 rounded-xl border border-line bg-white p-4">
-              <span className="relative grid size-12 place-items-center rounded-xl bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] text-white">
+              <span className={`relative grid size-12 place-items-center rounded-xl text-white ${hue(i)}`}>
                 <Icon size={22} strokeWidth={1.8} />
                 <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-sun text-[11px] font-black text-white">{String(i + 1).padStart(2, "0")}</span>
               </span>
@@ -208,7 +221,7 @@ function Flow({ items }: { items: { title: string; text: string }[] }) {
             {String(i + 1).padStart(2, "0")}
           </span>
           <div className="relative flex items-center gap-3">
-            <span className={cn("grid size-10 shrink-0 place-items-center rounded-full text-[15px] font-black text-white shadow-[0_6px_14px_rgba(11,27,77,.18)]", i % 2 ? "bg-sun" : "bg-brand")}>
+            <span className={`grid size-10 shrink-0 place-items-center rounded-full text-[15px] font-black text-white ${hue(i)}`}>
               {i + 1}
             </span>
             <span className="text-[11px] font-black tracking-[.16em] text-brand/70">STEP {String(i + 1).padStart(2, "0")}</span>
@@ -371,7 +384,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ol className="mt-6 grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
             {how.map(({ icon: HI, title, text }, i) => (
               <li key={title} className="flex items-start gap-3 rounded-lg border border-line bg-white p-4 shadow-[0_8px_24px_rgba(11,27,77,.04)]">
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-pale text-brand"><HI size={22} /></span>
+                <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${hue(i)}`}><HI size={22} /></span>
                 <div className="min-w-0">
                   <span className="text-[11px] font-black tracking-[.12em] text-brand">STEP {i + 1}</span>
                   <b className="block text-[14.5px] leading-snug">{title}</b>
@@ -400,7 +413,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-[linear-gradient(to_bottom,#0248A9,#FD6902)]" />
                     <span aria-hidden="true" className="pointer-events-none absolute -top-3 right-5 text-[84px] leading-none font-black text-brand/[.06] select-none">{String(i + 1).padStart(2, "0")}</span>
                     <div className="relative mb-5 flex flex-wrap items-center gap-3 border-b border-line pb-4">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[linear-gradient(135deg,#eaf3ff,#cfe5ff)] text-brand ring-1 ring-white"><Icon size={24} /></span>
+                      <span className={`grid size-12 shrink-0 place-items-center rounded-xl text-white ${hue(SECTION_HUE[sec.key] ?? i)}`}><Icon size={24} /></span>
                       <h2 className="min-w-0 flex-1 text-[22px] font-extrabold tracking-[-0.03em] max-[560px]:text-[20px]">{look.title}</h2>
                       {sec.key === "process" && <StepsDialog title={s.title} html={sec.html} className="h-10 px-4 max-[560px]:order-last max-[560px]:w-full">Open as pop-up</StepsDialog>}
                     </div>
@@ -441,12 +454,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {faqs.length > 0 && (
                 <section id="faq" className="scroll-mt-40 rounded-xl border border-line bg-white p-7 max-[560px]:rounded-lg max-[560px]:p-5" aria-labelledby="faq-title">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[linear-gradient(135deg,#eaf3ff,#cfe5ff)] text-brand ring-1 ring-white"><Phone size={24} /></span>
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-xl text-white ${hue(4)}`}><Phone size={24} /></span>
                     <h2 id="faq-title" className="text-[22px] font-extrabold tracking-[-0.03em] max-[560px]:text-[20px]">Frequently asked questions</h2>
                   </div>
                   <div className="grid gap-2.5">
                     {faqs.map((f, i) => (
-                      <details key={i} className="group rounded-lg border border-line bg-[#f8fbff] px-4 py-3.5">
+                      <details key={i} open={i < 2} className="group rounded-lg border border-line bg-[#f8fbff] px-4 py-3.5">
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-bold [&::-webkit-details-marker]:hidden">
                           <span className="min-w-0">{f.q}</span>
                           <ChevronRight size={18} className="shrink-0 text-mute transition-transform group-open:rotate-90" />
@@ -469,9 +482,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <aside id="enquire" className="relative scroll-mt-32 overflow-hidden rounded-xl border border-white bg-white shadow-[0_22px_54px_rgba(11,27,77,.16)]">
               <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
                 <div className="relative flex items-center gap-3 bg-[linear-gradient(135deg,#0248A9,#0a44b8)] px-5 py-3.5 text-white">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white">
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${hue(1)}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <ColorIcon name="svc-support" size={30} />
+                    <Handshake size={24} />
                   </span>
                   <div className="min-w-0">
                     <b className="block text-[17px] leading-tight tracking-[-0.02em]">Get free expert consultation</b>
@@ -531,10 +544,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
             )}
-
-            <p className="mt-6 rounded-lg bg-pale p-4 text-[12px] leading-[1.7] text-mute">
-              Aeon Corporate is a private advisory and facilitation service and is not affiliated with any government body or regulator.{/^(SEBI|IRDA|AIF)/i.test(s.category) ? " We provide registration and compliance assistance and are not a SEBI-registered Investment Adviser or an IRDAI-registered intermediary." : ""} This page is general information, not legal advice. Fees, timelines and outcomes depend on the case and on the relevant authorities.
-            </p>
           </div>
         </div>
       </div>

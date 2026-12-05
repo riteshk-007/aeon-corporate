@@ -84,7 +84,7 @@ async function readMenu(): Promise<MenuTop[]> {
       categories: t.children.map((c) => ({
         label: c.label,
         href: resolve(c.href),
-        links: c.children.map((l) => ({ label: l.label, href: resolve(l.href) })),
+        links: c.children.filter((l) => l.href !== "/work-at-aeon").map((l) => ({ label: l.label, href: resolve(l.href) })),
       })),
     }))
   } catch (error) {

@@ -95,7 +95,6 @@ export const sitePages = [
     priority: 0.7,
     changeFrequency: "monthly" as const,
   },
-  { path: "/work-at-aeon", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/career", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/reviews", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/contact-us", priority: 0.8, changeFrequency: "monthly" as const },

@@ -2,9 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { AeBullet } from "@/components/site/ae-bullet"
 import { MotionConfig, motion } from "framer-motion"
-import { ArrowRight, Check, ShieldCheck } from "lucide-react"
+import { ArrowRight, Award, Check, Gauge, Megaphone, PiggyBank, Puzzle, ShieldCheck, TrendingUp, Users, Wallet } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
   ColorIcon,
@@ -21,14 +20,14 @@ import { STATES } from "@/lib/states"
 import { SectionShapes } from "@/components/site/section-shapes"
 
 const benefits = [
-  "Establish a strong reputation",
-  "Value for money",
-  "Customised solutions",
-  "Work with industry experts",
-  "Cut additional costs",
-  "Stay one step ahead of competitors",
-  "Get excellent exposure",
-  "Get work done efficiently",
+  { title: "Establish a strong reputation", icon: Award },
+  { title: "Value for money", icon: Wallet },
+  { title: "Customised solutions", icon: Puzzle },
+  { title: "Work with industry experts", icon: Users },
+  { title: "Cut additional costs", icon: PiggyBank },
+  { title: "Stay one step ahead of competitors", icon: TrendingUp },
+  { title: "Get excellent exposure", icon: Megaphone },
+  { title: "Get work done efficiently", icon: Gauge },
 ]
 
 const occupations = [
@@ -152,17 +151,32 @@ export function PartnerContent() {
             title="Why partner with Aeon Corporate?"
             description="Work alongside a connected team and build your reputation with clients who need dependable guidance."
           />
-          <ul className="mt-12 grid grid-cols-4 gap-4 max-[1024px]:grid-cols-2 max-[560px]:grid-cols-1">
-            {benefits.map((item, i) => (
-              <motion.li
-                key={item}
-                {...reveal(i % 4)}
-                className="group flex items-center gap-3.5 rounded-lg border border-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_18px_36px_rgba(2,72,169,.12)] motion-reduce:transition-none"
-              >
-                <AeBullet className="size-9" />
-                <b className="text-[15px] leading-snug">{item}</b>
-              </motion.li>
-            ))}
+          <ul className="mt-10 grid grid-cols-4 gap-5 max-[1024px]:grid-cols-2 max-[1024px]:gap-4 max-[560px]:gap-3">
+            {benefits.map(({ title, icon: Icon }, i) => {
+              // checkerboard of the two brand colours
+              const orange = (i + Math.floor(i / 4)) % 2 === 1
+              return (
+                <motion.li
+                  key={title}
+                  {...reveal(i % 4)}
+                  className="group relative flex min-h-[180px] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[linear-gradient(160deg,#ffffff,#f3f8ff)] p-6 shadow-[0_12px_30px_rgba(11,27,77,.05)] transition duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_24px_48px_rgba(2,72,169,.18)] max-[560px]:min-h-[150px] max-[560px]:p-4 motion-reduce:transition-none"
+                >
+                  <span aria-hidden="true" className={cn("absolute inset-x-0 bottom-0 h-1 origin-left scale-x-[.22] transition-transform duration-500 group-hover:scale-x-100", orange ? "bg-sun" : "bg-brand")} />
+                  <span aria-hidden="true" className={cn("absolute -top-3 right-3 text-[72px] leading-none font-black tracking-[-0.06em] max-[560px]:text-[52px]", orange ? "text-sun/10" : "text-brand/[.08]")}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={cn(
+                      "relative grid size-14 place-items-center rounded-2xl text-white shadow-[0_10px_22px_rgba(11,27,77,.18)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 max-[560px]:size-11",
+                      orange ? "bg-[linear-gradient(135deg,#ff9a52,#FD6902)]" : "bg-[linear-gradient(135deg,#1a6fe0,#0248A9)]",
+                    )}
+                  >
+                    <Icon size={26} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <b className="relative mt-5 text-[18px] leading-snug font-extrabold tracking-[-0.02em] text-ink group-hover:text-brand max-[560px]:text-[14.5px]">{title}</b>
+                </motion.li>
+              )
+            })}
           </ul>
         </section>
 

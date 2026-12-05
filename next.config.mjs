@@ -26,6 +26,10 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The old "Work at Aeon" page now lives on the Careers page.
+  async redirects() {
+    return [{ source: "/work-at-aeon", destination: "/career", permanent: true }]
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -25,7 +25,7 @@ export default function UnsubscribePage() {
         <UnsubscribeForm />
         <p className="mt-5 text-[12.5px] leading-relaxed text-mute">
           To have your data deleted completely, email{" "}
-          <a href="mailto:privacy@aeoncorporate.com" className="font-bold text-brand hover:underline">privacy@aeoncorporate.com</a>.
+          <a href="mailto:support@aeoncorporate.com" className="font-bold text-brand hover:underline">support@aeoncorporate.com</a>.
         </p>
       </div>
     </main>

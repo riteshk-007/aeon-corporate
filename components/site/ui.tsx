@@ -136,7 +136,7 @@ export function TwoTone({ text, light = false }: { text: string; light?: boolean
   }
   return (
     <>
-      <span className={light ? "text-white" : "text-brand"}>{head}</span> <span className="text-sun">{tail}</span>
+      <span className={light ? "text-white" : "text-brand"}>{head}</span> <span className="inline-block text-sun">{tail}</span>
     </>
   )
 }

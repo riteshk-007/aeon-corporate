@@ -153,6 +153,8 @@ export const POST = route(async (req: Request) => {
       input.email,
       d.resumeUrl,
       d.resumeName,
+      // job applications go to the team inbox; everything else to ADMIN_EMAIL
+      input.kind === "career" ? "team@aeoncorporate.com" : undefined,
     )
     await sendAcknowledgement(input.kind, input.email, input.kind === "newsletter" ? null : input.name, d.service || d.job || null)
   })

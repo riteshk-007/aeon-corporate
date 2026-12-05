@@ -24,7 +24,7 @@ export const POST = route(async (req: Request) => {
   hits.set(ip, [...recent, now])
 
   const { email } = schema.parse(await readJson(req))
-  if (!process.env.DATABASE_URL) throw new ApiError(503, "Please email privacy@aeoncorporate.com to unsubscribe.")
+  if (!process.env.DATABASE_URL) throw new ApiError(503, "Please email support@aeoncorporate.com to unsubscribe.")
 
   const { count } = await db.lead.updateMany({
     where: { kind: "newsletter", email: email.toLowerCase(), status: { not: "unsubscribed" } },

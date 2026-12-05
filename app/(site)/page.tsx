@@ -778,7 +778,7 @@ export default function Page() {
       <SectionShapes variant="b" />
         <div className={cn(wrap, "relative grid grid-cols-[1.15fr_1fr] gap-5 max-[900px]:grid-cols-1")}>
           {/* TODO(client): colour scheme of this card to be discussed and settled with Ritesh. */}
-          <article className="relative overflow-hidden rounded-lg bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] p-9 text-white max-[560px]:p-6">
+          <article className="relative flex flex-col overflow-hidden rounded-lg bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] p-9 text-white max-[560px]:p-6">
             <div aria-hidden="true" className="absolute -top-20 -right-20 size-64 rounded-full bg-white/10 blur-3xl" />
             <Eyebrow className="relative text-sun">FINANCE ADVISORY</Eyebrow>
             <h2 className={cn("relative max-w-[520px]", h2Class)}>
@@ -799,6 +799,9 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+            <Link className={cn(btnYellow, "relative mt-auto self-start max-[900px]:mt-7")} href={GET_IN_TOUCH}>
+              Talk to our finance team <ArrowRight size={16} />
+            </Link>
           </article>
           <article id="outsourcing" className="relative scroll-mt-28 overflow-hidden rounded-lg border border-line bg-white p-9 max-[560px]:p-6">
             <Eyebrow>OUTSOURCING TO INDIA</Eyebrow>

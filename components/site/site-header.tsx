@@ -23,13 +23,12 @@ import {
 } from "@/components/site/ui"
 import { GET_IN_TOUCH, companyLinks } from "@/lib/site-data"
 import { MobileContacts, TopBar } from "@/components/site/top-bar"
-import { catSlug } from "@/lib/categories"
+import { catSlug, topHref } from "@/lib/categories"
 import type { MenuTop } from "@/lib/menu"
 
 const companyIcons: Record<string, string> = {
   "About Us": "company",
   "Partner With Us": "advisory",
-  "Work at Aeon": "expert",
   Career: "briefcase",
   "Client Reviews": "approved",
   "Contact Us": "mail",
@@ -49,6 +48,17 @@ function compactItems(categories: MenuTop["categories"]) {
     { label: c.label, href: c.href || c.links[0]?.href || "", sub: false },
     ...c.links.map((l) => ({ ...l, sub: true })),
   ])
+}
+
+/** First row of a phone accordion: opens the page listing every service of that menu. */
+function ViewAll({ top, onClick }: { top: MenuTop; onClick: () => void }) {
+  const to = topHref(top)
+  if (!to) return null
+  return (
+    <Link href={to} onClick={onClick} className="mb-1 flex items-center justify-between gap-2 rounded-lg bg-brand px-3.5 py-2.5 text-[13.5px] font-bold text-white">
+      All {top.label} services <ChevronRight size={16} />
+    </Link>
+  )
 }
 
 export function SiteHeader({ menu }: { menu: MenuTop[] }) {
@@ -115,7 +125,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
   const openTop = menu.find((m) => m.label === openNav && m.categories.length > 1 && !isCompact(m.categories))
   // The menu that owns the page you are on (a service page belongs to the menu that lists it).
   const activeTop = menu.find(
-    (m) => m.href === pathname || m.categories.some((c) => c.href === pathname || c.links.some((l) => l.href === pathname)),
+    (m) => topHref(m) === pathname || m.href === pathname || m.categories.some((c) => c.href === pathname || c.links.some((l) => l.href === pathname)),
   )?.label
 
   return (
@@ -181,7 +191,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                 }}
               >
                 <Link
-                  href={href || "/#services"}
+                  href={topHref({ label, href, categories }) || href || "/#services"}
                   onClick={closeNow}
                   aria-haspopup="true"
                   aria-expanded={openNav === label}
@@ -404,6 +414,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                         <ChevronDown size={18} className="shrink-0 text-mute transition-transform duration-200 group-open:rotate-180" />
                       </summary>
                       <div className="grid pb-3 pl-3">
+                        <ViewAll top={{ label, href, categories }} onClick={() => setMenuOpen(false)} />
                         {compactItems(categories).map((l, li) => (
                           <Link
                             key={l.label + li}
@@ -426,6 +437,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                       <ChevronDown size={18} className="shrink-0 text-mute transition-transform duration-200 group-open:rotate-180" />
                     </summary>
                     <div className="grid gap-1 pb-3">
+                      <ViewAll top={{ label, href, categories }} onClick={() => setMenuOpen(false)} />
                       {categories.map((c, ci) => (
                         <details key={c.label + ci} className="group/cat rounded-lg bg-[#f6faff]">
                           <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-[14px] font-semibold [&::-webkit-details-marker]:hidden">
