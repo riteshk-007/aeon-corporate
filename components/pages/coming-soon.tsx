@@ -34,7 +34,7 @@ export function ComingSoonPage({
         eyebrow={eyebrow}
         title={title}
         description={description}
-        image={{ src: image, alt: "", width: 1400, height: 1050, blend: image.includes("/illustrations/hero/") }}
+        image={{ src: image, alt: "", width: 1600, height: 1195, blend: image.includes("/illustrations/hero/"), large: image.endsWith("-puzzle.png") }}
         actions={
           <Link href={GET_IN_TOUCH} className={btnBlue}>
             Get in Touch <ArrowRight size={16} />
