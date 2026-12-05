@@ -283,18 +283,6 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-[13px] text-white/60">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>© 2026 Aeon Corporate. All rights reserved.</span>
-              <span aria-hidden="true" className="text-white/25 max-[560px]:hidden">|</span>
-              <span>
-                Designed &amp; developed with <span className="text-sun" aria-label="love">♥</span> by{" "}
-                <a
-                  href="https://groxmedia.in/"
-                  target="_blank"
-                  rel="noopener"
-                  className="font-bold text-white/90 underline-offset-4 transition hover:text-sun hover:underline"
-                >
-                  Grox Media
-                </a>
-              </span>
             </span>
             <Link
               href="#top"
