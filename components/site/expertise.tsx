@@ -12,8 +12,8 @@ type Box = { icon: string; image: string; title: string; text: string; group: st
 
 /** Heads and sub-heads exactly as in the client doc (30.11.2026). `group` = the menu group the box opens. */
 const SERVICES: Box[] = [
-  { icon: "briefcase", image: "/photos/expertise/legal.jpg", group: "Legal Support", title: "Legal Support", text: "Contract and Agreements, litigation management, Fundraising and M&A, Shareholders Agreements, JV, Collaboration Agreements, IPR, POSH Compliances and more.." },
-  { icon: "government", image: "/photos/expertise/corporate.jpg", group: "Corporate Laws and Secretarial", title: "Corporate Laws and Secretarial", text: "Incorporation & Registration, Recurring and event-based compliance, Board and General Meetings, Secretarial audit, Due Diligence and more.." },
+  { icon: "briefcase", image: "/photos/expertise/legal-vector.jpg", group: "Legal Support", title: "Legal Support", text: "Contract and Agreements, litigation management, Fundraising and M&A, Shareholders Agreements, JV, Collaboration Agreements, IPR, POSH Compliances and more.." },
+  { icon: "government", image: "/photos/expertise/corporate-vector.jpg", group: "Corporate Laws and Secretarial", title: "Corporate Laws and Secretarial", text: "Incorporation & Registration, Recurring and event-based compliance, Board and General Meetings, Secretarial audit, Due Diligence and more.." },
   { icon: "tax", image: "/photos/expertise/finance-accounts.jpg", group: "Finance & Accounts", title: "Finance & Accounts", text: "Accounting & Tax Compliance, Payroll Outsourcing, MIS & Budgeting, Financial Modelling, Due Diligence, Business Plans, Virtual CFO Services and more.." },
   { icon: "approved", image: "/photos/expertise/regulatory.jpg", group: "@regulatory-services", title: "Regulatory Services", text: "SEBI and IRDAI registrations, Regulatory Compliances and reporting, Strategic advisory support for regulatory filings and communication." },
   { icon: "bank", image: "/photos/expertise/aif.jpg", group: "@aif-services", title: "AIF Services", text: "AIF Registration, Investment Support, AIF Lifecycle assistance & Compliance, AIF exit support and more" },
