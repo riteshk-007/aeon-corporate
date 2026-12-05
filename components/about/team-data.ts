@@ -72,4 +72,17 @@ export const team: Member[] = [
       "At Aeon Corporate, he brings a distinctive blend of professional expertise and academic depth, helping businesses navigate an evolving regulatory landscape, strengthen governance frameworks and pursue sustainable growth with confidence.",
     ],
   },
+  {
+    name: "Abhishek Mallick",
+    role: "Senior Advisor",
+    photo: "/photos/team/abhishek-mallick.jpg",
+    brief:
+      "A banking and financial services professional with over 22 years of institutional experience in retail and corporate credit, risk management, structured financing and strategic alliances.",
+    profile: [
+      "Abhishek is an accomplished banking and financial services professional with over 22 years of institutional experience across banking and capital markets. His expertise spans retail and corporate credit, credit underwriting, risk management, structured financing and strategic alliances with banks and financial institutions.",
+      "Throughout his professional journey with leading institutions, including Axis Bank, Kotak Mahindra Bank and Aditya Birla, he has developed a deep understanding of lending ecosystems, institutional credit frameworks and diverse financing requirements, combining operational excellence with a solution-oriented approach.",
+      "A Commerce Graduate with an MBA in Marketing and Finance, Abhishek leverages his extensive institutional experience and financial expertise to facilitate access to capital for individuals, MSMEs, startups and established enterprises. His advisory approach focuses on bridging the gap between creditworthy borrowers and financial institutions through strategic partnerships, appropriate financing solutions and institutional networks.",
+      "At Aeon Corporate, he brings a distinctive blend of institutional banking expertise, commercial acumen and financial advisory capabilities, enabling clients to navigate complex financing landscapes, optimise their capital requirements and access appropriate funding solutions aligned with their business objectives and sustainable growth aspirations.",
+    ],
+  },
 ]

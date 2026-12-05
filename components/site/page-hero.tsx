@@ -31,6 +31,8 @@ type PageHeroProps = {
     photo?: boolean
     /** An illustration on a white background: it is multiplied into the sky gradient so no box shows. */
     blend?: boolean
+    /** A detailed picture with its own labels: shown big in a frame, with nothing floating over it. */
+    large?: boolean
   }
   /** Small floating confirmation card on the picture. */
   note?: { title: string; sub: string }
@@ -97,7 +99,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
 
         <div className={cn(wrap, "relative z-[1]")}>
-          <div className="grid grid-cols-[0.92fr_1.08fr] items-center gap-10 max-[1024px]:grid-cols-1 max-[1024px]:gap-8">
+          <div className={cn("grid items-center gap-10 max-[1024px]:grid-cols-1 max-[1024px]:gap-8", image.large ? "grid-cols-[0.74fr_1.26fr]" : "grid-cols-[0.92fr_1.08fr]")}>
             <div className="max-[1024px]:text-center">
               <motion.nav
                 initial={{ opacity: 0, x: -20 }}
@@ -166,7 +168,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
               animate={{ opacity: 1, scale: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
               style={{ y: parallax }}
-              className={cn("relative mx-auto w-full", image.blend ? "max-w-[720px] max-[1024px]:max-w-[560px] min-[1025px]:mr-0 min-[1025px]:ml-auto min-[1025px]:w-[min(100%,max(380px,calc((100svh-240px)*1.3333)))]" : "max-w-[560px] max-[1024px]:max-w-[480px]")}
+              className={cn("relative mx-auto w-full", image.blend || image.large ? "max-w-[720px] max-[1024px]:max-w-[560px] min-[1025px]:mr-0 min-[1025px]:ml-auto min-[1025px]:w-[min(100%,max(380px,calc((100svh-240px)*1.3333)))]" : "max-w-[560px] max-[1024px]:max-w-[480px]")}
             >
               <motion.div style={{ x: imgX, y: imgY }} className="relative">
                 {image.blend ? (
@@ -186,7 +188,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
                   <div
                     className={cn(
                       "relative aspect-[4/3]",
-                      image.photo && "overflow-hidden rounded-2xl border-[6px] border-white bg-white shadow-[0_30px_70px_rgba(11,27,77,.22)]",
+                      (image.photo || image.large) && "overflow-hidden rounded-2xl border-[6px] border-white bg-white shadow-[0_30px_70px_rgba(11,27,77,.22)]",
                     )}
                   >
                     <Image
@@ -198,7 +200,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
                       sizes="(max-width: 1024px) 100vw, 560px"
                       className={cn(
                         "size-full",
-                        image.photo ? cn("object-cover", image.position) : "animate-float-slow object-contain drop-shadow-[0_24px_30px_rgba(11,27,77,.18)] motion-reduce:animate-none",
+                        image.photo || image.large ? cn("object-cover", image.position) : "animate-float-slow object-contain drop-shadow-[0_24px_30px_rgba(11,27,77,.18)] motion-reduce:animate-none",
                       )}
                     />
                   </div>
@@ -206,7 +208,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
               </motion.div>
 
               <motion.div style={{ x: chipX, y: chipY }} className="pointer-events-none absolute inset-0">
-                {icons.map((name, i) => (
+                {!image.large && icons.map((name, i) => (
                   <span
                     key={name + i}
                     aria-hidden="true"

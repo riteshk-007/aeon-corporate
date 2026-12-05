@@ -28,7 +28,7 @@ export function OnlineEase() {
           We combine technology with a personalised human approach to deliver business and professional services across India and select international jurisdictions. Our in-house team works with a network of independent professionals with deep domain expertise in more than 15 cities and towns, so services stay responsive, efficient and locally informed across India&apos;s key business and commercial centres.
         </p>
         <Image
-          src="/photos/online-ease.jpg"
+          src="/photos/online-ease-vector.jpg"
           alt="An Aeon advisor meeting a client on a video call, with a colleague taking notes"
           width={1280}
           height={720}

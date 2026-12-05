@@ -13,7 +13,7 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ConsentCheckbox } from "@/components/site/consent-checkbox"
-import { Eyebrow, Logo, btnBlueFlat, wrap } from "@/components/site/ui"
+import { Logo, btnBlueFlat, wrap } from "@/components/site/ui"
 import { GET_IN_TOUCH, contactInfo, footerLinks } from "@/lib/site-data"
 import { COMBINED, catSlug } from "@/lib/categories"
 import { FlagIN, FlagUS } from "@/components/site/flags"
@@ -76,9 +76,11 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
           <div className="relative overflow-hidden rounded-xl bg-[#fff4ec] p-9 text-ink ring-1 ring-[#ffd9bf] max-[560px]:rounded-lg max-[560px]:p-6">
             <div className="relative grid grid-cols-[1.1fr_1fr] items-center gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-6">
               <div>
-                <Eyebrow>
-                  OUR NEWSLETTER <b className="font-black text-sun">AEON EXPRESS</b>
-                </Eyebrow>
+                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <p className="text-xs font-black tracking-[0.18em] text-brand">OUR NEWSLETTER</p>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/aeon-express.png" alt="Aeon Express" width={640} height={89} className="h-auto w-[170px] max-w-full" />
+                </div>
                 <h2 className="max-w-[520px] text-[clamp(24px,2.8vw,32px)] leading-[1.15] font-extrabold tracking-[-0.03em] text-brand">
                   Insights That Keep You <span className="text-sun">Ahead.</span>
                 </h2>

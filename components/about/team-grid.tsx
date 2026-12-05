@@ -42,7 +42,7 @@ export function TeamGrid({ members }: { members: Member[] }) {
       )}
 
       {/* Rest of the team */}
-      <ul className="mt-5 grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+      <ul className="mt-5 grid grid-cols-4 gap-4 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
         {rest.map((m, i) => (
           <li key={m.name + i} className="group flex flex-col overflow-hidden rounded-2xl bg-white pb-6 text-center shadow-[0_14px_36px_rgba(11,27,77,.07)] ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_rgba(2,72,169,.14)]">
             {/* rectangle portrait across the card */}

@@ -14,16 +14,16 @@ type Box = { icon: string; image: string; title: string; text: string; group: st
 const SERVICES: Box[] = [
   { icon: "briefcase", image: "/photos/expertise/legal-vector.jpg", group: "Legal Support", title: "Legal Support", text: "Contract and Agreements, litigation management, Fundraising and M&A, Shareholders Agreements, JV, Collaboration Agreements, IPR, POSH Compliances and more.." },
   { icon: "government", image: "/photos/expertise/corporate-vector.jpg", group: "Corporate Laws and Secretarial", title: "Corporate Laws and Secretarial", text: "Incorporation & Registration, Recurring and event-based compliance, Board and General Meetings, Secretarial audit, Due Diligence and more.." },
-  { icon: "tax", image: "/photos/expertise/finance-accounts.jpg", group: "Finance & Accounts", title: "Finance & Accounts", text: "Accounting & Tax Compliance, Payroll Outsourcing, MIS & Budgeting, Financial Modelling, Due Diligence, Business Plans, Virtual CFO Services and more.." },
-  { icon: "approved", image: "/photos/expertise/regulatory.jpg", group: "@regulatory-services", title: "Regulatory Services", text: "SEBI and IRDAI registrations, Regulatory Compliances and reporting, Strategic advisory support for regulatory filings and communication." },
-  { icon: "bank", image: "/photos/expertise/aif.jpg", group: "@aif-services", title: "AIF Services", text: "AIF Registration, Investment Support, AIF Lifecycle assistance & Compliance, AIF exit support and more" },
-  { icon: "network", image: "/photos/expertise/foreign-business.jpg", group: "Setting Up of Foreign Business", title: "Setting Up Foreign Business", text: "Foreign Entity Incorporation and Local Setup, Parent-Subsidiary Structuring and Transfer Pricing" },
-  { icon: "target", image: "/photos/expertise/india-entry.jpg", group: "India Entry Services", title: "India Entry Services", text: "Entity setup, Legal, Tax and accounting advisory for indian entity" },
-  { icon: "license", image: "/photos/expertise/gift-city.jpg", group: "GIFT City IFSC Setup", title: "GIFT CITY IFSC Setup", text: "GIFT IFSC Setup Assistance, Regulatory & Tax Advisory, Legal and Compliance support for GIFT City" },
+  { icon: "tax", image: "/photos/expertise/finance-accounts-vector.jpg", group: "Finance & Accounts", title: "Finance & Accounts", text: "Accounting & Tax Compliance, Payroll Outsourcing, MIS & Budgeting, Financial Modelling, Due Diligence, Business Plans, Virtual CFO Services and more.." },
+  { icon: "approved", image: "/photos/expertise/regulatory-vector.jpg", group: "@regulatory-services", title: "Regulatory Services", text: "SEBI and IRDAI registrations, Regulatory Compliances and reporting, Strategic advisory support for regulatory filings and communication." },
+  { icon: "bank", image: "/photos/expertise/aif-vector.jpg", group: "@aif-services", title: "AIF Services", text: "AIF Registration, Investment Support, AIF Lifecycle assistance & Compliance, AIF exit support and more" },
+  { icon: "network", image: "/photos/expertise/foreign-business-vector.jpg", group: "Setting Up of Foreign Business", title: "Setting Up Foreign Business", text: "Foreign Entity Incorporation and Local Setup, Parent-Subsidiary Structuring and Transfer Pricing" },
+  { icon: "target", image: "/photos/expertise/india-entry-vector.jpg", group: "India Entry Services", title: "India Entry Services", text: "Entity setup, Legal, Tax and accounting advisory for indian entity" },
+  { icon: "license", image: "/photos/expertise/gift-city-vector.jpg", group: "GIFT City IFSC Setup", title: "GIFT CITY IFSC Setup", text: "GIFT IFSC Setup Assistance, Regulatory & Tax Advisory, Legal and Compliance support for GIFT City" },
 ]
 const VERTICALS: (Box & { section: string; sub: string })[] = [
-  { icon: "rocket", image: "/photos/expertise/startup.jpg", group: "", section: "Startup", sub: "For founders: set up, fund and grow", title: "STARTUP SUPPORT", text: "Legal and Compliance Support, Regulatory advisory, Virtual CFO Support, Esop & Advisor Equity, Securities Valuation Support and more.." },
-  { icon: "bank", image: "/photos/expertise/finance-advisory.jpg", group: "Finance Advisory", section: "Finance Advisory", sub: "Debt and capital advisory, a separate desk", title: "FINANCE ADVISORY", text: "Project finance & term loans structuring, Working capital solutions, Co-lending arrangements, Asset finance and operational lease and more.." },
+  { icon: "rocket", image: "/photos/expertise/startup-vector.jpg", group: "", section: "Startup", sub: "For founders: set up, fund and grow", title: "STARTUP SUPPORT", text: "Legal and Compliance Support, Regulatory advisory, Virtual CFO Support, Esop & Advisor Equity, Securities Valuation Support and more.." },
+  { icon: "bank", image: "/photos/expertise/finance-advisory-vector.jpg", group: "Finance Advisory", section: "Finance Advisory", sub: "Debt and capital advisory, a separate desk", title: "FINANCE ADVISORY", text: "Project finance & term loans structuring, Working capital solutions, Co-lending arrangements, Asset finance and operational lease and more.." },
 ]
 
 /** "Our Expertise": one uniform box per service category, each opening its category page. */
@@ -70,10 +70,10 @@ export function Expertise() {
             <li key={b.title}>
               <Link
                 href={b.group ? links.category(b.group) : links.section(b.section)}
-                className="group relative grid h-full grid-cols-[170px_1fr] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(2,72,169,.25)] max-[560px]:grid-cols-1 motion-reduce:transition-none"
+                className="group relative grid h-full grid-cols-[210px_1fr] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(2,72,169,.25)] max-[1100px]:grid-cols-[150px_1fr] max-[560px]:grid-cols-1 motion-reduce:transition-none"
               >
-                <span className="relative block min-h-40 max-[560px]:h-36">
-                  <Image src={b.image} alt="" fill sizes="(max-width: 560px) 100vw, 170px" className="object-cover" />
+                <span className="relative block min-h-40 max-[560px]:aspect-square">
+                  <Image src={b.image} alt="" fill sizes="(max-width: 560px) 100vw, 220px" className="object-cover" />
                 </span>
                 <span className="flex flex-col p-6 max-[560px]:p-5">
                   <span className="text-[12px] font-black tracking-[.18em] text-sun">{b.title}</span>
