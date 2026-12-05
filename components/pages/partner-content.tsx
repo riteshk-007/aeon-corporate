@@ -139,9 +139,7 @@ export function PartnerContent() {
             </Link>
           }
           chips={["Advocates", "CAs & CSs", "Tax experts", "Investors", "CXOs"]}
-          image={{ src: "/illustrations/hero/partner-t.webp", alt: "Illustration of two professionals shaking hands on a bridge between two growing islands", width: 1400, height: 1050, blend: true }}
-          note={{ title: "Grow together", sub: "Shared expertise" }}
-          icons={["network", "expert", "approved"]}
+          image={{ src: "/illustrations/hero/partner-puzzle.png", alt: "Professionals around a puzzle: Advocates, Chartered Accountants, Company Secretaries, Cost Accountants, Tax Experts, Angel Investors and CXOs, joined around Grow Together", width: 1600, height: 1195, blend: true, large: true }}
         />
 
         {/* Benefits */}

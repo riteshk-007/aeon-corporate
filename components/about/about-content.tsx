@@ -79,7 +79,7 @@ export function AboutContent() {
           }
           description="Everything your business needs, all under One Roof."
           below={<ServicesRoof />}
-          image={{ src: "/illustrations/hero/about-puzzle.jpg", alt: "Aeon team around a puzzle of services: Strategic Advisory, Legal and Regulatory, Finance and Accounts, Compliance Management, Outsourcing and Business Support, Fundraising and Capital Support and Startup Support, joined around Business Growth and Sustainability", width: 1600, height: 1195, large: true }}
+          image={{ src: "/illustrations/hero/about-puzzle-team.png", alt: "Aeon team around a puzzle of services: Strategic Advisory, Legal and Regulatory, Finance and Accounts, Compliance Management, Outsourcing and Business Support, Fundraising and Capital Support and Startup Support, joined around Business Growth and Sustainability", width: 1600, height: 1195, blend: true, large: true }}
         />
 
         {/* Write-up from the client doc (30.11.2026) with a coded "360° Business Support" panel */}
