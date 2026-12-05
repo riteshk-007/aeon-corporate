@@ -124,9 +124,7 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
             "Business development",
             "Creative",
           ]}
-          image={{ src: "/illustrations/hero/career-t.webp", alt: "Illustration of professionals climbing a staircase of career growth toward a trophy", width: 1400, height: 1050, blend: true }}
-          note={{ title: "We are hiring", sub: "Join our team" }}
-          icons={["briefcase", "target", "chip"]}
+          image={{ src: "/illustrations/hero/career-puzzle.png", alt: "Professionals around a puzzle: Legal, Finance, Internships, Compliance, IP and Trademark, Business Development and Creative, joined around Build Your Career", width: 1600, height: 1195, blend: true, large: true }}
         />
 
         {/* Work with Us / Intern with Us (client doc 30.11.2026) */}

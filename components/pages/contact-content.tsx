@@ -65,9 +65,7 @@ export function ContactContent() {
             </Link>
           }
           chips={["Consulting", "Compliance", "Tax filing", "Business support"]}
-          image={{ src: "/illustrations/hero/contact-t.webp", alt: "Illustration of a support desk with phone, email, chat and a booked calendar", width: 1400, height: 1050, blend: true }}
-          note={{ title: "We reply promptly", sub: "Within 24 hours" }}
-          icons={["mail", "advisory", "bolt"]}
+          image={{ src: "/illustrations/hero/contact-puzzle.png", alt: "Support team around a puzzle: Call Us, Email Us, WhatsApp, Consulting, Compliance, Tax Filing and Business Support, joined around Let's Talk", width: 1600, height: 1195, blend: true, large: true }}
         />
 
         <section id="quick-support" className={cn(wrap, "scroll-mt-24 py-14 max-[560px]:py-10")}>

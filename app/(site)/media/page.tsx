@@ -31,7 +31,7 @@ export default async function MediaPage() {
           </>
         }
         description="Photos from our events, team and work. Click any photo to view it full screen."
-        image={{ src: "/illustrations/hero/media-t.webp", alt: "Illustration of an Aeon event gallery with a stage, cameras and framed photos", width: 1400, height: 1050, blend: true }}
+        image={{ src: "/illustrations/hero/media-puzzle.png", alt: "Team around a puzzle: Events, Our Team, Our Work, Milestones, Meetings, Photo Gallery and Moments, joined around People, Events and Milestones", width: 1600, height: 1195, blend: true, large: true }}
       />
       {items.length > 0 ? (
         <MediaGallery items={items} />
