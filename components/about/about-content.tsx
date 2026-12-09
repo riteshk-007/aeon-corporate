@@ -94,7 +94,7 @@ export function AboutContent() {
               <h2 className={cn("text-brand", h2Class)}>
                 Proactive advisory. <span className="text-sun">Dedicated handholding.</span>
               </h2>
-              <div className="mt-5 grid gap-3.5 text-[16px] leading-[1.75] text-ink/75">
+              <div className="mt-5 grid gap-3.5 text-justify text-[16px] leading-[1.75] text-ink/75 [hyphens:auto] [text-wrap:pretty] max-[560px]:text-left">
                 <p>
                   Aeon Corporate is a tech-enabled Corporate and Business Advisory platform. We provide Proactive advisory
                   and dedicated handholding, as a <b className="text-sun">Value Integrator</b>, for Future-thinkers who are in
