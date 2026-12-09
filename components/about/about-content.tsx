@@ -124,7 +124,7 @@ export function AboutContent() {
             <p className="mt-4 text-[18px] leading-snug font-bold text-brand">
               Your Trusted Partner in Legal, Financial and <span className="text-sun">Strategic Advisory</span>
             </p>
-            <div className="mt-5 grid max-w-[68ch] gap-4 text-[16px] leading-[1.85] text-ink/75 [text-wrap:pretty]">
+            <div className="mt-5 grid max-w-[68ch] gap-4 text-justify text-[16px] leading-[1.85] text-ink/75 [hyphens:auto] [text-wrap:pretty] max-[560px]:text-left">
               <p>
                 The Platform is an initiative lead by <b className="text-ink">Mr. Dev Kumar Panda</b> with a vision to redefine the delivery of legal and business advisory services.
               </p>
