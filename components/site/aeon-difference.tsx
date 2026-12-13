@@ -75,7 +75,7 @@ export function AeonDifference() {
               informed decisions and delivering meaningful outcomes.
             </p>
             <p className="mt-3 max-w-[440px] text-[15.5px] leading-[1.75] font-semibold text-ink">
-              With Aeon Corporate, you gain more than an advisor. A partner invested in your progress.
+              With Aeon Corporate, you gain more than an advisor. A&nbsp;partner invested in your progress.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link className={btnBlue} href={GET_IN_TOUCH}>

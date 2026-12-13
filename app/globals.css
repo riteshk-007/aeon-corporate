@@ -200,6 +200,18 @@
 }
 
 @layer base {
+  /* Public site paragraphs are justified like the About page. Centred or right-aligned
+     blocks keep their own alignment, and phones stay left aligned to avoid wide gaps. */
+  @media (min-width: 561px) {
+    .site-copy :where(main, footer) :where(p, .article-body li):not(:where([class*="text-center"], [class*="text-center"] *, [class*="text-right"], [class*="text-right"] *)) {
+      text-align: justify;
+      hyphens: auto;
+      text-wrap: pretty;
+    }
+  }
+}
+
+@layer base {
   button {
     cursor: pointer;
   }
@@ -270,3 +282,42 @@
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Long-read typography for Insights articles (on top of .rich-content). */
+.rich-content.article-body { font-size: 17px; line-height: 1.85; color: rgb(11 27 77 / 0.82); }
+.rich-content.article-body > * + * { margin-top: 1.1em; }
+.rich-content.article-body h2 { font-size: 1.45em; margin-top: 2em; color: var(--color-brand); scroll-margin-top: 140px; }
+.rich-content.article-body h2::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 0.55em; border-radius: 4px; background: var(--color-sun); }
+.rich-content.article-body > p:first-child { font-size: 1.14em; line-height: 1.75; color: var(--color-ink); }
+.rich-content.article-body table { display: table; border-radius: 12px; overflow: hidden; font-size: 0.86em; line-height: 1.65; box-shadow: 0 0 0 1px var(--color-line); }
+.rich-content.article-body th { background: var(--color-brand); color: #fff; }
+.rich-content.article-body th p { margin: 0; }
+.rich-content.article-body tr:nth-child(even) td { background: #f7faff; }
+.rich-content.article-body td:first-child { font-weight: 700; color: var(--color-ink); }
+@media (max-width: 640px) {
+  .rich-content.article-body { font-size: 16px; }
+  .rich-content.article-body table { display: block; overflow-x: auto; }
+}
+
+/* Download buttons placed inside the text from the admin editor. */
+.rich-content a.dl-btn { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.7em 1.4em; border-radius: 10px; border: 2px solid transparent; font-weight: 800; font-size: 0.95em; line-height: 1.2; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.rich-content a.dl-btn::after { content: "↓"; font-weight: 900; }
+.rich-content a.dl-btn:hover { transform: translateY(-2px); }
+.rich-content a.dl-btn-blue { background: var(--color-brand); color: #fff; box-shadow: 0 10px 22px rgb(2 72 169 / .25); }
+.rich-content a.dl-btn-orange { background: var(--color-sun); color: #fff; box-shadow: 0 10px 22px rgb(253 105 2 / .28); }
+.rich-content a.dl-btn-outline { background: #fff; color: var(--color-brand); border-color: var(--color-brand); }
+
+/* Magazine layout for Insights articles. */
+.rich-content.mag { font-size: 16px; line-height: 1.8; color: rgb(11 27 77 / 0.86); }
+.rich-content.mag > * + * { margin-top: 0.9em; }
+.rich-content.mag table { display: table; font-size: 0.86em; line-height: 1.6; background: #fff; }
+.rich-content.mag th { background: var(--color-brand); color: #fff; }
+.rich-content.mag-intro > p:first-child::first-letter { float: left; margin: 0.06em 0.12em 0 0; font-family: "Playfair Display", Georgia, serif; font-size: 4.1em; line-height: 0.82; font-weight: 700; color: var(--color-brand); }
+@media (min-width: 760px) {
+  .rich-content.mag-cols { columns: 2; column-gap: 44px; column-rule: 1px solid rgb(11 27 77 / 0.18); hyphens: auto; }
+  .rich-content.mag-cols > table, .rich-content.mag-cols > .tableWrapper { column-span: all; }
+  .rich-content.mag-cols li, .rich-content.mag-cols blockquote, .rich-content.mag-cols img { break-inside: avoid; }
+}
+@media (max-width: 640px) {
+  .rich-content.mag table { display: block; overflow-x: auto; }
+}

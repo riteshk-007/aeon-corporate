@@ -17,12 +17,15 @@ export function LegalLayout({
   eyebrow,
   intro,
   current,
+  preamble,
   sections,
 }: {
   title: string
   eyebrow: string
   intro: string
   current: "privacy" | "terms"
+  /** Opening text shown before the first numbered section. */
+  preamble?: React.ReactNode
   sections: LegalSection[]
 }) {
   const other =
@@ -89,6 +92,11 @@ export function LegalLayout({
           </aside>
 
           <article className="min-w-0">
+            {preamble && (
+              <div className="grid gap-3 border-b border-line pb-7 text-[15px] leading-[1.8] text-ink/80 [&_a]:font-semibold [&_a]:text-brand">
+                {preamble}
+              </div>
+            )}
             {sections.map((s, i) => (
               <section
                 key={s.id}

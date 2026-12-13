@@ -140,9 +140,9 @@ export const categoryServices: Record<
  */
 export const contactInfo = {
   email: "support@aeoncorporate.com",
-  phone: "919873269737",
-  whatsapp: "919873269737",
-  phoneDisplay: "+91 98732 69737",
+  phone: "919893154467",
+  whatsapp: "919893154467",
+  phoneDisplay: "+91 98931 54467",
   cities: ["Delhi", "Mumbai", "Bangalore", "Raipur", "Dehradun"],
   /** Offices outside India (client doc 30.11.2026). */
   globalCities: ["Houston, Texas"],

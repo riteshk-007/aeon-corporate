@@ -70,15 +70,15 @@ export function Expertise() {
             <li key={b.title}>
               <Link
                 href={b.group ? links.category(b.group) : links.section(b.section)}
-                className="group relative grid h-full grid-cols-[210px_1fr] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#0248A9,#1a5fd0)] text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(2,72,169,.25)] max-[1100px]:grid-cols-[150px_1fr] max-[560px]:grid-cols-1 motion-reduce:transition-none"
+                className="group relative grid h-full grid-cols-[210px_1fr] overflow-hidden rounded-xl border-2 border-brand/25 bg-white transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_18px_40px_rgba(2,72,169,.18)] max-[1100px]:grid-cols-[150px_1fr] max-[560px]:grid-cols-1 motion-reduce:transition-none"
               >
                 <span className="relative block min-h-40 max-[560px]:aspect-square">
                   <Image src={b.image} alt="" fill sizes="(max-width: 560px) 100vw, 220px" className="object-cover" />
                 </span>
                 <span className="flex flex-col p-6 max-[560px]:p-5">
-                  <span className="text-[12px] font-black tracking-[.18em] text-sun">{b.title}</span>
-                  <b className="mt-1 text-[19px] leading-snug font-extrabold tracking-[-0.02em]">{b.sub}</b>
-                  <span className="mt-2 flex-1 text-[13.5px] leading-[1.6] text-white/80">{b.text}</span>
+                  <span className="w-fit rounded-full bg-sun px-3 py-1 text-[11.5px] font-black tracking-[.16em] text-white">{b.title}</span>
+                  <b className="mt-3 text-[20px] leading-snug font-extrabold tracking-[-0.02em] text-brand">{b.sub}</b>
+                  <span className="mt-2 flex-1 text-[14.5px] leading-[1.6] text-ink">{b.text}</span>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-sun">
                     Explore service <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
                   </span>

@@ -1,0 +1,40 @@
+"use client"
+
+import { useState } from "react"
+import { Check, Link2, Mail } from "lucide-react"
+
+const button =
+  "inline-flex h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-[13px] font-bold text-ink transition hover:border-brand hover:text-brand"
+
+export function ShareBar({ url, title }: { url: string; title: string }) {
+  const [copied, setCopied] = useState(false)
+  const u = encodeURIComponent(url)
+  const t = encodeURIComponent(title)
+  const links = [
+    { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+    { label: "X", href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+    { label: "WhatsApp", href: `https://wa.me/?text=${t}%20${u}` },
+    { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  ]
+  return (
+    <div className="flex flex-wrap items-center gap-2.5">
+      <p className="mr-1 text-[14px] font-extrabold text-ink">Share this article</p>
+      {links.map((l) => (
+        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={button}>
+          {l.label}
+        </a>
+      ))}
+      <a href={`mailto:?subject=${t}&body=${u}`} className={button}>
+        <Mail size={15} /> Email
+      </a>
+      <button
+        type="button"
+        className={button}
+        onClick={() => navigator.clipboard.writeText(url).then(() => setCopied(true), () => setCopied(false))}
+      >
+        {copied ? <Check size={15} /> : <Link2 size={15} />}
+        <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+      </button>
+    </div>
+  )
+}

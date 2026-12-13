@@ -5,9 +5,9 @@
  */
 
 /** Bump these whenever the text changes: each consent stores the version the person accepted. */
-export const PRIVACY_VERSION = "2026-10-25"
-export const TERMS_VERSION = "2026-10-25"
-export const LEGAL_UPDATED = "25 October 2026"
+export const PRIVACY_VERSION = "2026-12-12"
+export const TERMS_VERSION = "2026-12-12"
+export const LEGAL_UPDATED = "12 December 2026"
 
 export const LEGAL = {
   /** FILL IN: registered legal name of the company that runs this website. */
@@ -22,8 +22,8 @@ export const LEGAL = {
     phone: "+91 00000 00000",
     responseTime: "We acknowledge within 48 hours and aim to resolve within 30 days.",
   },
-  /** FILL IN: city whose courts handle disputes. */
-  jurisdictionCity: "New Delhi",
+  /** City whose courts handle disputes (from the client's Terms). */
+  jurisdictionCity: "Raipur",
 } as const
 
 /** How long each kind of personal data is kept before it is deleted automatically. */

@@ -191,7 +191,7 @@ export async function sendAcknowledgement(kind: AckKind, to: string, name?: stri
       paras: [
         hi,
         `We have received your enquiry${about ? ` about "${about}"` : ""}. An Aeon expert will review it and get back to you within 24 hours.`,
-        "If it is urgent, you can call or WhatsApp us on +91 98732 69737.",
+        "If it is urgent, you can call or WhatsApp us on +91 98931 54467.",
       ],
       cta: { label: "Explore our services", url: `${site}/#services` },
     },

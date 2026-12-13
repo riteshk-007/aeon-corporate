@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
-  Briefcase, ChevronsUpDown, PanelTop, Inbox, KeyRound, Images, LayoutDashboard, LogOut, Mail,
+  Briefcase, ChevronsUpDown, PanelTop, Inbox, KeyRound, Images, LayoutDashboard, LogOut, Mail, Newspaper, FileText, MailOpen, BookOpen, Tags,
   ScrollText, ShieldCheck, Users,
 } from "lucide-react"
 import { toast } from "sonner"
@@ -31,6 +31,11 @@ const icons: Record<NavItem["icon"], typeof Users> = {
   enquiries: Inbox,
   newsletter: Mail,
   media: Images,
+  insights: Newspaper,
+  article: FileText,
+  issue: MailOpen,
+  ebook: BookOpen,
+  category: Tags,
   users: Users,
   roles: ShieldCheck,
   audit: ScrollText,
@@ -72,8 +77,13 @@ function SessionKeeper() {
 function NavLinks({ groups }: { groups: ShellProps["groups"] }) {
   const pathname = usePathname()
   const { setOpenMobile } = useSidebar()
-  const isActive = (href: string) =>
-    href === "/admin" ? pathname === "/admin" : pathname.startsWith(href)
+  // Only the most specific entry is highlighted (e.g. Articles, not also All Insights).
+  const active = groups
+    .flatMap((g) => g.items)
+    .map((i) => i.href)
+    .filter((href) => (href === "/admin" ? pathname === "/admin" : pathname === href || pathname.startsWith(`${href}/`)))
+    .sort((a, b) => b.length - a.length)[0]
+  const isActive = (href: string) => href === active
 
   return (
     <>

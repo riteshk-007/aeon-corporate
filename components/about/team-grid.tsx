@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { ArrowRight, UserRound, X } from "lucide-react"
 
-export type Member = { name: string; role: string; photo?: string; brief: string; quote?: string; profile: string[] }
+export type Member = { name: string; role: string; photo?: string; brief: string; card?: { years: string; focus: string }; quote?: string; profile: string[] }
 
 /** Team: photo, name, designation and a short brief; "View more" opens the full profile. */
 export function TeamGrid({ members }: { members: Member[] }) {
@@ -52,12 +52,18 @@ export function TeamGrid({ members }: { members: Member[] }) {
             <span aria-hidden="true" className={`block h-1 w-full ${i % 2 ? "bg-sun" : "bg-brand"}`} />
             <b className="mt-4 px-5 text-[19px] leading-tight tracking-[-0.02em] text-brand">{m.name}</b>
             <span className="mx-auto mt-1.5 rounded-full bg-[#eaf3ff] px-3 py-0.5 text-[12.5px] font-bold text-brand">{m.role}</span>
-            <p className="mt-3 px-5 text-[14px] leading-[1.65] text-mute">{m.brief}</p>
+            {/* same shape on every card: years, then two lines; the full text is in the profile */}
+            {m.card && (
+              <p className="mt-4 text-[13px] font-semibold text-ink/70">
+                <span className="mr-1 text-[24px] leading-none font-extrabold text-sun">{m.card.years}</span> years of experience
+              </p>
+            )}
+            <p className="mt-2 mb-1 line-clamp-2 min-h-[46px] px-4 text-[14px] leading-[1.65] text-mute">{m.card?.focus ?? m.brief}</p>
             <button
               type="button"
               onClick={() => setOpen(m)}
               disabled={m.profile.length === 0}
-              className="mt-auto px-5 pt-4 text-[13.5px] font-bold text-sun hover:underline disabled:text-mute disabled:no-underline"
+              className="mt-auto px-5 pt-4 text-[16.5px] font-extrabold text-sun hover:underline disabled:text-mute disabled:no-underline"
             >
               {m.profile.length ? "View profile →" : "Profile coming soon"}
             </button>

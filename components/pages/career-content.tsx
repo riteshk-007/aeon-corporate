@@ -107,9 +107,13 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
         <PageHero
           crumbs={[{ label: "Careers" }]}
           eyebrow="CAREERS"
+          compactTitle
           title={
             <>
-              Build your career with <Highlight>Aeon Corporate.</Highlight>
+              <span className="lg:block lg:whitespace-nowrap">Build your career with </span>
+              <span className="lg:block lg:whitespace-nowrap">
+                <Highlight>Aeon Corporate.</Highlight>
+              </span>
             </>
           }
           description="Here is the list of positions we are currently hiring for. Find a role that fits and tell us about yourself."
@@ -124,7 +128,7 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
             "Business development",
             "Creative",
           ]}
-          image={{ src: "/illustrations/hero/career-puzzle.png", alt: "Professionals around a puzzle: Legal, Finance, Internships, Compliance, IP and Trademark, Business Development and Creative, joined around Build Your Career", width: 1600, height: 1195, blend: true, large: true }}
+          image={{ src: "/illustrations/hero/career-vector.webp", alt: "Young professionals climbing a staircase of blocks towards a flag, with a briefcase and a resume under a magnifying glass", width: 1200, height: 900, blend: true, large: true }}
         />
 
         {/* Work with Us / Intern with Us (client doc 30.11.2026) */}

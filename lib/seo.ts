@@ -90,6 +90,7 @@ export const websiteLd = {
 export const sitePages = [
   { path: "/", priority: 1, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/aeon-insights", priority: 0.7, changeFrequency: "weekly" as const },
   {
     path: "/partner-with-us",
     priority: 0.7,

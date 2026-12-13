@@ -38,6 +38,12 @@ export const MODULES = [
     actions: ["view", "create", "edit", "delete"],
   },
   {
+    key: "insights",
+    label: "Insights",
+    description: "Articles, newsletters and e-books on the Aeon Insights page.",
+    actions: ["view", "create", "edit", "delete"],
+  },
+  {
     key: "enquiries",
     label: "Enquiries",
     description: "Leads from contact and partner forms.",
@@ -116,7 +122,7 @@ export const DEFAULT_ROLES: {
       "dashboard:view",
       "navigation:view",
       "navigation:edit",
-      ...(["pages", "careers"] as const).flatMap((m) =>
+      ...(["pages", "careers", "insights"] as const).flatMap((m) =>
         (["view", "create", "edit", "delete"] as const).map(
           (a) => `${m}:${a}` as Permission,
         ),

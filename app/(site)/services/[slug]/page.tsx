@@ -255,6 +255,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const heroHtml = all.find((x) => x.key === "hero")?.html ?? ""
   const ctaHtml = all.find((x) => x.key === "cta")?.html ?? ""
   const sections = all.filter((x) => x.key !== "hero" && x.key !== "cta")
+  // The closing line of the call-to-action is shown in bold; legal notes after it are not.
+  const closing = [...ctaHtml.matchAll(/<p>[\s\S]*?<\/p>/g)].filter((m) => !/^<p>(?:<[^>]+>)*\s*(?:Disclaimer|Note|Regulatory)/i.test(m[0])).at(-1)
+  const ctaBody = closing ? `${ctaHtml.slice(0, closing.index)}<p class="cta-close">${ctaHtml.slice(closing.index + 3)}` : ctaHtml
   const heroLines = [...heroHtml.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1])
   const faqs = readFaqs(s.faqs)
   const processHtml = sections.find((x) => x.key === "process")?.html ?? ""
@@ -473,8 +476,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
 
             {/* Enquiry form, after the page has explained the service */}
-            <section className="mt-8 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-8 rounded-xl border border-line bg-[linear-gradient(135deg,#f3f8ff,#ffffff)] p-7 max-[900px]:grid-cols-1 max-[560px]:p-5">
-              <div>
+            <section className="mt-8 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-8 rounded-xl border border-line bg-[linear-gradient(135deg,#f3f8ff,#ffffff)] p-7 max-[900px]:grid-cols-1 max-[560px]:p-5">
+              {/* starts level with the form and stays in view while it scrolls */}
+              <div className="min-[901px]:sticky min-[901px]:top-32">
                 <span className="text-[12px] font-black tracking-[.16em] text-sun">FREE CONSULTATION</span>
                 <h2 className="mt-2 text-[clamp(22px,2.4vw,30px)] leading-tight font-extrabold tracking-[-0.03em] text-brand">Get free expert consultation</h2>
                 <p className="mt-2 text-[15px] leading-[1.7] text-ink/75">Tell us about your requirement for {s.title}. An Aeon expert will call you back within 24 hours.</p>
@@ -508,7 +512,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
             {ctaHtml && (
               <section className="mt-5 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#0b1b4d,#0248A9)] p-7 text-white max-[560px]:p-5">
-                <RichContent html={ctaHtml} className="text-[15px] text-white/85 [&_h3]:mt-1 [&_h3]:text-[clamp(22px,2.6vw,32px)] [&_h3]:leading-tight [&_h3]:!text-white [&_h4]:mt-0 [&_h4]:!border-0 [&_h4]:!pl-0 [&_h4]:text-[13px] [&_h4]:font-black [&_h4]:tracking-[.16em] [&_h4]:!text-sun [&_strong]:text-[18px] [&_strong]:!text-sun [&_p]:text-white/85" />
+                <RichContent html={ctaBody} className="text-[15px] text-white/85 [&_p.cta-close]:!text-[16.5px] [&_p.cta-close]:font-extrabold [&_p.cta-close]:!text-white [&_h3]:mt-1 [&_h3]:text-[clamp(22px,2.6vw,32px)] [&_h3]:leading-tight [&_h3]:!text-white [&_h4]:mt-0 [&_h4]:!border-0 [&_h4]:!pl-0 [&_h4]:text-[13px] [&_h4]:font-black [&_h4]:tracking-[.16em] [&_h4]:!text-sun [&_strong]:text-[18px] [&_strong]:!text-sun [&_p]:text-white/85" />
                 <div className="mt-5 flex flex-wrap gap-3 max-[560px]:grid">
                   <Link href={GET_IN_TOUCH} className={btnYellow}>{ctaBtns[0] ?? "Request a call back"} <ArrowRight size={15} /></Link>
                   <Link href={GET_IN_TOUCH} className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/40 px-5 text-[14px] font-bold hover:bg-white/10">{ctaBtns[1] ?? "Talk to our experts"}</Link>

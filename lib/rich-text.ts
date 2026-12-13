@@ -23,7 +23,7 @@ export function sanitizeRich(html: string): string {
       th: ["colspan", "rowspan"],
       ol: ["start"],
     },
-    allowedClasses: { "*": [/^hljs/, "language-*"], code: [/.*/] },
+    allowedClasses: { "*": [/^hljs/, "language-*"], code: [/.*/], a: ["dl-btn", "dl-btn-blue", "dl-btn-orange", "dl-btn-outline"] },
     allowedStyles: {
       "*": {
         color: [/^#[0-9a-f]{3,8}$/i, /^rgba?\([\d\s.,%]+\)$/i],
@@ -65,6 +65,17 @@ export function imageKeysIn(html: string): string[] {
     if (m[1].startsWith(`${base}/`)) keys.push(decodeURIComponent(m[1].slice(base.length + 1)))
   }
   return keys
+}
+
+/** Object keys of files (e.g. extra PDFs) that links inside some HTML point to, under one R2 folder. */
+export function linkedKeysIn(html: string, folder: string): string[] {
+  const base = BASE_URL()
+  if (!base) return []
+  return [...html.matchAll(/<a[^>]+href="([^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((href) => href.startsWith(`${base}/`))
+    .map((href) => decodeURIComponent(href.slice(base.length + 1)))
+    .filter((key) => key.includes(`${folder}/`))
 }
 
 export const slugify = (text: string) =>

@@ -15,9 +15,12 @@ export default async function SiteLayout({
   const menu = await getMenu()
   return (
     <MenuLinksProvider menu={menu}>
+      {/* display:contents keeps the layout; the class scopes justified copy to the public site */}
+      <div className="site-copy contents">
       <SiteHeader menu={menu} />
       {children}
       <SiteFooter menu={menu} />
+      </div>
       <ScrollToTop />
       <SiteGuards />
       <GetInTouchHost />

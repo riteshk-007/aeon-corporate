@@ -28,6 +28,7 @@ export const team: Member[] = [
     name: "Kamal Kishore Sharma",
     role: "Senior Advisor",
     photo: "/photos/team/kamal-kishore-sharma.jpg",
+    card: { years: "30+", focus: "Corporate and securities laws, IPOs, AIF and FEMA" },
     brief:
       "A Fellow Company Secretary with over thirty years of experience in corporate laws, Securities laws, IPOs, AIF setup, FEMA advisory.",
     quote: "Fostering regulatory confidence, institutional resilience and long-term enterprise value.",
@@ -43,6 +44,7 @@ export const team: Member[] = [
     name: "Ravi Sharma",
     role: "Senior Advisor",
     photo: "/photos/team/ravi-sharma.jpg",
+    card: { years: "30+", focus: "Corporate strategy, financial modelling and risk" },
     brief:
       "An accomplished senior finance professional with over thirty years of extensive experience in the areas of corporate strategy, cross-functional leadership, business case management, financial modelling and MIS, financial forecasting, budgeting and controlling, risk management and cost optimisation etc.",
     quote:
@@ -61,6 +63,7 @@ export const team: Member[] = [
     name: "Bhanu Pant",
     role: "Senior Advisor",
     photo: "/photos/team/bhanu-pant.jpg",
+    card: { years: "15+", focus: "Corporate laws, restructuring and cross-border deals" },
     brief:
       "A Fellow Company Secretary and a Ph.D. Scholar in Management, with over fifteen years of experience in corporate laws, Securities laws, business restructuring and cross border transaction advisory.",
     quote: "Delivering pragmatic, commercially aligned and value-driven solutions.",
@@ -76,6 +79,7 @@ export const team: Member[] = [
     name: "Abhishek Mallick",
     role: "Senior Advisor",
     photo: "/photos/team/abhishek-mallick.jpg",
+    card: { years: "22+", focus: "Retail and corporate credit, structured financing" },
     brief:
       "A banking and financial services professional with over 22 years of institutional experience in retail and corporate credit, risk management, structured financing and strategic alliances.",
     profile: [

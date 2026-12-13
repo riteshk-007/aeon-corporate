@@ -6,7 +6,7 @@ export type NavItem = {
   /** one short line under the label, so a new admin knows what the page is for */
   hint: string
   /** lucide icon name, resolved in the (client) shell */
-  icon: "dashboard" | "navigation" | "careers" | "media" | "enquiries" | "newsletter" | "users" | "roles" | "audit"
+  icon: "dashboard" | "navigation" | "careers" | "media" | "insights" | "article" | "issue" | "ebook" | "category" | "enquiries" | "newsletter" | "users" | "roles" | "audit"
   module: ModuleKey
 }
 
@@ -50,6 +50,16 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
+    title: "Insights",
+    items: [
+      { href: "/admin/insights/articles", label: "Articles", hint: "Add, edit, delete articles", icon: "article", module: "insights" },
+      { href: "/admin/insights/newsletters", label: "Newsletters", hint: "Aeon Express issues (PDF)", icon: "issue", module: "insights" },
+      { href: "/admin/insights/e-books", label: "E-Books", hint: "Downloadable guides", icon: "ebook", module: "insights" },
+      { href: "/admin/insights/categories", label: "Categories", hint: "Topics for articles", icon: "category", module: "insights" },
+      { href: "/admin/insights", label: "All Insights", hint: "Everything in one list", icon: "insights", module: "insights" },
+    ],
+  },
+  {
     title: "Leads",
     items: [
       {
@@ -61,8 +71,8 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       },
       {
         href: "/admin/newsletter",
-        label: "Newsletter",
-        hint: "Aeon Express subscribers",
+        label: "Subscribers",
+        hint: "Aeon Express email list",
         icon: "newsletter",
         module: "newsletter",
       },

@@ -40,6 +40,7 @@ const occupations = [
   "Management Team (CXO)",
   "Retired Judge",
   "Tax Expert",
+  "Other Professional",
 ]
 
 const whyCards = [
@@ -126,10 +127,13 @@ export function PartnerContent() {
         <PageHero
           crumbs={[{ label: "Partner With Us" }]}
           eyebrow="PARTNER WITH AEON"
+          compactTitle
           title={
             <>
-              Partner with us to boost your{" "}
-              <Highlight>business and brand.</Highlight>
+              <span className="lg:block lg:whitespace-nowrap">Partner with us to boost your </span>
+              <span className="lg:block lg:whitespace-nowrap">
+                <Highlight>business and brand.</Highlight>
+              </span>
             </>
           }
           description="Join hands with industry experts to set up or scale a business. We welcome professionals and organizations who want to grow alongside Aeon Corporate."
@@ -139,7 +143,7 @@ export function PartnerContent() {
             </Link>
           }
           chips={["Advocates", "CAs & CSs", "Tax experts", "Investors", "CXOs"]}
-          image={{ src: "/illustrations/hero/partner-puzzle.png", alt: "Professionals around a puzzle: Advocates, Chartered Accountants, Company Secretaries, Cost Accountants, Tax Experts, Angel Investors and CXOs, joined around Grow Together", width: 1600, height: 1195, blend: true, large: true }}
+          image={{ src: "/illustrations/hero/partner-vector.webp", alt: "Two professionals shaking hands in front of joining puzzle pieces, a growth chart and a network of people", width: 1200, height: 900, blend: true, large: true }}
         />
 
         {/* Benefits */}

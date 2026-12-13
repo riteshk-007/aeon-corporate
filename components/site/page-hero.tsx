@@ -18,6 +18,8 @@ type PageHeroProps = {
   crumbs: { label: string; href?: string }[]
   eyebrow: string
   title: React.ReactNode
+  /** smaller heading, for a long title that should stay on two lines */
+  compactTitle?: boolean
   description: string
   actions?: React.ReactNode
   chips?: string[]
@@ -53,7 +55,7 @@ const iconSpots = [
  * an edge-to-edge sky gradient like the home hero, text on the left, picture on the right, with an
  * orange-to-blue accent line at the bottom.
  */
-export function PageHero({ crumbs, eyebrow, title, description, actions, chips, image, note, icons = ["network", "expert", "approved"], below }: PageHeroProps) {
+export function PageHero({ crumbs, eyebrow, title, compactTitle, description, actions, chips, image, note, icons = ["network", "expert", "approved"], below }: PageHeroProps) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const parallax = useTransform(scrollYProgress, [0, 1], [0, 70])
@@ -128,7 +130,7 @@ export function PageHero({ crumbs, eyebrow, title, description, actions, chips, 
                 initial={{ opacity: 0, y: 34, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-                className="max-w-[640px] text-[clamp(32px,min(4.6vw,7.4svh),60px)] leading-[1.04] font-extrabold tracking-[-0.04em] text-brand max-[1024px]:mx-auto"
+                className={cn("max-w-[640px] text-[clamp(32px,min(4.6vw,7.4svh),60px)] leading-[1.04] font-extrabold tracking-[-0.04em] text-brand max-[1024px]:mx-auto", compactTitle && "lg:text-[clamp(26px,3.1vw,42px)]")}
               >
                 {title}
               </motion.h1>

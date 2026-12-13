@@ -81,6 +81,8 @@ export type RichTextEditorProps = {
   disabled?: boolean
   id?: string
   "aria-label"?: string
+  /** extra insert tools shown under the toolbar (e.g. a download button) */
+  tools?: (editor: Editor) => React.ReactNode
 }
 
 /**
@@ -96,6 +98,7 @@ export function RichTextEditor({
   disabled,
   id,
   "aria-label": ariaLabel,
+  tools,
 }: RichTextEditorProps) {
   const [message, setMessage] = useState("")
   const [searchOpen, setSearchOpen] = useState(false)
@@ -212,6 +215,7 @@ export function RichTextEditor({
         }}
         toggleLink={() => setLinkOpen((o) => !o)}
       />
+      {tools && <div className="flex flex-wrap items-center gap-2 border-b border-line bg-pale/40 px-3 py-2">{tools(editor)}</div>}
       <ImageBar editor={editor} />
       {linkOpen && <LinkBar editor={editor} close={() => setLinkOpen(false)} />}
       {searchOpen && <SearchBar editor={editor} />}

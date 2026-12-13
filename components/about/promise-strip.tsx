@@ -1,69 +1,95 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
-import { Handshake, MessagesSquare, Target } from "lucide-react"
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from "framer-motion"
+import { Handshake, MessagesSquare, Target, type LucideIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
 
-const PROMISES = [
-  {
-    icon: MessagesSquare,
-    tone: "blue",
-    lead: "Support doesn’t mean",
-    strong: "charging for a chat.",
-  },
-  {
-    icon: Handshake,
-    tone: "orange",
-    lead: "We believe in providing Proactive advisory and handholding,",
-    strong: "as a value integrator.",
-  },
-  {
-    icon: Target,
-    tone: "navy",
-    lead: "For Future-thinkers who are in for the long game,",
-    strong: "not just for now.",
-  },
-] as const
+type Promise3 = { icon: LucideIcon; color: string; glow: string; lead: string; strong: string }
 
-const TONE = {
-  blue: { bar: "bg-brand", icon: "bg-[linear-gradient(135deg,#1a6fe0,#0248A9)]" },
-  orange: { bar: "bg-sun", icon: "bg-[linear-gradient(135deg,#ff9a52,#FD6902)]" },
-  navy: { bar: "bg-ink", icon: "bg-[linear-gradient(135deg,#1c2f6b,#0b1b4d)]" },
+const PROMISES: Promise3[] = [
+  { icon: MessagesSquare, color: "#0248A9", glow: "rgba(2,72,169,.13)", lead: "Support doesn’t mean", strong: "charging for a chat." },
+  { icon: Handshake, color: "#FD6902", glow: "rgba(253,105,2,.15)", lead: "We believe in providing Proactive advisory and handholding,", strong: "as a value integrator." },
+  { icon: Target, color: "#0b1b4d", glow: "rgba(11,27,77,.12)", lead: "For Future-thinkers who are in for the long game,", strong: "not just for now." },
+]
+
+/** Small "+" drawn where the frame lines meet. */
+function Joint({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 13 13" className={cn("pointer-events-none absolute z-10 size-3.5 text-brand/50", className)}>
+      <path d="M6.5 1v11M1 6.5h11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  )
 }
 
-/** The client's three-point promise, built in code so it stays sharp and stacks on phones. */
-export function PromiseStrip() {
+/** One cell of the frame: a soft light follows the pointer and a coloured line draws along the bottom. */
+function Cell({ item, index }: { item: Promise3; index: number }) {
   const reduced = useReducedMotion()
+  const x = useMotionValue(-400)
+  const y = useMotionValue(-400)
+  const light = useMotionTemplate`radial-gradient(340px circle at ${x}px ${y}px, ${item.glow}, transparent 75%)`
+  const Icon = item.icon
+
   return (
-    <ul className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-1 max-[900px]:gap-4">
-      {PROMISES.map((p, i) => {
-        const tone = TONE[p.tone]
-        return (
-          <motion.li
-            key={p.strong}
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="group relative overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-[0_18px_40px_rgba(11,27,77,.07)] max-[900px]:flex max-[900px]:items-center max-[900px]:gap-4 max-[900px]:p-5"
-          >
-            <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${tone.bar}`} />
-            <p.icon
-              aria-hidden="true"
-              strokeWidth={1}
-              className="pointer-events-none absolute -right-5 -bottom-5 size-32 text-brand/[.06] transition-transform duration-500 group-hover:scale-110"
-            />
-            <span className={`grid size-14 shrink-0 place-items-center rounded-xl text-white shadow-[0_10px_20px_rgba(11,27,77,.18)] max-[560px]:size-12 ${tone.icon}`}>
-              <p.icon size={26} strokeWidth={1.8} />
-            </span>
-            <p className="relative mt-5 text-[15.5px] leading-snug text-ink/70 max-[900px]:mt-0 max-[560px]:text-[14.5px]">
-              {p.lead}
-              <b className="mt-1 block text-[20px] leading-tight font-extrabold tracking-[-0.02em] text-brand max-[560px]:text-[17px]">
-                {p.strong}
-              </b>
-            </p>
-          </motion.li>
-        )
-      })}
-    </ul>
+    <motion.li
+      initial={reduced ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, delay: index * 0.12 }}
+      onMouseMove={(e) => {
+        const box = e.currentTarget.getBoundingClientRect()
+        x.set(e.clientX - box.left)
+        y.set(e.clientY - box.top)
+      }}
+      className="group relative flex min-h-[290px] flex-col justify-between gap-10 overflow-hidden p-8 not-first:border-l not-first:border-brand/15 max-[900px]:min-h-0 max-[900px]:gap-6 max-[900px]:p-6 max-[900px]:not-first:border-t max-[900px]:not-first:border-l-0"
+    >
+      <motion.span aria-hidden="true" style={{ background: light }} className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      {/* big outlined number */}
+      <span
+        aria-hidden="true"
+        style={{ WebkitTextStroke: `1.5px ${item.color}` }}
+        className="pointer-events-none absolute top-3 right-5 text-[92px] leading-none font-black text-transparent opacity-[.18] transition duration-500 group-hover:-translate-y-1 group-hover:opacity-60 max-[900px]:text-[64px]"
+      >
+        0{index + 1}
+      </span>
+
+      {/* the icon sits on two tilted tiles that straighten on hover */}
+      <span className="relative block size-16">
+        <span aria-hidden="true" style={{ background: item.color }} className="absolute inset-0 rotate-12 rounded-2xl opacity-20 transition duration-500 group-hover:rotate-[24deg]" />
+        <span
+          style={{ color: item.color, borderColor: item.color }}
+          className="absolute inset-0 grid place-items-center rounded-2xl border-2 bg-white transition duration-500 group-hover:-rotate-6"
+        >
+          <Icon size={28} strokeWidth={1.7} />
+        </span>
+      </span>
+
+      <p className="relative text-[15.5px] leading-relaxed text-ink/70">
+        {item.lead}
+        <b className="mt-2 block text-[clamp(22px,2.3vw,30px)] leading-[1.15] font-extrabold tracking-[-0.03em] text-brand">{item.strong}</b>
+      </p>
+
+      <span aria-hidden="true" style={{ background: item.color }} className="absolute bottom-0 left-0 h-1 w-14 transition-all duration-500 group-hover:w-full" />
+    </motion.li>
+  )
+}
+
+/** The client's three-point promise as one framed strip; stacks on phones. */
+export function PromiseStrip() {
+  return (
+    <div className="relative">
+      <ul className="grid grid-cols-3 border border-brand/15 bg-white max-[900px]:grid-cols-1">
+        {PROMISES.map((item, index) => (
+          <Cell key={item.strong} item={item} index={index} />
+        ))}
+      </ul>
+      <Joint className="top-0 left-0 -translate-x-1/2 -translate-y-1/2" />
+      <Joint className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />
+      <Joint className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
+      <Joint className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
+      <Joint className="top-0 left-1/3 -translate-x-1/2 -translate-y-1/2 max-[900px]:hidden" />
+      <Joint className="top-0 left-2/3 -translate-x-1/2 -translate-y-1/2 max-[900px]:hidden" />
+      <Joint className="bottom-0 left-1/3 -translate-x-1/2 translate-y-1/2 max-[900px]:hidden" />
+      <Joint className="bottom-0 left-2/3 -translate-x-1/2 translate-y-1/2 max-[900px]:hidden" />
+    </div>
   )
 }

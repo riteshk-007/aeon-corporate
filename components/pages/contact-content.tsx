@@ -49,13 +49,17 @@ export function ContactContent() {
   return (
     <MotionConfig reducedMotion="user">
       <main id="top" className="relative overflow-hidden">
-      <SectionShapes variant="b" />
+        <SectionShapes variant="b" />
         <PageHero
           crumbs={[{ label: "Contact Us" }]}
           eyebrow="CONTACT US"
+          compactTitle
           title={
             <>
-              Let&apos;s talk about your <Highlight>next milestone.</Highlight>
+              <span className="lg:block lg:whitespace-nowrap">Let&apos;s talk about your </span>
+              <span className="lg:block lg:whitespace-nowrap">
+                <Highlight>next milestone &amp; support.</Highlight>
+              </span>
             </>
           }
           description="Consult with chartered accountants, company secretaries, lawyers and consultants. One-to-one guidance across business consulting, compliance, tax and more."
@@ -65,7 +69,7 @@ export function ContactContent() {
             </Link>
           }
           chips={["Consulting", "Compliance", "Tax filing", "Business support"]}
-          image={{ src: "/illustrations/hero/contact-puzzle.png", alt: "Support team around a puzzle: Call Us, Email Us, WhatsApp, Consulting, Compliance, Tax Filing and Business Support, joined around Let's Talk", width: 1600, height: 1195, blend: true, large: true }}
+          image={{ src: "/illustrations/hero/contact-vector.webp", alt: "Support advisor with a headset, surrounded by phone, email, chat, calendar and location symbols", width: 1200, height: 900, blend: true, large: true }}
         />
 
         <section id="quick-support" className={cn(wrap, "scroll-mt-24 py-14 max-[560px]:py-10")}>
@@ -75,7 +79,7 @@ export function ContactContent() {
               {...reveal()}
               className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#0b1b4d,#0248A9_75%,#1a6fe0)] p-8 text-white shadow-[0_28px_70px_rgba(2,72,169,.3)] max-[560px]:p-5"
             >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.08)_1px,transparent_1.5px)] [background-size:20px_20px]" />
               <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-sun/30 blur-3xl" />
               <div className="relative">
                 <p className="text-[12px] font-black tracking-[.2em] text-sun">TALK TO US</p>

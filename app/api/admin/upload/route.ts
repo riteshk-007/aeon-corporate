@@ -9,9 +9,11 @@ import type { Permission } from "@/lib/auth/permissions"
 export const runtime = "nodejs"
 
 const MAX_BYTES = 5 * 1024 * 1024
-const SCOPES: Record<string, { permission: Permission; field: "jobId" | "serviceId" }> = {
+const SCOPES: Record<string, { permission: Permission; field?: "jobId" | "serviceId" }> = {
   job: { permission: "careers:edit", field: "jobId" },
   service: { permission: "pages:edit", field: "serviceId" },
+  /** pictures inside an article: tracked by the article text itself */
+  insight: { permission: "insights:create" },
 }
 
 /** Identify an image by its first bytes, not by what the browser claims. */
@@ -51,7 +53,7 @@ export const POST = route(async (req: Request) => {
   const ownerId = (data.get("ownerId") as string | null) || null
   const { key, url } = await putObject({ folder: `${scopeHeader}s`, body: buf, mime })
   await db.asset.create({
-    data: { key, url, mime, size: buf.length, [scope.field]: ownerId, uploadedBy: actor.id },
+    data: { key, url, mime, size: buf.length, ...(scope.field ? { [scope.field]: ownerId } : {}), uploadedBy: actor.id },
   })
   await audit({ actor, action: "asset.upload", target: key, ip: clientIp(req) })
   return NextResponse.json({ url }, { status: 201 })
