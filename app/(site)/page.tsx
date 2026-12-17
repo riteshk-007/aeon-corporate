@@ -468,7 +468,7 @@ export default function Page() {
 
               </h1>
               {/* Client doc 30.11.2026: no highlight/bullet, bigger, a hero introductory line in two lines */}
-              <p className="mt-6 max-w-[600px] text-[clamp(19px,1.6vw,23px)] leading-[1.45] font-bold text-brand max-[900px]:mx-auto max-[560px]:text-[18px]">
+              <p className="mt-6 max-w-[600px] text-[clamp(19px,1.6vw,23px)] leading-[1.45] font-bold text-brand max-[900px]:mx-auto max-[900px]:w-fit max-[900px]:rounded-lg max-[900px]:bg-white/80 max-[900px]:px-3 max-[900px]:py-1.5 max-[560px]:text-[18px]">
                 Aeon, your trusted partner for Legal and Financial services
               </p>
               <p className="mt-2 max-w-[580px] text-[clamp(16px,1.25vw,18px)] leading-[1.65] text-ink/80 max-[900px]:mx-auto max-[900px]:rounded-lg max-[900px]:bg-white/80 max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-ink max-[900px]:backdrop-blur-sm max-[560px]:text-[15.5px]">

@@ -296,7 +296,7 @@ export function SiteFooter({ menu }: { menu: MenuTop[] }) {
       </footer>
 
       <a
-        data-floater="mail" className="fixed right-[22px] bottom-[22px] z-30 grid size-[43px] place-items-center rounded-full bg-[#27b95a] text-white shadow-[0_8px_18px_rgba(11,27,77,.2)] max-[560px]:right-3.5 max-[560px]:bottom-3.5"
+        data-floater="mail" className="fixed right-[22px] bottom-[22px] z-30 grid size-[43px] place-items-center rounded-full bg-[#27b95a] text-white shadow-[0_8px_18px_rgba(11,27,77,.2)] max-[560px]:right-3.5 max-[560px]:bottom-3.5 max-[560px]:size-[38px]"
         href="mailto:support@aeoncorporate.com"
         aria-label="Email Aeon Corporate"
       >
