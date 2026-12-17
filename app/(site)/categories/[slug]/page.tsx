@@ -73,8 +73,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      {page.groups.map((g) => (
-        <section key={g.label} className={`${wrap} mt-10`}>
+      {page.groups.map((g, gi) => (
+        <section key={`${g.label}-${gi}`} className={`${wrap} mt-10`}>
           {page.groups.length > 1 && (
             <div className="mb-4 flex items-center justify-between gap-3">
               <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-brand">{g.label}</h2>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 import { ServicesOverviewImage, zoneFor } from "@/components/site/services-overview-image"
 import Link from "next/link"
-import { AeBullet } from "@/components/site/ae-bullet"
+
 import { notFound } from "next/navigation"
 import {
-  ArrowRight, BadgeCheck, Check, ChevronRight, ClipboardCheck, FileSearch, Headphones,
-  Lock, Mail, Phone, ShieldCheck, UserRoundCheck,
+  ArrowRight, BadgeCheck, ChevronRight, ClipboardCheck, FileSearch, Headphones,
+  Mail, Phone, ShieldCheck, UserRoundCheck,
 } from "lucide-react"
 import { db } from "@/lib/db"
 import { getMenu } from "@/lib/menu"
@@ -292,6 +292,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   const visual = trail.length ? VISUAL(trail[1]?.label ?? "", trail[0]?.label ?? "", "") : VISUAL("", "", s.category)
   const groupLabel = trail[1]?.label || s.category
+  // A menu whose only group has the same name (e.g. Finance Advisory > Finance Advisory) is shown once.
+  const crumbs = trail.filter((t, i) => i === 0 || t.label.trim().toLowerCase() !== trail[i - 1].label.trim().toLowerCase())
 
   let similar: { slug: string; title: string }[] = groupLinks.map((l) => ({ slug: l.href.replace("/services/", ""), title: l.label }))
   if (!similar.length) try {
@@ -301,7 +303,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       orderBy: { title: "asc" },
       take: 12,
     })
-  } catch {}
+  } catch { }
 
   const tabs = [
     ...sections.map((x) => ({ id: x.key, title: sectionLook(x).title })),
@@ -310,12 +312,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <main id="top" className="relative overflow-x-clip pb-28">
-    <SectionShapes variant="a" />
+      <SectionShapes variant="a" />
       <JsonLd
         data={[
           breadcrumbLd([
             { name: "Home", path: "/" },
-            ...trail.map((t) => ({ name: t.label, path: t.href })),
+            ...crumbs.map((t) => ({ name: t.label, path: t.href })),
             { name: s.title, path: `/services/${s.slug}` },
           ]),
           {
@@ -329,33 +331,33 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           },
           ...(faqs.length
             ? [
-                {
-                  "@context": "https://schema.org",
-                  "@type": "FAQPage",
-                  mainEntity: faqs.map((f) => ({
-                    "@type": "Question",
-                    name: f.q,
-                    acceptedAnswer: { "@type": "Answer", text: f.a },
-                  })),
-                },
-              ]
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              },
+            ]
             : []),
         ]}
       />
 
       {/* Full-width hero: text on the left, the all-services picture on the right, melting into the blue */}
       <header className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#9fc8fb_0%,#d3e6fd_55%,#f6efe0_100%)] pt-[124px] pb-10 min-[1025px]:pt-[168px] min-[1025px]:pb-16 max-[1024px]:pt-[110px] max-[560px]:pt-[98px] min-[1025px]:min-h-[620px]">
-          <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-white/50 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-28 size-80 rounded-full bg-sun/25 blur-[110px]" />
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-4 size-40 bg-[radial-gradient(circle,rgba(2,72,169,.35)_1.6px,transparent_2.2px)] [background-size:16px_16px] [mask-image:radial-gradient(circle,black,transparent_72%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-20 right-[30%] size-72 rounded-full border border-brand/15" />
-          <div className="relative z-[1] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-white/50 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-28 size-80 rounded-full bg-sun/25 blur-[110px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-4 size-40 bg-[radial-gradient(circle,rgba(2,72,169,.35)_1.6px,transparent_2.2px)] [background-size:16px_16px] [mask-image:radial-gradient(circle,black,transparent_72%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-20 right-[30%] size-72 rounded-full border border-brand/15" />
+        <div className="relative z-[1] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative min-w-0 min-[1025px]:max-w-[40%]">
             <nav aria-label="Breadcrumb" className="mb-4 flex w-fit max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 rounded-2xl bg-white/85 px-4 py-2 text-[13px] leading-snug font-semibold text-mute shadow-[0_6px_18px_rgba(11,27,77,.06)] ring-1 ring-white">
               <Link href="/" className="hover:text-brand">Home</Link>
               <ChevronRight size={14} className="shrink-0 text-brand/50" />
-              {trail.map((t) => (
-                <span key={t.label} className="contents">
+              {crumbs.map((t, i) => (
+                <span key={`${t.label}-${i}`} className="contents">
                   <Link href={t.href} className="hover:text-brand">{t.label}</Link>
                   <ChevronRight size={14} className="shrink-0 text-brand/50" />
                 </span>
@@ -374,20 +376,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <Link href={GET_IN_TOUCH} className={`${btnOutline} max-[560px]:w-full`}>{heroBtns[1] ?? "Speak to an expert"}</Link>
             </div>
           </div>
+        </div>
+        {s.heroImageUrl ? (
+          <div className="relative z-0 mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 min-[1025px]:absolute min-[1025px]:inset-y-0 min-[1025px]:right-0 min-[1025px]:mt-0 min-[1025px]:flex min-[1025px]:pt-[132px] min-[1025px]:pb-6 min-[1025px]:w-[54%] min-[1025px]:max-w-none min-[1025px]:items-center min-[1025px]:px-0 min-[1025px]:pr-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={s.heroImageUrl} alt="" className="aspect-[4/3] w-full rounded-xl border-4 border-white object-cover shadow-[0_22px_54px_rgba(11,27,77,.16)]" />
           </div>
-          {s.heroImageUrl ? (
-            <div className="relative z-0 mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 min-[1025px]:absolute min-[1025px]:inset-y-0 min-[1025px]:right-0 min-[1025px]:mt-0 min-[1025px]:flex min-[1025px]:pt-[132px] min-[1025px]:pb-6 min-[1025px]:w-[54%] min-[1025px]:max-w-none min-[1025px]:items-center min-[1025px]:px-0 min-[1025px]:pr-8">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.heroImageUrl} alt="" className="aspect-[4/3] w-full rounded-xl border-4 border-white object-cover shadow-[0_22px_54px_rgba(11,27,77,.16)]" />
-            </div>
-          ) : (
-            <ServicesOverviewImage
-              zone={zoneFor(trail[0]?.label ?? "", trail[1]?.label ?? "", s.category, s.title)}
-              group={trail[1]?.label || s.category}
-              className="relative mx-auto mt-6 w-full max-w-[760px] max-[1024px]:px-2 min-[1025px]:absolute min-[1025px]:inset-y-0 min-[1025px]:right-0 min-[1025px]:mt-0 min-[1025px]:flex min-[1025px]:w-[58%] min-[1025px]:max-w-none min-[1025px]:items-center min-[1025px]:pt-[132px] min-[1025px]:pb-6"
-            />
-          )}
-        </header>
+        ) : (
+          <ServicesOverviewImage
+            zone={zoneFor(trail[0]?.label ?? "", trail[1]?.label ?? "", s.category, s.title)}
+            group={trail[1]?.label || s.category}
+            className="relative mx-auto mt-6 w-full max-w-[760px] max-[1024px]:px-2 min-[1025px]:absolute min-[1025px]:inset-y-0 min-[1025px]:right-0 min-[1025px]:mt-0 min-[1025px]:flex min-[1025px]:w-[58%] min-[1025px]:max-w-none min-[1025px]:items-center min-[1025px]:pt-[132px] min-[1025px]:pb-6"
+          />
+        )}
+      </header>
       <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Generic steps only for pages without their own How It Works */}
@@ -492,7 +494,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className="mt-2 text-[15px] leading-[1.7] text-ink/75">Tell us about your requirement for {s.title}. An Aeon expert will call you back within 24 hours.</p>
               </div>
               <aside id="enquire" className="relative scroll-mt-32 overflow-hidden rounded-xl border border-white bg-white shadow-[0_22px_54px_rgba(11,27,77,.16)]">
-              <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
+                <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full border border-white/20" />
                 <div className="relative flex items-center gap-3 bg-[linear-gradient(135deg,#0248A9,#0a44b8)] px-5 py-3.5 text-white">
                   <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${hue(1)}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -504,16 +506,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </div>
                 </div>
                 <div className="p-5 max-[560px]:p-4">
-                <LeadForm
-                  fields={fields}
-                  kind="contact"
-                  extra={{ service: s.title }}
-                  formName="Service page form"
-                  className="gap-3"
-                  submitLabel="Get started"
-                  successTitle="Thanks, we got your request"
-                  successText="Our team will contact you shortly."
-                />
+                  <LeadForm
+                    fields={fields}
+                    kind="contact"
+                    extra={{ service: s.title }}
+                    formName="Service page form"
+                    className="gap-3"
+                    submitLabel="Get started"
+                    successTitle="Thanks, we got your request"
+                    successText="Our team will contact you shortly."
+                  />
                 </div>
               </aside>
             </section>
@@ -545,16 +547,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             )}
 
             {!ctaHtml && (
-            <div className="mt-10 grid grid-cols-[1fr_auto] items-center gap-4 rounded-lg bg-[linear-gradient(135deg,#0b1b4d,#16327f)] p-6 text-white max-[700px]:grid-cols-1">
-              <div>
-                <b className="block text-[19px] tracking-[-0.02em]">Still have questions about {s.title}?</b>
-                <p className="mt-1 text-[14px] text-white/70">Talk to our team. We will explain the process in simple words.</p>
+              <div className="mt-10 grid grid-cols-[1fr_auto] items-center gap-4 rounded-lg bg-[linear-gradient(135deg,#0b1b4d,#16327f)] p-6 text-white max-[700px]:grid-cols-1">
+                <div>
+                  <b className="block text-[19px] tracking-[-0.02em]">Still have questions about {s.title}?</b>
+                  <p className="mt-1 text-[14px] text-white/70">Talk to our team. We will explain the process in simple words.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link href={GET_IN_TOUCH} className={btnYellow}>Request a call back <ArrowRight size={15} /></Link>
+                  <Link href="mailto:support@aeoncorporate.com" className="inline-flex h-12 items-center gap-2 rounded-lg border border-white/30 px-5 text-[14px] font-bold hover:bg-white/10"><Mail size={16} /> Email us</Link>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <Link href={GET_IN_TOUCH} className={btnYellow}>Request a call back <ArrowRight size={15} /></Link>
-                <Link href="mailto:support@aeoncorporate.com" className="inline-flex h-12 items-center gap-2 rounded-lg border border-white/30 px-5 text-[14px] font-bold hover:bg-white/10"><Mail size={16} /> Email us</Link>
-              </div>
-            </div>
             )}
           </div>
         </div>
