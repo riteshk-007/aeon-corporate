@@ -55,6 +55,10 @@ function Row({ item }: { item: ListItem }) {
           <span className={cn("inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 font-bold", tone)}>
             <Icon size={12} /> {PUBLICATION_TYPES[item.type].label}
           </span>
+          {item.type === "newsletter" && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/aeon-express.png" alt="Aeon Express" width={640} height={89} className="h-auto w-[130px] max-[560px]:w-[110px]" />
+          )}
           <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
         </span>
         <h3 className="mt-2 text-[19px] leading-[1.25] font-extrabold tracking-[-0.02em] text-ink group-hover:text-brand max-[560px]:text-[17px]">{item.title}</h3>
