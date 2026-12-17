@@ -18,6 +18,7 @@ export function CardHero({
   actions,
   chips,
   full = false,
+  blend = false,
   children,
 }: {
   crumbs: { label: string; href?: string }[]
@@ -30,6 +31,8 @@ export function CardHero({
   chips?: string[]
   /** Edge to edge: the blue band runs under the menu and across the whole screen, with no margin or rounded corners. */
   full?: boolean
+  /** The picture has a white ground (no cut-out): multiply it into the blue so no box shows. */
+  blend?: boolean
   children?: React.ReactNode
 }) {
   return (
@@ -41,7 +44,7 @@ export function CardHero({
           : "grid grid-cols-[1.4fr_1fr] items-center gap-8 rounded-xl px-12 py-7 max-[900px]:grid-cols-1 max-[900px]:px-6",
       )}
     >
-      <div className={full ? cn(wrap, "grid grid-cols-[1.4fr_1fr] items-center gap-8 max-[900px]:grid-cols-1") : "contents"}>
+      <div className={full ? cn(wrap, "grid grid-cols-[1fr_1fr] items-center gap-8 max-[900px]:grid-cols-1") : "contents"}>
       <div>
         <nav aria-label="Breadcrumb" className="mb-4 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white/80 px-4 py-2 text-[13px] font-semibold text-mute">
           <Link href="/" className="hover:text-brand">Home</Link>
@@ -67,7 +70,15 @@ export function CardHero({
         )}
         {children}
       </div>
-      <Image src={image} alt={alt} width={1200} height={900} priority sizes="(max-width: 900px) 90vw, 420px" className="mx-auto h-auto w-full max-w-[400px] object-contain mix-blend-multiply max-[900px]:max-w-[320px]" />
+      <Image
+        src={image}
+        alt={alt}
+        width={1200}
+        height={900}
+        priority
+        sizes="(max-width: 900px) 90vw, 560px"
+        className={cn("mx-auto h-auto w-full object-contain max-[900px]:max-w-[340px]", full ? "max-w-[560px]" : "max-w-[420px]", blend && "mix-blend-multiply")}
+      />
       </div>
     </header>
   )

@@ -50,6 +50,7 @@ export async function InsightsListing({ shelf, searchParams }: { shelf: Shelf; s
           title={copy.title}
           text={copy.text}
           image={copy.image}
+          blend={shelf === "all"}
         />
 
         <nav aria-label="Insight types" className="sticky top-[84px] z-20 mt-6 grid grid-cols-4 gap-2 rounded-2xl border border-line bg-white/95 p-2 shadow-[0_10px_28px_rgba(11,27,77,.1)] backdrop-blur max-[700px]:static max-[700px]:grid-cols-2 min-[1025px]:top-[100px]">
