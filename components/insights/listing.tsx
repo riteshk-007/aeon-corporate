@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import { BentoGrid } from "@/components/insights/cards"
+import { InsightsList } from "@/components/insights/insights-list"
 import { HashRedirect } from "@/components/insights/hash-redirect"
 import { JsonLd } from "@/components/site/json-ld"
 import { SectionShapes } from "@/components/site/section-shapes"
@@ -92,7 +92,19 @@ export async function InsightsListing({ shelf }: { shelf: Shelf }) {
 
         <div className="mt-10">
           {items.length ? (
-            <BentoGrid items={items} />
+            <InsightsList
+              items={items.map((p) => ({
+                slug: p.slug,
+                type: p.type,
+                title: p.title,
+                category: p.category,
+                excerpt: p.excerpt,
+                coverUrl: p.coverUrl,
+                fileUrl: p.fileUrl,
+                pdfOnly: p.type !== "ebook" && !p.bodyHtml && !!p.fileUrl,
+                publishedAt: p.publishedAt,
+              }))}
+            />
           ) : (
             <p className="mt-4 inline-flex rounded-full bg-[#fff4ec] px-4 py-2 text-[13px] font-bold text-sun">Coming soon</p>
           )}

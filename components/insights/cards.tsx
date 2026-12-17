@@ -25,8 +25,8 @@ export function PublicationCard({ item, wide = false, className }: { item: Publi
   const picture = item.coverUrl && (
     <span
       className={cn(
-        "relative block shrink-0 overflow-hidden rounded-xl",
-        wide ? "w-[46%] self-stretch min-h-[300px] max-[760px]:aspect-[16/10] max-[760px]:min-h-0 max-[760px]:w-full" : "aspect-[16/10] w-full",
+        "relative block shrink-0 overflow-hidden",
+        wide ? "w-[46%] self-stretch min-h-[300px] max-[760px]:aspect-[16/10] max-[760px]:min-h-0 max-[760px]:w-full" : "aspect-[16/9] w-full",
         book && "bg-[linear-gradient(160deg,#eaf3ff,#cfe5ff)]",
       )}
     >
@@ -42,8 +42,8 @@ export function PublicationCard({ item, wide = false, className }: { item: Publi
   )
 
   const text = (
-    <span className={cn("flex min-w-0 flex-1 flex-col items-start", wide ? "justify-center px-8 py-4 max-[760px]:px-2 max-[760px]:pt-4 max-[760px]:pb-2" : "px-2 pt-4 pb-2")}>
-      <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold", tone)}>
+    <span className={cn("flex min-w-0 flex-1 flex-col items-start", wide ? "justify-center px-8 py-4 max-[760px]:px-2 max-[760px]:pt-4 max-[760px]:pb-2" : "px-5 pt-4 pb-5")}>
+      <span className={cn("inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 text-[12px] font-bold", tone)}>
         <Icon size={13} /> {PUBLICATION_TYPES[item.type].label}
       </span>
       <h3 className={cn("mt-3 leading-[1.2] font-bold tracking-[-0.025em] text-ink group-hover:text-brand", wide ? "text-[clamp(21px,2.3vw,30px)]" : "text-[18px]")}>
@@ -54,7 +54,7 @@ export function PublicationCard({ item, wide = false, className }: { item: Publi
       </span>
       {item.excerpt && <span className={cn("mt-2 text-[13.5px] leading-[1.65] text-mute", wide ? "line-clamp-4" : "line-clamp-3")}>{item.excerpt}</span>}
       <span className={wide ? "pt-5" : "mt-auto pt-5"}>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/50 px-4 py-1.5 text-[12.5px] font-bold text-ink transition group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-brand px-4 py-2 text-[12.5px] font-bold text-white transition group-hover:bg-sun">
           <CornerDownRight size={14} /> {action}
         </span>
       </span>
@@ -62,7 +62,7 @@ export function PublicationCard({ item, wide = false, className }: { item: Publi
   )
 
   const style = cn(
-    "group flex min-w-0 rounded-2xl bg-white p-3 shadow-[0_6px_20px_rgba(11,27,77,.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(11,27,77,.12)] motion-reduce:hover:translate-y-0",
+    "group flex min-w-0 overflow-hidden rounded-md border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_20px_44px_rgba(11,27,77,.12)] motion-reduce:hover:translate-y-0",
     wide ? "flex-row max-[760px]:flex-col" : "flex-col",
     className,
   )

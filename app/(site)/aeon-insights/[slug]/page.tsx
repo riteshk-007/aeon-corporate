@@ -9,7 +9,7 @@ import { EbookView } from "@/components/insights/ebook-view"
 import { ShareBar } from "@/components/insights/share-bar"
 import { RichContent } from "@/components/editor/rich-content"
 import { JsonLd } from "@/components/site/json-ld"
-import { btnBlue, btnOutline, wrap } from "@/components/site/ui"
+import { btnBlue, wrap } from "@/components/site/ui"
 import { getPublications } from "@/lib/publications"
 import { PUBLICATION_TYPES, formatDate, publicationHref } from "@/lib/publications-shared"
 import { SITE_URL, breadcrumbLd, pageMetadata } from "@/lib/seo"
@@ -105,18 +105,10 @@ export default async function ArticlePage({ params }: Props) {
         </nav>
 
         <header className="mt-6">
-          <div className="grid grid-cols-[minmax(0,1fr)_240px] items-end gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-5">
+          <div>
             <h1 className={cn(serif.className, "text-[clamp(32px,4.9vw,64px)] leading-[1.04] font-semibold tracking-[-0.015em] text-brand")}>
               {article.title}
             </h1>
-            <div className="pb-2 max-[900px]:pb-0">
-              <p className="text-[13px] leading-[1.8] font-semibold tracking-[.08em] text-ink uppercase">
-                Proactive advisory.
-                <br />
-                Dedicated handholding.
-              </p>
-              <span aria-hidden="true" className="mt-3 block h-[3px] w-32 bg-sun" />
-            </div>
           </div>
           <p className={cn(label, "mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink/70")}>
             {article.category && <span className="text-sun">{article.category}</span>}
@@ -174,13 +166,6 @@ export default async function ArticlePage({ params }: Props) {
           </aside>
         </div>
 
-        {/* page foot, like a magazine folio */}
-        <div className="mt-12 flex items-center gap-4">
-          <span className={cn(serif.className, "text-[26px] leading-none font-bold text-brand")}>aeon</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-ink/30" />
-          <span className="text-[12px] font-semibold tracking-[.2em] text-mute uppercase">{kind.label}</span>
-        </div>
-
         <div className="relative left-1/2 mt-10 w-screen -translate-x-1/2 px-4 sm:px-8 lg:px-12">
           <div className="border-y border-line py-6">
             <ShareBar url={url} title={article.title} />
@@ -201,7 +186,7 @@ export default async function ArticlePage({ params }: Props) {
                 </p>
                 <p>We absorb your day-to-day procedural stress and make you free to focus on strategic growth and long term sustainability.</p>
               </div>
-              <Link href="/about" className={cn(btnOutline, "mt-5")}>
+              <Link href="/about" className={cn(btnBlue, "mt-5")}>
                 About Aeon Corporate <ArrowRight size={16} />
               </Link>
               <p className="mt-6 flex items-center justify-end gap-3 border-t border-line pt-5 text-[13.5px] text-mute">
@@ -233,7 +218,7 @@ export default async function ArticlePage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className={cn(wrap, "mt-16")}>
+        <section aria-labelledby="related" className="mt-16 px-4 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="related" className="text-[26px] font-extrabold tracking-[-0.03em] text-brand">Related Posts</h2>
             <Link href="/aeon-insights" className="text-[14px] font-bold text-brand underline underline-offset-4">All Insights</Link>

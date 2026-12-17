@@ -163,9 +163,10 @@ export const MORE_MENU = [
     label: "Aeon Insights",
     href: "/aeon-insights",
     links: [
-      { label: "Newsletters", href: "/aeon-insights/newsletters" },
       { label: "Articles", href: "/aeon-insights/articles" },
+      { label: "Newsletter", href: "/aeon-insights/newsletters" },
       { label: "E-Books", href: "/aeon-insights/e-books" },
+      { label: "All Insights", href: "/aeon-insights" },
     ],
   },
   // Career without sub-items (Work with us / Intern with us stay as sections on the Careers page).
