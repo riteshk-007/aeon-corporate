@@ -171,7 +171,7 @@ export function AboutContent() {
             </span>
             <div>
               <Eyebrow className="text-sun">OUR MISSION</Eyebrow>
-              <p className="max-w-[860px] text-[clamp(22px,2.6vw,32px)] leading-[1.3] font-extrabold tracking-[-0.02em]">
+              <p className="max-w-[860px] text-[clamp(22px,2.6vw,32px)] leading-[1.3] font-extrabold !hyphens-none !text-left tracking-[-0.02em]">
                 We aim to elevate our clients&apos; service excellence and satisfaction through innovation, technology and teamwork.
               </p>
             </div>

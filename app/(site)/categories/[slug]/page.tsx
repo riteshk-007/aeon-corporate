@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react"
@@ -37,7 +38,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-[420px] rounded-full bg-sun/35 blur-[120px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[6%] size-[380px] rounded-full bg-white/70 blur-[110px]" />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
-        <div className={`${wrap} relative`}>
+        <div className={`${wrap} relative grid items-center gap-8 min-[900px]:grid-cols-[1fr_1.1fr]`}>
+          <div>
           <nav aria-label="Breadcrumb" className="mb-5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white/80 px-4 py-2 text-[13px] font-semibold text-mute">
             <Link href="/" className="hover:text-brand">Home</Link>
             <ChevronRight size={14} className="text-brand/50" />
@@ -58,6 +60,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           <Link href={GET_IN_TOUCH} className={`${btnBlue} mt-6`}>
             Get in Touch <ArrowRight size={16} />
           </Link>
+          </div>
+          <Image
+            src="/photos/categories/services-all.webp"
+            alt="Aeon Corporate advisors supporting legal, finance, startup and cross-border business services"
+            width={1376}
+            height={768}
+            priority
+            sizes="(max-width: 899px) 92vw, 640px"
+            className="h-auto w-full drop-shadow-[0_18px_30px_rgba(11,27,77,.12)]"
+          />
         </div>
       </section>
 
