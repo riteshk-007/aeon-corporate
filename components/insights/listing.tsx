@@ -6,7 +6,9 @@ import { HashRedirect } from "@/components/insights/hash-redirect"
 import { JsonLd } from "@/components/site/json-ld"
 import { SectionShapes } from "@/components/site/section-shapes"
 import { ColorIcon, Eyebrow, wrap } from "@/components/site/ui"
-import { getPublications, type PublicPublication } from "@/lib/publications"
+import type { PublicPublication } from "@/lib/publications"
+import { searchInsights } from "@/lib/insights-search"
+import { parseInsightFilters, toInsightQuery } from "@/lib/insights-params"
 import { breadcrumbLd } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -30,10 +32,10 @@ const COPY: Record<Shelf, { title: React.ReactNode; text: string; type?: PublicP
 }
 
 /** One insights page: Articles, Newsletter, E-Books or everything together. */
-export async function InsightsListing({ shelf }: { shelf: Shelf }) {
-  const all = await getPublications()
+export async function InsightsListing({ shelf, searchParams }: { shelf: Shelf; searchParams?: Record<string, string | string[] | undefined> }) {
   const copy = COPY[shelf]
-  const items = copy.type ? all.filter((p) => p.type === copy.type) : all
+  const filters = parseInsightFilters(searchParams)
+  const initial = await searchInsights(toInsightQuery(filters, copy.type ?? ""))
   const path = TABS.find((t) => t.id === shelf)!.href
   const label = TABS.find((t) => t.id === shelf)!.label
   return (
@@ -91,20 +93,8 @@ export async function InsightsListing({ shelf }: { shelf: Shelf }) {
         </nav>
 
         <div className="mt-10">
-          {items.length ? (
-            <InsightsList
-              items={items.map((p) => ({
-                slug: p.slug,
-                type: p.type,
-                title: p.title,
-                category: p.category,
-                excerpt: p.excerpt,
-                coverUrl: p.coverUrl,
-                fileUrl: p.fileUrl,
-                pdfOnly: p.type !== "ebook" && !p.bodyHtml && !!p.fileUrl,
-                publishedAt: p.publishedAt,
-              }))}
-            />
+          {initial.total || initial.facets.categories.length || initial.facets.years.length ? (
+            <InsightsList initial={initial} filters={filters} type={copy.type ?? ""} />
           ) : (
             <p className="mt-4 inline-flex rounded-full bg-[#fff4ec] px-4 py-2 text-[13px] font-bold text-sun">Coming soon</p>
           )}

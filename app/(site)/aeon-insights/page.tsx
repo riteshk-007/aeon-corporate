@@ -9,6 +9,6 @@ export const metadata = pageMetadata({
   image: "/illustrations/insight-compliance.jpg",
 })
 
-export default function AeonInsightsPage() {
-  return <InsightsListing shelf="all" />
+export default async function AeonInsightsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return <InsightsListing searchParams={await searchParams} shelf="all" />
 }

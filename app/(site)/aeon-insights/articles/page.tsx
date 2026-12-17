@@ -8,6 +8,6 @@ export const metadata = pageMetadata({
   image: "/illustrations/insight-compliance.jpg",
 })
 
-export default function ArticlesPage() {
-  return <InsightsListing shelf="articles" />
+export default async function ArticlesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return <InsightsListing searchParams={await searchParams} shelf="articles" />
 }
