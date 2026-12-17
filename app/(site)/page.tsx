@@ -913,7 +913,7 @@ export default function Page() {
           onMouseEnter={() => setTestimonialPaused(true)}
           onMouseLeave={() => setTestimonialPaused(false)}
         >
-          <article className="relative flex min-h-[280px] flex-col justify-between gap-6 overflow-hidden rounded-xl bg-brand p-8 text-white max-[560px]:min-h-0 max-[560px]:rounded-lg max-[560px]:p-6">
+          <article className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-xl bg-brand p-7 text-white max-[560px]:min-h-0 max-[560px]:rounded-lg max-[560px]:p-6">
             <div
               aria-hidden="true"
               className="absolute -bottom-10 -left-10 size-56 rounded-full bg-white/10 blur-2xl"
@@ -940,7 +940,7 @@ export default function Page() {
                 exit={{ opacity: 0, x: -36, filter: "blur(4px)" }}
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="mt-4 mb-5 max-w-[620px] !text-left text-[clamp(16px,1.5vw,19px)] leading-[1.6] font-medium tracking-[-0.02em]">
+                <p className="mb-5 max-w-[620px] !text-left text-[clamp(16px,1.5vw,19px)] leading-[1.6] font-medium tracking-[-0.02em]">
                   “{currentTestimonial.quote}”
                 </p>
                 <div className="flex items-center gap-3">
@@ -959,7 +959,7 @@ export default function Page() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="relative mt-8 flex items-center justify-between">
+            <div className="relative flex items-center justify-between">
               <span className="text-[13px] font-semibold text-white/70">
                 {String(testimonial + 1).padStart(2, "0")} /{" "}
                 {String(testimonials.length).padStart(2, "0")}
@@ -993,7 +993,7 @@ export default function Page() {
                   aria-label={`Show review from ${item.name}`}
                   aria-current={active}
                   className={cn(
-                    "relative overflow-hidden rounded-lg border p-5 text-left transition duration-300 motion-reduce:transition-none",
+                    "relative overflow-hidden rounded-lg border px-5 py-4 text-left transition duration-300 motion-reduce:transition-none",
                     active
                       ? "border-brand bg-white shadow-[0_18px_40px_rgba(2,72,169,.14)]"
                       : "border-line bg-white/60 hover:border-brand/40 hover:bg-white",
@@ -1017,7 +1017,7 @@ export default function Page() {
                       </small>
                     </div>
                   </div>
-                  <p className="mt-3 line-clamp-2 text-[13px] leading-[1.6] text-mute">
+                  <p className="mt-2 line-clamp-1 text-[13px] leading-[1.6] text-mute">
                     “{item.quote}”
                   </p>
                   {active && (

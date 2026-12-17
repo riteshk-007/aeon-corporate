@@ -24,11 +24,19 @@ import { readFaqs, readSections, sectionLook } from "@/lib/services"
 import { iconFor } from "@/lib/icons"
 import { SectionShapes } from "@/components/site/section-shapes"
 
-// Pages are built on first visit and refreshed when saved in the admin panel.
+// Every published page is built ahead (at deploy), then refreshed every 5 minutes and whenever it is saved in the admin panel.
+// Pages added later are built on their first visit.
 export const revalidate = 300
 
 export async function generateStaticParams() {
-  return []
+  if (!process.env.DATABASE_URL) return []
+  try {
+    const rows = await db.service.findMany({ where: { isPublished: true }, select: { slug: true } })
+    return rows.map((r) => ({ slug: r.slug }))
+  } catch (error) {
+    console.error("[service pages] could not list pages to build ahead", error)
+    return []
+  }
 }
 
 async function load(slug: string) {
@@ -356,8 +364,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </nav>
             {/* Client asked to remove the icon and group label above the title (all service pages). */}
             <h1 className="text-[clamp(26px,3.2vw,40px)] leading-[1.08] font-extrabold tracking-[-0.04em] [overflow-wrap:anywhere] text-brand">{s.title}</h1>
-            {heroLines[0] && <p className="mt-3 text-[clamp(18px,1.9vw,24px)] leading-snug font-extrabold tracking-[-0.02em] text-sun [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[0] }} />}
-            {heroLines[1] && <p className="mt-1.5 text-[clamp(15px,1.3vw,17px)] leading-snug font-bold text-ink/80 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[1] }} />}
+            {heroLines[0] && <p className="mt-3 text-[clamp(18px,1.9vw,24px)] leading-snug font-extrabold tracking-[-0.02em] !text-left text-sun [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[0] }} />}
+            {heroLines[1] && <p className="mt-1.5 text-[clamp(15px,1.3vw,17px)] leading-snug font-bold !text-left text-ink/80 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: heroLines[1] }} />}
             {s.summary && <p className="mt-3 line-clamp-4 text-[15px] leading-[1.65] text-mute max-[560px]:line-clamp-6">{s.summary}</p>}
             <div className="mt-5 flex flex-wrap gap-3 max-[560px]:grid max-[560px]:grid-cols-1">
               <Link href={GET_IN_TOUCH} className={`${btnBlue} max-[560px]:w-full`}>

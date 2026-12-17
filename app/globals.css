@@ -203,7 +203,7 @@
   /* Public site paragraphs are justified like the About page. Centred or right-aligned
      blocks keep their own alignment, and phones stay left aligned to avoid wide gaps. */
   @media (min-width: 561px) {
-    .site-copy :where(main, footer) :where(p, .article-body li):not(:where([class*="text-center"], [class*="text-center"] *, [class*="text-right"], [class*="text-right"] *)) {
+    .site-copy :where(main, footer) :where(p, .article-body li):not(:where([class*="text-center"], [class*="text-center"] *, [class*="text-right"], [class*="text-right"] *, [class*="font-extrabold"], [class*="font-black"])) {
       text-align: justify;
       hyphens: auto;
       text-wrap: pretty;

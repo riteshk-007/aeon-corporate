@@ -78,23 +78,3 @@ export function PublicationCard({ item, wide = false, className }: { item: Publi
     <Link href={publicationHref(item)} className={style}>{body}</Link>
   )
 }
-
-/** Bento rows that alternate: small + wide, then wide + small. A card left alone takes the whole row. */
-export function BentoGrid({ items }: { items: PublicPublication[] }) {
-  return (
-    <div className="mt-6 grid grid-cols-3 gap-4 rounded-3xl bg-[#eef1f7] p-4 max-[960px]:grid-cols-1 max-[560px]:gap-3 max-[560px]:p-2.5">
-      {items.map((item, i) => {
-        const alone = i === items.length - 1 && i % 2 === 0
-        const wide = alone || i % 4 === 1 || i % 4 === 2
-        return (
-          <PublicationCard
-            key={item.slug}
-            item={item}
-            wide={wide}
-            className={alone ? "col-span-3 max-[960px]:col-span-1" : wide ? "col-span-2 max-[960px]:col-span-1" : "col-span-1"}
-          />
-        )
-      })}
-    </div>
-  )
-}
