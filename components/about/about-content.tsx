@@ -9,7 +9,7 @@ import { PromiseStrip } from "@/components/about/promise-strip"
 import { OnlineEase } from "@/components/site/online-ease"
 import { ProcessFlow } from "@/components/about/process-flow"
 import { Business360 } from "@/components/about/business-360"
-import { ServicesRoof } from "@/components/site/services-roof"
+import { ServicesHex, ServicesRoof } from "@/components/site/services-roof"
 import { TeamGrid } from "@/components/about/team-grid"
 import { team } from "@/components/about/team-data"
 import { GET_IN_TOUCH } from "@/lib/site-data"
@@ -74,12 +74,16 @@ export function AboutContent() {
           eyebrow="ABOUT AEON CORPORATE"
           title={
             <>
-              Your Business. <Highlight>Our Expertise.</Highlight>
+              <span className="block whitespace-nowrap">Your Business.</span> <Highlight><span className="block whitespace-nowrap">Our Expertise.</span></Highlight>
             </>
           }
           description="Everything your business needs, all under One Roof."
-          below={<ServicesRoof />}
-          image={{ src: "/illustrations/hero/about-vector.webp", alt: "Three advisors in front of a glass office building with scales, a shield, a lightbulb and a rising chart", width: 1200, height: 900, blend: true, large: true }}
+          visual={
+            <>
+              <div className="max-[639px]:hidden"><ServicesHex /></div>
+              <div className="min-[640px]:hidden"><ServicesRoof /></div>
+            </>
+          }
         />
 
         {/* Write-up from the client doc (30.11.2026) with a coded "360° Business Support" panel */}

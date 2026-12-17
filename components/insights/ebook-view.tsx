@@ -28,7 +28,7 @@ export function EbookView({ book, html, related, url }: { book: PublicPublicatio
             <ChevronRight size={14} className="text-brand/50" />
             <Link href="/aeon-insights" className="hover:text-brand">Aeon Insights</Link>
             <ChevronRight size={14} className="text-brand/50" />
-            <Link href="/aeon-insights#e-books" className="text-brand">E-Books</Link>
+            <Link href="/aeon-insights/e-books" className="text-brand">E-Books</Link>
           </nav>
           <div className="grid grid-cols-[minmax(0,320px)_minmax(0,1fr)] items-center gap-14 max-[860px]:grid-cols-1 max-[860px]:gap-9">
             <div className="relative mx-auto aspect-[3/4] w-full max-w-[320px] max-[860px]:max-w-[230px]">
@@ -77,7 +77,7 @@ export function EbookView({ book, html, related, url }: { book: PublicPublicatio
         <section aria-labelledby="related" className={cn(wrap, "mt-16")}>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="related" className="text-[26px] font-extrabold tracking-[-0.03em] text-brand">Related Posts</h2>
-            <Link href="/aeon-insights#all-insights" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-brand">All Insights <ArrowRight size={14} /></Link>
+            <Link href="/aeon-insights" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-brand">All Insights <ArrowRight size={14} /></Link>
           </div>
           <div className="mt-6 grid grid-cols-3 gap-6 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1">
             {related.map((a) => <PublicationCard key={a.slug} item={a} />)}

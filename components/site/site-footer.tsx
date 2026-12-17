@@ -23,7 +23,6 @@ import type { MenuTop } from "@/lib/menu"
 const footerHref: Record<string, string> = {
   "About Us": "/about",
   "Contact Us": "/contact-us",
-  "Refund Policy": "/terms-and-conditions#fees",
   Sitemap: "/sitemap.xml",
   "Privacy Policy": "/privacy-policy",
   "Terms & Conditions": "/terms-and-conditions",

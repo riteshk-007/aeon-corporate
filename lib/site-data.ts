@@ -147,10 +147,10 @@ export const contactInfo = {
   /** Offices outside India (client doc 30.11.2026). */
   globalCities: ["Houston, Texas"],
   /**
-   * "Book a consultation" slot-booking link (e.g. a Calendly page). TODO(client): Ritesh to share the
-   * booking link; while empty, the button opens the contact page.
+   * "Book a consultation" slot-booking link (e.g. a Calendly page). Client-supplied link (Dec 2026); the
+   * button opens the contact page if this is ever emptied.
    */
-  bookingUrl: "https://calendly.com/aeoncorporate/30min",
+  bookingUrl: "https://calendly.com/aeoncorporate-support/new-meeting",
 }
 
 /**
@@ -163,9 +163,9 @@ export const MORE_MENU = [
     label: "Aeon Insights",
     href: "/aeon-insights",
     links: [
-      { label: "Newsletters", href: "/aeon-insights#newsletters" },
-      { label: "Articles", href: "/aeon-insights#articles" },
-      { label: "E-Books", href: "/aeon-insights#e-books" },
+      { label: "Newsletters", href: "/aeon-insights/newsletters" },
+      { label: "Articles", href: "/aeon-insights/articles" },
+      { label: "E-Books", href: "/aeon-insights/e-books" },
     ],
   },
   // Career without sub-items (Work with us / Intern with us stay as sections on the Careers page).
@@ -245,7 +245,6 @@ export const footerColumns = [
 export const footerLinks = [
   "About Us",
   "Privacy Policy",
-  "Refund Policy",
   "Terms & Conditions",
   "Sitemap",
   "Contact Us",

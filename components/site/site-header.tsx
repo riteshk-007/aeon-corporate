@@ -22,6 +22,7 @@ import {
   btnOutline,
 } from "@/components/site/ui"
 import { GET_IN_TOUCH, companyLinks } from "@/lib/site-data"
+import { SiteSearch } from "@/components/site/site-search"
 import { MobileContacts, TopBar } from "@/components/site/top-bar"
 import { catSlug, topHref } from "@/lib/categories"
 import type { MenuTop } from "@/lib/menu"
@@ -242,6 +243,7 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
             })}
           </nav>
           <div className="flex items-center gap-2 max-[360px]:gap-1">
+            <SiteSearch />
             <MobileContacts />
             <button
               className="hidden size-10 items-center justify-center rounded-md border border-line bg-white max-[1024px]:flex"

@@ -23,7 +23,9 @@ type PageHeroProps = {
   description: string
   actions?: React.ReactNode
   chips?: string[]
-  image: {
+  /** Replaces the picture with any content (e.g. a diagram). */
+  visual?: React.ReactNode
+  image?: {
     src: string
     alt: string
     width: number
@@ -55,7 +57,7 @@ const iconSpots = [
  * an edge-to-edge sky gradient like the home hero, text on the left, picture on the right, with an
  * orange-to-blue accent line at the bottom.
  */
-export function PageHero({ crumbs, eyebrow, title, compactTitle, description, actions, chips, image, note, icons = ["network", "expert", "approved"], below }: PageHeroProps) {
+export function PageHero({ crumbs, eyebrow, title, compactTitle, description, actions, chips, image, visual, note, icons = ["network", "expert", "approved"], below }: PageHeroProps) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const parallax = useTransform(scrollYProgress, [0, 1], [0, 70])
@@ -101,7 +103,7 @@ export function PageHero({ crumbs, eyebrow, title, compactTitle, description, ac
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
 
         <div className={cn(wrap, "relative z-[1]")}>
-          <div className={cn("grid items-center gap-10 max-[1024px]:grid-cols-1 max-[1024px]:gap-8", image.large ? "grid-cols-[0.74fr_1.26fr]" : "grid-cols-[0.92fr_1.08fr]")}>
+          <div className={cn("grid items-center gap-10 max-[1024px]:grid-cols-1 max-[1024px]:gap-8", image?.large ? "grid-cols-[0.74fr_1.26fr]" : "grid-cols-[0.92fr_1.08fr]")}>
             <div className="max-[1024px]:text-center">
               <motion.nav
                 initial={{ opacity: 0, x: -20 }}
@@ -165,6 +167,9 @@ export function PageHero({ crumbs, eyebrow, title, compactTitle, description, ac
               )}
             </div>
 
+            {visual ? (
+              <div className="relative mx-auto w-full max-w-[560px] min-[1025px]:mr-0 min-[1025px]:ml-auto">{visual}</div>
+            ) : image && (
             <motion.div
               initial={{ opacity: 0, scale: 0.94, x: 30 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -237,6 +242,7 @@ export function PageHero({ crumbs, eyebrow, title, compactTitle, description, ac
                 )}
               </motion.div>
             </motion.div>
+            )}
           </div>
           {below && <div className="relative mt-12 max-[560px]:mt-9">{below}</div>}
         </div>

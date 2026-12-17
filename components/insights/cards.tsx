@@ -45,7 +45,6 @@ export function PublicationCard({ item, wide = false, className }: { item: Publi
     <span className={cn("flex min-w-0 flex-1 flex-col items-start", wide ? "justify-center px-8 py-4 max-[760px]:px-2 max-[760px]:pt-4 max-[760px]:pb-2" : "px-2 pt-4 pb-2")}>
       <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold", tone)}>
         <Icon size={13} /> {PUBLICATION_TYPES[item.type].label}
-        {item.category && <span className="font-semibold">· {item.category}</span>}
       </span>
       <h3 className={cn("mt-3 leading-[1.2] font-bold tracking-[-0.025em] text-ink group-hover:text-brand", wide ? "text-[clamp(21px,2.3vw,30px)]" : "text-[18px]")}>
         {item.title}

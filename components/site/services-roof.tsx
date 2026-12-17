@@ -84,6 +84,68 @@ function RoofHub() {
   )
 }
 
+/** The six services as a hexagon around the Aeon hub, for the About hero. */
+export function ServicesHex() {
+  const links = useMenuLinks()
+  const reduced = useReducedMotion()
+  const hrefOf = (t: (typeof TILES)[number]["to"]) =>
+    t.href ?? (t.section ? links.section(t.section) : links.category(t.category ?? ""))
+  const R = 38
+  const pts = TILES.map((_, i) => {
+    const a = ((-90 + i * 60) * Math.PI) / 180
+    return { x: 50 + R * Math.cos(a), y: 50 + R * Math.sin(a) }
+  })
+  return (
+    <div className="mx-auto w-full max-w-[540px]">
+      <div className="relative aspect-square w-full">
+        <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 size-full">
+          <motion.polygon
+            points={pts.map((p) => `${p.x},${p.y}`).join(" ")}
+            fill="rgba(255,255,255,.35)"
+            stroke="#0248A9"
+            strokeOpacity={0.35}
+            strokeWidth={0.5}
+            strokeLinejoin="round"
+            initial={reduced ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.4 }}
+          />
+          {pts.map((p, i) => (
+            <line key={i} x1={50} y1={50} x2={p.x} y2={p.y} stroke={i % 2 ? "#FD6902" : "#0248A9"} strokeOpacity={0.35} strokeWidth={0.4} strokeDasharray="1.2 1.2" />
+          ))}
+        </svg>
+        <span className="absolute top-1/2 left-1/2 grid size-[19%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_0_0_6px_rgba(255,255,255,.6),0_16px_36px_rgba(2,72,169,.25)]">
+          {!reduced && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border-2 border-sun/50 [animation-duration:2.4s]" />}
+          <Image src="/brand/aeon-bullet.png" alt="Aeon" width={56} height={56} className="size-[62%]" />
+        </span>
+        {TILES.map((t, i) => (
+          <motion.div
+            key={t.title}
+            initial={reduced ? false : { opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45, delay: 0.25 + i * 0.09 }}
+            style={{ left: `${pts[i].x}%`, top: `${pts[i].y}%` }}
+            className="absolute w-[27%] -translate-x-1/2 -translate-y-1/2"
+          >
+            <Link
+              href={hrefOf(t.to)}
+              className="group flex flex-col items-center gap-1.5 rounded-xl border border-[#d6e4fb] bg-white/95 px-2 py-3 text-center shadow-[0_12px_28px_rgba(2,72,169,.14)] transition duration-300 hover:-translate-y-1 hover:border-brand/40 motion-reduce:transition-none"
+            >
+              <span className={cn("grid size-10 place-items-center rounded-full", i % 2 ? "bg-[linear-gradient(135deg,#ff9a52,#FD6902)]" : "bg-[linear-gradient(135deg,#1a6fe0,#0248A9)]")}>
+                <ColorIcon name={t.icon} size={22} tone="white" />
+              </span>
+              <b className="text-[12px] leading-tight font-extrabold text-ink group-hover:text-brand">{t.title}</b>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+      <p className="mx-auto mt-3 w-fit rounded-full bg-white/80 px-6 py-2.5 text-[clamp(16px,1.8vw,22px)] font-extrabold tracking-[-0.02em] text-ink shadow-[0_14px_30px_rgba(11,27,77,.12)]">
+        All Services Under <span className="text-sun">One Roof</span>
+      </p>
+    </div>
+  )
+}
+
 export function ServicesRoof({ className }: { className?: string }) {
   const links = useMenuLinks()
   const hrefOf = (t: (typeof TILES)[number]["to"]) =>

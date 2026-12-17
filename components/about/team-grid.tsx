@@ -44,20 +44,15 @@ export function TeamGrid({ members }: { members: Member[] }) {
       {/* Rest of the team */}
       <ul className="mt-5 grid grid-cols-4 gap-4 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
         {rest.map((m, i) => (
-          <li key={m.name + i} className="group flex flex-col overflow-hidden rounded-2xl bg-white pb-6 text-center shadow-[0_14px_36px_rgba(11,27,77,.07)] ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_rgba(2,72,169,.14)]">
+          <li key={m.name + i} className="group flex flex-col overflow-hidden rounded-lg bg-white pb-6 text-center shadow-[0_14px_36px_rgba(11,27,77,.07)] ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_rgba(2,72,169,.14)]">
             {/* rectangle portrait across the card */}
             <div className="aspect-[4/4.3] w-full overflow-hidden bg-[linear-gradient(160deg,#eaf3ff,#cfe5ff)]">
               <Photo m={m} className="size-full transition duration-500 group-hover:scale-105" />
             </div>
             <span aria-hidden="true" className={`block h-1 w-full ${i % 2 ? "bg-sun" : "bg-brand"}`} />
             <b className="mt-4 px-5 text-[19px] leading-tight tracking-[-0.02em] text-brand">{m.name}</b>
-            <span className="mx-auto mt-1.5 rounded-full bg-[#eaf3ff] px-3 py-0.5 text-[12.5px] font-bold text-brand">{m.role}</span>
-            {/* same shape on every card: years, then two lines; the full text is in the profile */}
-            {m.card && (
-              <p className="mt-4 text-[13px] font-semibold text-ink/70">
-                <span className="mr-1 text-[24px] leading-none font-extrabold text-sun">{m.card.years}</span> years of experience
-              </p>
-            )}
+            {/* same shape on every card: role and experience, then two lines of focus */}
+            <p className="mt-1.5 px-4 text-[13.5px] font-semibold text-ink/70">{m.role}{m.card && <> with {m.card.years} years of experience</>}</p>
             <p className="mt-2 mb-1 line-clamp-2 min-h-[46px] px-4 text-[14px] leading-[1.65] text-mute">{m.card?.focus ?? m.brief}</p>
             <button
               type="button"

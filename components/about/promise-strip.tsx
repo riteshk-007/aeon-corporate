@@ -40,20 +40,16 @@ function Cell({ item, index }: { item: Promise3; index: number }) {
         x.set(e.clientX - box.left)
         y.set(e.clientY - box.top)
       }}
-      className="group relative flex min-h-[290px] flex-col justify-between gap-10 overflow-hidden p-8 not-first:border-l not-first:border-brand/15 max-[900px]:min-h-0 max-[900px]:gap-6 max-[900px]:p-6 max-[900px]:not-first:border-t max-[900px]:not-first:border-l-0"
+      className="group relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden p-8 not-first:border-l not-first:border-brand/15 max-[900px]:min-h-0 max-[900px]:gap-5 max-[900px]:p-6 max-[900px]:not-first:border-t max-[900px]:not-first:border-l-0"
     >
       <motion.span aria-hidden="true" style={{ background: light }} className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      {/* big outlined number */}
-      <span
-        aria-hidden="true"
-        style={{ WebkitTextStroke: `1.5px ${item.color}` }}
-        className="pointer-events-none absolute top-3 right-5 text-[92px] leading-none font-black text-transparent opacity-[.18] transition duration-500 group-hover:-translate-y-1 group-hover:opacity-60 max-[900px]:text-[64px]"
-      >
-        0{index + 1}
-      </span>
+      {/* soft shapes in the background */}
+      <span aria-hidden="true" style={{ background: item.color }} className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full opacity-[.07] transition duration-500 group-hover:scale-125" />
+      <span aria-hidden="true" style={{ borderColor: item.color }} className="pointer-events-none absolute top-6 right-6 size-20 rounded-full border-2 border-dashed opacity-25 transition duration-700 group-hover:rotate-90" />
+      <span aria-hidden="true" style={{ background: item.color }} className="pointer-events-none absolute -bottom-8 left-1/3 size-24 rotate-45 rounded-2xl opacity-[.05]" />
 
       {/* the icon sits on two tilted tiles that straighten on hover */}
-      <span className="relative block size-16">
+      <span className="relative block size-14">
         <span aria-hidden="true" style={{ background: item.color }} className="absolute inset-0 rotate-12 rounded-2xl opacity-20 transition duration-500 group-hover:rotate-[24deg]" />
         <span
           style={{ color: item.color, borderColor: item.color }}
@@ -63,7 +59,7 @@ function Cell({ item, index }: { item: Promise3; index: number }) {
         </span>
       </span>
 
-      <p className="relative text-[15.5px] leading-relaxed text-ink/70">
+      <p className="relative !text-left text-[15.5px] leading-relaxed text-ink/70">
         {item.lead}
         <b className="mt-2 block text-[clamp(22px,2.3vw,30px)] leading-[1.15] font-extrabold tracking-[-0.03em] text-brand">{item.strong}</b>
       </p>

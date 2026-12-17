@@ -101,7 +101,7 @@ export default async function ArticlePage({ params }: Props) {
           <ChevronRight size={13} />
           <Link href="/aeon-insights" className="hover:text-brand">Aeon Insights</Link>
           <ChevronRight size={13} />
-          <Link href={`/aeon-insights#${section}`} className="text-brand">{kind.plural}</Link>
+          <Link href={`/aeon-insights/${section}`} className="text-brand">{kind.plural}</Link>
         </nav>
 
         <header className="mt-6">
@@ -236,7 +236,7 @@ export default async function ArticlePage({ params }: Props) {
         <section aria-labelledby="related" className={cn(wrap, "mt-16")}>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="related" className="text-[26px] font-extrabold tracking-[-0.03em] text-brand">Related Posts</h2>
-            <Link href="/aeon-insights#all-insights" className="text-[14px] font-bold text-brand underline underline-offset-4">All Insights</Link>
+            <Link href="/aeon-insights" className="text-[14px] font-bold text-brand underline underline-offset-4">All Insights</Link>
           </div>
           <div className="mt-6 grid grid-cols-3 gap-6 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1">
             {related.map((a) => <PublicationCard key={a.slug} item={a} />)}
