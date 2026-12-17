@@ -5,7 +5,7 @@ import { MotionConfig, motion } from "framer-motion"
 import { ArrowRight, ArrowUpRight, CalendarCheck, Clock, Mail, Phone, ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Eyebrow, btnBlue, reveal, wrap, TwoTone } from "@/components/site/ui"
-import { Highlight, PageHero } from "@/components/site/page-hero"
+import { CardHero } from "@/components/site/card-hero"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
 import { GET_IN_TOUCH, contactInfo } from "@/lib/site-data"
 import { FlagIN, FlagUS } from "@/components/site/flags"
@@ -50,26 +50,15 @@ export function ContactContent() {
     <MotionConfig reducedMotion="user">
       <main id="top" className="relative overflow-hidden">
         <SectionShapes variant="b" />
-        <PageHero
+        <CardHero full
           crumbs={[{ label: "Contact Us" }]}
           eyebrow="CONTACT US"
-          compactTitle
-          title={
-            <>
-              <span className="lg:block lg:whitespace-nowrap">Let&apos;s talk about your </span>
-              <span className="lg:block lg:whitespace-nowrap">
-                <Highlight>next milestone &amp; support.</Highlight>
-              </span>
-            </>
-          }
-          description="Consult with chartered accountants, company secretaries, lawyers and consultants. One-to-one guidance across business consulting, compliance, tax, valuation and more."
-          actions={
-            <Link href="#quick-support" className={btnBlue}>
-              Send a message <ArrowRight size={16} />
-            </Link>
-          }
+          title={<>Let&apos;s talk about your <span className="text-sun">next milestone &amp; support.</span></>}
+          text="Consult with chartered accountants, company secretaries, lawyers and consultants. One-to-one guidance across business consulting, compliance, tax, valuation and more."
+          image="/illustrations/hero/contact-card-vector.webp"
+          alt="Support advisor with a headset on a video call, with phone, email, chat and calendar symbols around"
+          actions={<Link href="#quick-support" className={btnBlue}>Send a message <ArrowRight size={16} /></Link>}
           chips={["Consulting", "Compliance", "Tax filing", "Business support"]}
-          image={{ src: "/illustrations/hero/contact-vector.webp", alt: "Support advisor with a headset, surrounded by phone, email, chat, calendar and location symbols", width: 1200, height: 900, blend: true, large: true }}
         />
 
         <section id="quick-support" className={cn(wrap, "scroll-mt-24 py-14 max-[560px]:py-10")}>

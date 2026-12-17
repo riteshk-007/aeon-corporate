@@ -14,7 +14,7 @@ import {
   reveal,
   wrap,
   btnBlue, TwoTone } from "@/components/site/ui"
-import { Highlight, PageHero } from "@/components/site/page-hero"
+import { CardHero } from "@/components/site/card-hero"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
 import { STATES } from "@/lib/states"
 import { SectionShapes } from "@/components/site/section-shapes"
@@ -124,27 +124,25 @@ export function PartnerContent() {
   return (
     <MotionConfig reducedMotion="user">
       <main id="top" className="overflow-hidden">
-        <PageHero
+        <CardHero full
           crumbs={[{ label: "Partner With Us" }]}
           eyebrow="PARTNER WITH AEON"
-          compactTitle
-          title={
-            <>
-              <span className="lg:block lg:whitespace-nowrap">Partner with us to boost your </span>
-              <span className="lg:block lg:whitespace-nowrap">
-                <Highlight>business and brand.</Highlight>
-              </span>
-            </>
-          }
-          description="Join hands with industry experts to set up or scale a business. We welcome professionals and organizations who want to grow alongside Aeon Corporate."
-          actions={
+          title={<>Partner with us to boost your <span className="text-sun">business and brand.</span></>}
+          text="Join hands with industry experts to set up or scale a business. We welcome professionals and organizations who want to grow alongside Aeon Corporate."
+          image="/illustrations/hero/partner-card-vector.webp"
+          alt="Two professionals shaking hands on a bridge of joining puzzle pieces beside a growth chart"
+        >
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link href="#enquiry" className={btnBlue}>
               Become a Partner <ArrowRight size={16} />
             </Link>
-          }
-          chips={["Advocates", "CAs & CSs", "Tax experts", "Investors", "CXOs"]}
-          image={{ src: "/illustrations/hero/partner-vector.webp", alt: "Two professionals shaking hands in front of joining puzzle pieces, a growth chart and a network of people", width: 1200, height: 900, blend: true, large: true }}
-        />
+          </div>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {["Advocates", "CAs & CSs", "Tax experts", "Investors", "CXOs"].map((c) => (
+              <li key={c} className="rounded-full bg-white/80 px-3 py-1 text-[12.5px] font-bold text-brand">{c}</li>
+            ))}
+          </ul>
+        </CardHero>
 
         {/* Benefits */}
         <section className={cn(wrap, "py-14 max-[560px]:py-10")}>

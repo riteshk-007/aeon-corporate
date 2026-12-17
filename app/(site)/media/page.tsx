@@ -1,6 +1,6 @@
 import { Images } from "lucide-react"
 import { MediaGallery } from "@/components/pages/media-gallery"
-import { Highlight, PageHero } from "@/components/site/page-hero"
+import { CardHero } from "@/components/site/card-hero"
 import { sectionY, wrap } from "@/components/site/ui"
 import { getPublishedMedia } from "@/lib/media"
 import { pageMetadata } from "@/lib/seo"
@@ -22,16 +22,13 @@ export default async function MediaPage() {
   return (
     <main id="top" className="relative overflow-hidden">
     <SectionShapes variant="a" />
-      <PageHero
+      <CardHero full
         crumbs={[{ label: "Media" }]}
         eyebrow="MEDIA"
-        title={
-          <>
-            People, Events and <Highlight>Milestones.</Highlight>
-          </>
-        }
-        description="Photos from our events, team and work. Click any photo to view it full screen."
-        image={{ src: "/illustrations/hero/media-vector.webp", alt: "Video camera, photo camera, microphone, video player, event photographs and a newspaper", width: 1200, height: 900, blend: true, large: true }}
+        title={<>People, Events and <span className="text-sun">Milestones.</span></>}
+        text="Photos from our events, team and work. Click any photo to view it full screen."
+        image="/illustrations/hero/media-card-vector.webp"
+        alt="A professional being interviewed by a journalist, with a camera operator, newspaper and television screen"
       />
       {items.length > 0 ? (
         <MediaGallery items={items} />

@@ -16,7 +16,7 @@ import {
   wrap,
   TwoTone,
 } from "@/components/site/ui"
-import { Highlight, PageHero } from "@/components/site/page-hero"
+import { CardHero } from "@/components/site/card-hero"
 import { RichContent } from "@/components/editor/rich-content"
 import { LeadForm, type LeadField } from "@/components/site/lead-form"
 import { SectionShapes } from "@/components/site/section-shapes"
@@ -104,31 +104,15 @@ export function CareerContent({ openings }: { openings: PublicJob[] }) {
   return (
     <MotionConfig reducedMotion="user">
       <main id="top" className="overflow-hidden">
-        <PageHero
+        <CardHero full
           crumbs={[{ label: "Careers" }]}
           eyebrow="CAREERS"
-          compactTitle
-          title={
-            <>
-              <span className="lg:block lg:whitespace-nowrap">Build your career with </span>
-              <span className="lg:block lg:whitespace-nowrap">
-                <Highlight>Aeon Corporate.</Highlight>
-              </span>
-            </>
-          }
-          description="Here is the list of positions we are currently hiring for. Find a role that fits and tell us about yourself."
-          actions={
-            <Link href="#openings" className={btnBlue}>
-              See open positions <ArrowRight size={16} />
-            </Link>
-          }
-          chips={[
-            "Compliance",
-            "IP & Trademark",
-            "Business development",
-            "Creative",
-          ]}
-          image={{ src: "/illustrations/hero/career-vector.webp", alt: "Young professionals climbing a staircase of blocks towards a flag, with a briefcase and a resume under a magnifying glass", width: 1200, height: 900, blend: true, large: true }}
+          title={<>Build your career with <span className="text-sun">Aeon Corporate.</span></>}
+          text="Here is the list of positions we are currently hiring for. Find a role that fits and tell us about yourself."
+          image="/illustrations/hero/career-card-vector.webp"
+          alt="A hiring manager interviewing a candidate, with a resume, a profile under a magnifying glass and a staircase to a star"
+          actions={<Link href="#openings" className={btnBlue}>See open positions <ArrowRight size={16} /></Link>}
+          chips={["Compliance", "IP & Trademark", "Business development", "Creative"]}
         />
 
         {/* Work with Us / Intern with Us (client doc 30.11.2026) */}
