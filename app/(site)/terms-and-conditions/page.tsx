@@ -17,19 +17,6 @@ const sections: LegalSection[] = [
     title,
     body: <ContentBlocks blocks={blocks} />,
   })),
-  {
-    id: "fees",
-    title: "Fees, payments and refunds",
-    body: (
-      <p>
-        Fees are as quoted or agreed in writing for each service. Government
-        fees, stamp duty and third-party charges are separate unless we say
-        otherwise. Work begins once the agreed formalities are complete. Any
-        refund depends on the stage of work and what the authorities have already
-        processed, and is described in your service agreement or our refund terms.
-      </p>
-    ),
-  },
 ]
 
 export default function TermsPage() {
@@ -45,7 +32,7 @@ export default function TermsPage() {
         current="terms"
         eyebrow="LEGAL"
         title="Terms & Conditions"
-        intro="Please read these terms before using the Aeon Corporate website or our services. They explain what we do, what we expect from you, and how we limit our responsibility."
+        intro="The terms that apply when you use the Aeon Corporate website."
         preamble={<ContentBlocks blocks={terms.preamble} />}
         sections={sections}
       />

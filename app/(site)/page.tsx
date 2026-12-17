@@ -218,24 +218,31 @@ const articles = [
 const testimonials = [
   {
     quote:
-      "Aeon gave our team a clear path through a complicated setup. Every next step was explained in plain language.",
-    name: "Maya Rao",
-    role: "Founder, Northstar Studio",
-    initials: "MR",
+      "We are availing legal, secretarial and compliance support under a monthly retainership arrangement since over 3 years from the founder. The experience felt organised from our first conversation. They are truly value integrators. We wish them all the best for their new initiative.",
+    name: "Pradeep Nair",
+    role: "Head Legal and Compliance, ARINAS PROJECTS",
+    initials: "PN",
   },
   {
     quote:
-      "The experience felt organized from our first conversation. We always knew what information was needed and why.",
-    name: "Arjun Mehta",
-    role: "Director, Meridian Works",
-    initials: "AM",
+      "Aeon Corporate provided valuable support during our Startup registration. Their team was responsive, explained the documentation requirements and helped us navigate the complicated setup and complete the registration procedure efficiently.",
+    name: "Prashant Ojha",
+    role: "Founder",
+    initials: "PO",
   },
   {
     quote:
-      "A thoughtful partner for the parts of business that usually slow you down. The guidance helped us move decisively.",
-    name: "Leena Shah",
-    role: "COO, Fieldhouse Labs",
-    initials: "LS",
+      "Had a great experience with Aeon Corporate. They had provided an excellent assistance while make out the financial model and the business case for our new project and negotiating terms during our meeting with Investors. Their offerings are truly value for money...",
+    name: "Aditi Agarwal",
+    role: "Founder, AA Studios and Interiors",
+    initials: "AA",
+  },
+  {
+    quote:
+      "A thoughtful partner for the parts of business that usually slow you down. Aeon Corporate have recently supported in getting a LLC incorporated in UAE. The guidance on FEMA matters, helped us move decisively",
+    name: "Neeraj Gupta",
+    role: "Proprietor",
+    initials: "NG",
   },
 ]
 const industries = [
@@ -897,11 +904,8 @@ export default function Page() {
           <SectionHeading
             eyebrow="CLIENT EXPERIENCES"
             title="Trust Built Through Better Experiences."
-            description="Sample reviews shown for presentation until verified customer feedback is supplied."
+            description="What our clients say about working with Aeon Corporate."
           />
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-[#f2f8ff] px-4 py-2 text-xs font-bold text-mute">
-            Sample content for presentation
-          </span>
         </div>
 
         <div
@@ -909,7 +913,7 @@ export default function Page() {
           onMouseEnter={() => setTestimonialPaused(true)}
           onMouseLeave={() => setTestimonialPaused(false)}
         >
-          <article className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-xl bg-brand p-10 text-white max-[560px]:min-h-[340px] max-[560px]:rounded-lg max-[560px]:p-6">
+          <article className="relative flex min-h-[280px] flex-col justify-between gap-6 overflow-hidden rounded-xl bg-brand p-8 text-white max-[560px]:min-h-0 max-[560px]:rounded-lg max-[560px]:p-6">
             <div
               aria-hidden="true"
               className="absolute -bottom-10 -left-10 size-56 rounded-full bg-white/10 blur-2xl"
@@ -936,7 +940,7 @@ export default function Page() {
                 exit={{ opacity: 0, x: -36, filter: "blur(4px)" }}
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="mt-8 mb-9 max-w-[620px] text-[clamp(20px,2.2vw,27px)] leading-[1.35] font-medium tracking-[-0.02em]">
+                <p className="mt-4 mb-5 max-w-[620px] !text-left text-[clamp(16px,1.5vw,19px)] leading-[1.6] font-medium tracking-[-0.02em]">
                   “{currentTestimonial.quote}”
                 </p>
                 <div className="flex items-center gap-3">

@@ -19,62 +19,45 @@ import { SectionShapes } from "@/components/site/section-shapes"
 
 const filters = [
   "All",
-  "Company Registration",
-  "GST & Tax",
-  "Trademark & IP",
-  "ISO & Licences",
-  "Environmental",
   "Compliance",
+  "Startup Registration",
+  "Financial Modelling",
+  "UAE LLC & FEMA",
 ]
 
-// Sample content for presentation. Replace with verified customer reviews.
 const reviews = [
   {
-    name: "Maya Rao",
-    role: "Founder, Northstar Studio",
-    service: "Company Registration",
-    text: "Aeon gave our team a clear path through a complicated setup. Every next step was explained in plain language.",
-  },
-  {
-    name: "Arjun Mehta",
-    role: "Director, Meridian Works",
+    name: "Pradeep Nair",
+    role: "Head Legal and Compliance, ARINAS PROJECTS",
     service: "Compliance",
-    text: "The experience felt organized from our first conversation. We always knew what information was needed and why.",
+    text: "We are availing legal, secretarial and compliance support under a monthly retainership arrangement since over 3 years from the founder. The experience felt organised from our first conversation. They are truly value integrators. We wish them all the best for their new initiative.",
   },
   {
-    name: "Leena Shah",
-    role: "COO, Fieldhouse Labs",
-    service: "GST & Tax",
-    text: "A thoughtful partner for the parts of business that usually slow you down. The guidance helped us move decisively.",
+    name: "Prashant Ojha",
+    role: "Founder",
+    service: "Startup Registration",
+    text: "Aeon Corporate provided valuable support during our Startup registration. Their team was responsive, explained the documentation requirements and helped us navigate the complicated setup and complete the registration procedure efficiently.",
   },
   {
-    name: "Sample Reviewer",
-    role: "Brand Owner",
-    service: "Trademark & IP",
-    text: "The trademark process was broken into simple steps and we were kept informed all the way through.",
+    name: "Aditi Agarwal",
+    role: "Founder, AA Studios and Interiors",
+    service: "Financial Modelling",
+    text: "Had a great experience with Aeon Corporate. They had provided an excellent assistance while make out the financial model and the business case for our new project and negotiating terms during our meeting with Investors. Their offerings are truly value for money...",
   },
   {
-    name: "Sample Reviewer",
-    role: "Operations Head",
-    service: "ISO & Licences",
-    text: "Documentation was organized upfront, which made the licence application far less stressful than we expected.",
-  },
-  {
-    name: "Sample Reviewer",
-    role: "Plant Manager",
-    service: "Environmental",
-    text: "We got practical guidance on environmental permissions and clear checklists for each stage.",
+    name: "Neeraj Gupta",
+    role: "Proprietor",
+    service: "UAE LLC & FEMA",
+    text: "A thoughtful partner for the parts of business that usually slow you down. Aeon Corporate have recently supported in getting a LLC incorporated in UAE. The guidance on FEMA matters, helped us move decisively",
   },
 ]
 
-const initials = (name: string, i: number) =>
-  name === "Sample Reviewer"
-    ? ["SR", "SV", "SP"][i % 3]
-    : name
-        .split(" ")
-        .map((p) => p[0])
-        .join("")
-        .slice(0, 2)
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
 
 export function ReviewsContent() {
   const [active, setActive] = useState("All")
@@ -125,17 +108,6 @@ export function ReviewsContent() {
             "py-14 max-[560px]:py-10",
           )}
         >
-          <motion.div
-            {...reveal()}
-            className="mb-10 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-[#f2f8ff] px-5 py-4"
-          >
-            <span className="size-2.5 rounded-full bg-sun ring-4 ring-[#e6bd00]/30" />
-            <p className="text-[13px] font-semibold text-mute">
-              Sample reviews are shown for presentation until verified customer
-              feedback is supplied.
-            </p>
-          </motion.div>
-
           <SectionHeading
             eyebrow="WHAT CLIENTS SAY"
             title="Reviews by service."
@@ -167,7 +139,7 @@ export function ReviewsContent() {
 
           <div className="mt-10 grid grid-cols-3 gap-5 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1">
             <AnimatePresence mode="popLayout">
-              {visible.map((r, i) => (
+              {visible.map((r) => (
                 <motion.article
                   key={r.text}
                   layout
@@ -183,7 +155,7 @@ export function ReviewsContent() {
                   </p>
                   <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-[13px] font-black text-white">
-                      {initials(r.name, i)}
+                      {initials(r.name)}
                     </span>
                     <div className="min-w-0">
                       <b className="block truncate text-[14px]">{r.name}</b>

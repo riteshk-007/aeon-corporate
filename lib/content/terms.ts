@@ -155,11 +155,11 @@ export const terms: LegalText = {
     },
     {
       "id": "other-agreements",
-      "title": "Other agreements",
+      "title": "Other agreements; services or access",
       "blocks": [
         {
           "t": "p",
-          "text": "services or access: AEON CORPORATE may provide the services or access to AEON CORPORATE Websites under the terms of a separate agreement between you and AEON CORPORATE and/or its affiliates and partners (each, an “Other Agreement”). AEON CORPORATE’s obligations with respect to any service that it makes available to you under any Other Agreement shall be governed solely by the Other Agreement under which such service is provided and these Terms and Conditions shall not be deemed or construed to alter the terms of such Other Agreements."
+          "text": "AEON CORPORATE may provide the services or access to AEON CORPORATE Websites under the terms of a separate agreement between you and AEON CORPORATE and/or its affiliates and partners (each, an “Other Agreement”). AEON CORPORATE’s obligations with respect to any service that it makes available to you under any Other Agreement shall be governed solely by the Other Agreement under which such service is provided and these Terms and Conditions shall not be deemed or construed to alter the terms of such Other Agreements."
         }
       ]
     },
@@ -189,7 +189,7 @@ export const terms: LegalText = {
       "blocks": [
         {
           "t": "p",
-          "text": "Regardless of the jurisdiction in which you work or reside, this User Agreement is made in the State of Chhattisgarh, and will be construed and enforced in accordance with Indian law (without regard to its provisions governing conflicts of law), as applied to agreements entered into and completely performed in India."
+          "text": "Regardless of the jurisdiction in which you work or reside, this User Agreement is made in the State of  Chhattisgarh, and will be construed and enforced in accordance with Indian law (without regard to its provisions governing conflicts of law), as applied to agreements entered into and completely performed in India."
         },
         {
           "t": "p",

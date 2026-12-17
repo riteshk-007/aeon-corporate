@@ -73,7 +73,7 @@ export const privacy: LegalText = {
           "t": "list",
           "marker": "letter",
           "items": [
-            "Managing our interactions with you, including responding to Your enquiries, requests, or any or any communication initiated by you in our website, with regard to services, partnership, employment or any other facilitation engagement with Us;",
+            "Managing our interactions with you, including responding to Your enquiries, requests, or any or any communication initiated by you in our website, with regard to services, partnership,  employment or any other facilitation engagement with Us;",
             "Facilitating communication with you (including in case of emergencies);",
             "In operating and managing our business operations;",
             "Providing insight into key developments, legal and regulatory issues, and knowledge management.",
@@ -243,7 +243,7 @@ export const privacy: LegalText = {
       "blocks": [
         {
           "t": "p",
-          "text": "This Privacy Policy is subject to modification based on changes in the business, legal and regulatory requirements. We may modify or revise the Privacy Policy from time to time. In the event You continue to use the Website and Our Services after any update in the Privacy Policy, Your use of the Website shall be automatically subject to such updated privacy policy. Your continued Usage of Services or access of the Website post any amendment would deem to mean that You accept and agree to the revised Privacy Policy."
+          "text": "This Privacy Policy is subject to modification based on changes in the business, legal and regulatory requirements.  We may modify or revise the Privacy Policy from time to time. In the event You continue to use the Website and Our Services after any update in the Privacy Policy, Your use of the Website shall be automatically subject to such updated privacy policy. Your continued Usage of Services or access of the Website post any amendment would deem to mean that You accept and agree to the revised Privacy Policy."
         }
       ]
     },
