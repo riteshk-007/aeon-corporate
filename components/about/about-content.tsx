@@ -193,7 +193,7 @@ export function AboutContent() {
         </section>
 
         {/* Expertise: services list from the client doc (30.11.2026), each opening its page */}
-        <section className={cn(wrap, sectionY)}>
+        <section className={cn(wrap, sectionY, "!pb-8")}>
           <SectionHeading
             eyebrow="OUR EXPERTISE"
             title="What We Help With."

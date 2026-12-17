@@ -28,7 +28,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const { slug } = await params
   const page = await find(slug)
   if (!page) notFound()
-  const total = page.groups.reduce((n, g) => n + g.links.length, 0)
 
   return (
     <main id="top" className="relative overflow-x-clip pb-14">
@@ -54,7 +53,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             {page.title.toLowerCase() === "services" ? "All" : page.title.replace(/\s*services$/i, "")} <span className="text-sun">Services</span>
           </h1>
           <p className="mt-3 max-w-[620px] text-[16px] leading-[1.7] text-ink/80">
-            {page.parent === page.title ? `All ${total} services, grouped by area.` : `${total} services under ${page.title}.`} Pick the one you need, or talk to our team and we will guide you.
+            {page.parent === page.title ? `Our services, grouped by area.` : `Our services under ${page.title}.`} Pick the one you need, or talk to our team and we will guide you.
           </p>
           <Link href={GET_IN_TOUCH} className={`${btnBlue} mt-6`}>
             Get in Touch <ArrowRight size={16} />

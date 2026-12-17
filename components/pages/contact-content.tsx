@@ -62,7 +62,7 @@ export function ContactContent() {
               </span>
             </>
           }
-          description="Consult with chartered accountants, company secretaries, lawyers and consultants. One-to-one guidance across business consulting, compliance, tax and more."
+          description="Consult with chartered accountants, company secretaries, lawyers and consultants. One-to-one guidance across business consulting, compliance, tax, valuation and more."
           actions={
             <Link href="#quick-support" className={btnBlue}>
               Send a message <ArrowRight size={16} />
