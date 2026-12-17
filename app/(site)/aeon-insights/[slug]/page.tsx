@@ -181,12 +181,12 @@ export default async function ArticlePage({ params }: Props) {
           <span className="text-[12px] font-semibold tracking-[.2em] text-mute uppercase">{kind.label}</span>
         </div>
 
-        <div className="mx-auto mt-10 max-w-[820px]">
+        <div className="relative left-1/2 mt-10 w-screen -translate-x-1/2 px-4 sm:px-8 lg:px-12">
           <div className="border-y border-line py-6">
             <ShareBar url={url} title={article.title} />
           </div>
 
-          <aside aria-labelledby="author" className="mt-8 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_14px_36px_rgba(11,27,77,.08)]">
+          <aside aria-labelledby="author" className="mt-8 overflow-hidden border border-line bg-white shadow-[0_14px_36px_rgba(11,27,77,.08)]">
             <span aria-hidden="true" className="block h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
             <div className="p-7 max-[560px]:p-5">
               <h2 id="author" className="text-[18px] font-extrabold text-ink">About the Author</h2>
@@ -204,19 +204,19 @@ export default async function ArticlePage({ params }: Props) {
               <Link href="/about" className={cn(btnOutline, "mt-5")}>
                 About Aeon Corporate <ArrowRight size={16} />
               </Link>
-              <p className="mt-6 flex items-center gap-3 border-t border-line pt-5 text-[13.5px] text-mute">
-                <Image src="/photos/team/dev-kumar-panda.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover object-top" />
-                <span>
+              <p className="mt-6 flex items-center justify-end gap-3 border-t border-line pt-5 text-[13.5px] text-mute">
+                <span className="text-right">
                   Reviewed by
-                  <strong className="flex items-center gap-1 text-[14.5px] text-ink">
+                  <strong className="flex items-center justify-end gap-1 text-[14.5px] text-ink">
                     Dev Kumar Panda <BadgeCheck size={16} className="text-brand" />
                   </strong>
                 </span>
+                <Image src="/photos/team/dev-kumar-panda.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover object-top" />
               </p>
             </div>
           </aside>
 
-          <aside aria-labelledby="questions" className="mt-8 rounded-2xl bg-[linear-gradient(135deg,#eaf3ff,#cfe5ff_60%,#dcebff)] p-7 max-[560px]:p-5">
+          <aside aria-labelledby="questions" className="mt-8 bg-[linear-gradient(135deg,#eaf3ff,#cfe5ff_60%,#dcebff)] p-7 max-[560px]:p-5">
             <h2 id="questions" className="text-[22px] font-extrabold tracking-[-0.02em] text-brand">Questions about this topic?</h2>
             <p className="mt-2 text-[15px] text-ink/75">Tell us what you are working on and we will connect to our expert.</p>
             <Link href={GET_IN_TOUCH} className={cn(btnBlue, "mt-5")}>
