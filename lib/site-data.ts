@@ -178,10 +178,10 @@ export const MORE_MENU = [
  * Social profiles. TODO(client): add each profile URL; an icon without a URL shows but is not clickable.
  */
 export const SOCIALS: { key: "facebook" | "x" | "instagram" | "linkedin" | "youtube"; label: string; href: string }[] = [
-  { key: "linkedin", label: "LinkedIn", href: "" },
+  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/aeon-corporate" },
   { key: "facebook", label: "Facebook", href: "" },
   { key: "instagram", label: "Instagram", href: "" },
-  { key: "x", label: "X", href: "" },
+  { key: "x", label: "X", href: "https://x.com/aeoncorporate" },
   { key: "youtube", label: "YouTube", href: "" },
 ]
 
