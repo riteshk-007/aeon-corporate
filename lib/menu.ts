@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto"
 import { unstable_cache } from "next/cache"
 import { z } from "zod"
 import { db } from "@/lib/db"
-import { navMenus } from "@/lib/site-data"
+import { withRetry } from "@/lib/db-retry"
+import { MORE_MENU } from "@/lib/site-data"
 import { isSafeHref } from "@/lib/site-pages"
 
 export type MenuLink = { label: string; href: string }
@@ -37,65 +38,64 @@ export const menuSchema = z.object({
 })
 export type MenuInput = z.infer<typeof menuSchema>
 
-/** Used until the admin saves a menu, so the header never goes empty. */
+/** Used when no menu is saved or the database cannot be reached, so the header never goes empty. */
 export function fallbackMenu(): MenuTop[] {
-  return navMenus
-    .filter((m) => m.label !== "Company")
-    .map((m) => ({
-      label: m.label,
-      href: "/#services",
-      categories: [
-        {
-          label: m.label,
-          href: "",
-          links: m.links.map((l) => ({ label: l, href: "/#explorer" })),
-        },
-      ],
-    }))
+  const plain = (label: string, href: string): MenuTop => ({ label, href, categories: [] })
+  return [
+    plain("About Us", "/about"),
+    plain("Services", "/categories/services"),
+    plain("Startup", "/categories/startup"),
+    plain("Finance Advisory", "/categories/finance-advisory"),
+    plain("Contact Us", "/contact-us"),
+    { label: "More", href: "", categories: MORE_MENU.map((c) => ({ ...c, links: [...c.links] })) },
+  ]
 }
 
+/** Throws when the database cannot be read, so that a failure is never cached as the menu. */
 async function readMenu(): Promise<MenuTop[]> {
+  const tops = await db.menuItem.findMany({
+    where: { parentId: null, isActive: true },
+    orderBy: { sortOrder: "asc" },
+    include: {
+      children: {
+        where: { isActive: true },
+        orderBy: { sortOrder: "asc" },
+        include: { children: { where: { isActive: true }, orderBy: { sortOrder: "asc" } } },
+      },
+    },
+  })
+  if (tops.length === 0) return fallbackMenu()
+  // A link to a page that is not published yet quietly opens Contact Us.
+  const live = new Set(
+    (await db.service.findMany({ where: { isPublished: true }, select: { slug: true } })).map((s) => s.slug),
+  )
+  const resolve = (h: string | null) => {
+    const href = h ?? ""
+    const m = /^\/services\/([^/?#]+)/.exec(href)
+    return m && !live.has(m[1]) ? "/contact-us" : href
+  }
+  return tops.map((t) => ({
+    label: t.label,
+    href: resolve(t.href),
+    categories: t.children.map((c) => ({
+      label: c.label,
+      href: resolve(c.href),
+      links: c.children.filter((l) => l.href !== "/work-at-aeon").map((l) => ({ label: l.label, href: resolve(l.href) })),
+    })),
+  }))
+}
+
+/** Cached for the public site (60s) and cleared when admin saves (tag "menu"). Not cached in development. */
+const cachedMenu = unstable_cache(readMenu, ["site-menu"], { tags: ["menu"], revalidate: 60 })
+export async function getMenu(): Promise<MenuTop[]> {
   if (!process.env.DATABASE_URL) return fallbackMenu()
   try {
-    const tops = await db.menuItem.findMany({
-      where: { parentId: null, isActive: true },
-      orderBy: { sortOrder: "asc" },
-      include: {
-        children: {
-          where: { isActive: true },
-          orderBy: { sortOrder: "asc" },
-          include: { children: { where: { isActive: true }, orderBy: { sortOrder: "asc" } } },
-        },
-      },
-    })
-    if (tops.length === 0) return fallbackMenu()
-    // A link to a page that is not published yet quietly opens Contact Us.
-    const live = new Set(
-      (await db.service.findMany({ where: { isPublished: true }, select: { slug: true } })).map((s) => s.slug),
-    )
-    const resolve = (h: string | null) => {
-      const href = h ?? ""
-      const m = /^\/services\/([^/?#]+)/.exec(href)
-      return m && !live.has(m[1]) ? "/contact-us" : href
-    }
-    return tops.map((t) => ({
-      label: t.label,
-      href: resolve(t.href),
-      categories: t.children.map((c) => ({
-        label: c.label,
-        href: resolve(c.href),
-        links: c.children.filter((l) => l.href !== "/work-at-aeon").map((l) => ({ label: l.label, href: resolve(l.href) })),
-      })),
-    }))
+    return await withRetry(() => (process.env.NODE_ENV === "production" ? cachedMenu() : readMenu()))
   } catch (error) {
     console.error("[menu] could not load", error)
     return fallbackMenu()
   }
 }
-
-/** Cached for the public site (60s) and cleared when admin saves (tag "menu"). Not cached in development. */
-const cachedMenu = unstable_cache(readMenu, ["site-menu"], { tags: ["menu"], revalidate: 60 })
-export const getMenu = () => (process.env.NODE_ENV === "production" ? cachedMenu() : readMenu())
 
 /** Whole tree for the admin editor (includes hidden items). */
 export async function readMenuForAdmin(): Promise<MenuInput["tops"]> {

@@ -190,24 +190,34 @@ export function SiteHeader({ menu }: { menu: MenuTop[] }) {
                   if (e.key === "Escape") closeNow()
                 }}
               >
-                <Link
-                  href={topHref({ label, href, categories }) || href || "/#services"}
-                  onClick={closeNow}
-                  aria-haspopup="true"
-                  aria-expanded={openNav === label}
-                  className={cn(
-                    "relative inline-flex items-center gap-1 px-2.5 py-2 text-[13.5px] font-extrabold tracking-[.04em] max-[1279px]:px-1.5 max-[1279px]:text-[12.5px] max-[1279px]:tracking-[.02em] whitespace-nowrap uppercase transition-colors duration-200 after:absolute after:inset-x-2.5 after:-bottom-[3px] after:h-[3px] after:origin-left after:rounded-full after:bg-sun after:transition-transform after:duration-200",
-                    activeTop === label && "rounded-md bg-[#dcebff]",
-                    activeTop !== label && "rounded-md",
-                    activeTop === label ? "text-brand after:scale-x-0" : openNav === label || hoverNav === label ? "text-brand after:scale-x-100" : "text-ink/80 after:scale-x-0",
-                  )}
-                >
-                  <span className="relative">{label}</span>
-                  <ChevronDown
-                    size={14}
-                    className={cn("relative transition-transform duration-200", openNav === label && "rotate-180")}
-                  />
-                </Link>
+                {/* A menu without a page of its own (More) only opens its list; clicking it goes nowhere. */}
+                {(() => {
+                  const to = topHref({ label, href, categories }) || href
+                  const trigger = {
+                    "aria-haspopup": true,
+                    "aria-expanded": openNav === label,
+                    className: cn(
+                      "relative inline-flex items-center gap-1 px-2.5 py-2 text-[13.5px] font-extrabold tracking-[.04em] max-[1279px]:px-1.5 max-[1279px]:text-[12.5px] max-[1279px]:tracking-[.02em] whitespace-nowrap uppercase transition-colors duration-200 after:absolute after:inset-x-2.5 after:-bottom-[3px] after:h-[3px] after:origin-left after:rounded-full after:bg-sun after:transition-transform after:duration-200",
+                      activeTop === label && "rounded-md bg-[#dcebff]",
+                      activeTop !== label && "rounded-md",
+                      activeTop === label ? "text-brand after:scale-x-0" : openNav === label || hoverNav === label ? "text-brand after:scale-x-100" : "text-ink/80 after:scale-x-0",
+                    ),
+                  }
+                  const content = (
+                    <>
+                      <span className="relative">{label}</span>
+                      <ChevronDown
+                        size={14}
+                        className={cn("relative transition-transform duration-200", openNav === label && "rotate-180")}
+                      />
+                    </>
+                  )
+                  return to ? (
+                    <Link href={to} onClick={closeNow} {...trigger}>{content}</Link>
+                  ) : (
+                    <button type="button" onClick={() => openMenu(label)} {...trigger}>{content}</button>
+                  )
+                })()}
                 {/* Menus with a single group open as a small list under the item instead of the wide panel */}
                 {small && (
                   <div

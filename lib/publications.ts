@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache"
 import { z } from "zod"
 import { db } from "@/lib/db"
+import { withRetry } from "@/lib/db-retry"
 import { ApiError } from "@/lib/auth/request"
 import { sanitizeRich } from "@/lib/rich-text"
 import { headObject, ownsKey, publicUrl } from "@/lib/storage"
@@ -18,33 +19,36 @@ export type PublicPublication = {
   publishedAt: string
 }
 
+/** Throws when the database cannot be read, so that an empty list is never cached after a failure. */
 async function readPublished(): Promise<PublicPublication[]> {
+  const rows = await db.publication.findMany({
+    where: { isPublished: true },
+    orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+  })
+  return rows.map((r) => ({
+    slug: r.slug,
+    type: r.type as PublicationType,
+    title: r.title,
+    category: r.category,
+    excerpt: r.excerpt,
+    bodyHtml: r.bodyHtml,
+    coverUrl: r.coverUrl,
+    fileUrl: r.fileUrl,
+    publishedAt: r.publishedAt.toISOString(),
+  }))
+}
+
+/** Published items, newest first; cleared on every admin change (tag "insights"). */
+const cached = unstable_cache(readPublished, ["publications"], { tags: ["insights"], revalidate: 300 })
+export async function getPublications() {
   if (!process.env.DATABASE_URL) return []
   try {
-    const rows = await db.publication.findMany({
-      where: { isPublished: true },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-    })
-    return rows.map((r) => ({
-      slug: r.slug,
-      type: r.type as PublicationType,
-      title: r.title,
-      category: r.category,
-      excerpt: r.excerpt,
-      bodyHtml: r.bodyHtml,
-      coverUrl: r.coverUrl,
-      fileUrl: r.fileUrl,
-      publishedAt: r.publishedAt.toISOString(),
-    }))
+    return await withRetry(() => (process.env.NODE_ENV === "production" ? cached() : readPublished()))
   } catch (error) {
     console.error("[insights] could not load", error)
     return []
   }
 }
-
-/** Published items, newest first; cleared on every admin change (tag "insights"). */
-const cached = unstable_cache(readPublished, ["publications"], { tags: ["insights"], revalidate: 300 })
-export const getPublications = () => (process.env.NODE_ENV === "production" ? cached() : readPublished())
 
 /** A file field sent by the admin form: a new upload (key) or the unchanged existing one. */
 const uploaded = z.object({ key: z.string().min(1).max(300) }).nullable().optional()
