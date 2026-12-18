@@ -744,7 +744,7 @@ export default function Page() {
         </div>
 
         {/* "All Services Under One Roof" (client doc 30.11.2026), coded so it stays sharp and responsive */}
-        <ServicesRoof className="col-span-full" />
+        <ServicesRoof className="col-span-full" headline={false} />
       </section>
 
 

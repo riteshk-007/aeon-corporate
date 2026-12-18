@@ -20,8 +20,8 @@ const TILES: { icon: string; title: string; to: { category?: string; section?: s
   { icon: "network", title: "Outsourcing & Business Support", to: { href: "/#outsourcing" } },
 ]
 
-/** Six beams run from the tiles into one Aeon hub, with the headline under it. */
-function RoofHub() {
+/** Six beams run from the tiles into one Aeon hub, with an optional headline under it. */
+function RoofHub({ headline }: { headline: boolean }) {
   const reduced = useReducedMotion()
   return (
     <motion.div initial="off" whileInView="on" viewport={{ once: true, amount: 0.3 }} className="relative flex flex-col items-center">
@@ -67,19 +67,21 @@ function RoofHub() {
         <Image src="/brand/aeon-bullet.png" alt="" width={48} height={48} className="size-12 max-[560px]:size-10" />
       </motion.span>
 
-      <motion.p
-        variants={{ off: { opacity: 0, y: 16 }, on: { opacity: 1, y: 0 } }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="mt-6 rounded-full border border-white bg-white/75 px-10 py-4 text-center text-[clamp(20px,2.9vw,36px)] leading-tight font-extrabold tracking-[-0.03em] text-ink shadow-[0_20px_45px_rgba(11,27,77,.12)] backdrop-blur max-[560px]:mt-4 max-[560px]:rounded-2xl max-[560px]:px-5 max-[560px]:py-3"
-      >
-        All Services Under{" "}
-        <span className="relative whitespace-nowrap text-sun">
-          One Roof
-          <svg aria-hidden="true" viewBox="0 0 100 16" preserveAspectRatio="none" className="absolute -top-2 left-0 h-2.5 w-full">
-            <path d="M2 14 L50 3 L98 14" fill="none" stroke="#0248A9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          </svg>
-        </span>
-      </motion.p>
+      {headline && (
+        <motion.p
+          variants={{ off: { opacity: 0, y: 16 }, on: { opacity: 1, y: 0 } }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+          className="mt-6 rounded-full border border-white bg-white/75 px-10 py-4 text-center text-[clamp(20px,2.9vw,36px)] leading-tight font-extrabold tracking-[-0.03em] text-ink shadow-[0_20px_45px_rgba(11,27,77,.12)] backdrop-blur max-[560px]:mt-4 max-[560px]:rounded-2xl max-[560px]:px-5 max-[560px]:py-3"
+        >
+          All Services Under{" "}
+          <span className="relative whitespace-nowrap text-sun">
+            One Roof
+            <svg aria-hidden="true" viewBox="0 0 100 16" preserveAspectRatio="none" className="absolute -top-2 left-0 h-2.5 w-full">
+              <path d="M2 14 L50 3 L98 14" fill="none" stroke="#0248A9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </span>
+        </motion.p>
+      )}
     </motion.div>
   )
 }
@@ -146,7 +148,7 @@ export function ServicesHex() {
   )
 }
 
-export function ServicesRoof({ className }: { className?: string }) {
+export function ServicesRoof({ className, headline = true }: { className?: string; headline?: boolean }) {
   const links = useMenuLinks()
   const hrefOf = (t: (typeof TILES)[number]["to"]) =>
     t.href ?? (t.section ? links.section(t.section) : links.category(t.category ?? ""))
@@ -177,7 +179,7 @@ export function ServicesRoof({ className }: { className?: string }) {
           </li>
         ))}
       </ul>
-      <RoofHub />
+      <RoofHub headline={headline} />
     </div>
   )
 }
