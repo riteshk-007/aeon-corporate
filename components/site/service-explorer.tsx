@@ -103,7 +103,15 @@ export function ServiceExplorer() {
           <SectionHeading
             eyebrow="SERVICE EXPLORER"
             title="One Destination for Your Business Requirements."
-            description="Three separate practices. Choose one, then a group, then the service you need."
+            description={
+              <>
+                Three separate practices. Choose one
+                <ArrowRight aria-label="then" size={17} strokeWidth={2.75} className="mx-1.5 inline align-[-3px] text-sun" />
+                a group
+                <ArrowRight aria-label="then" size={17} strokeWidth={2.75} className="mx-1.5 inline align-[-3px] text-sun" />
+                the service you need.
+              </>
+            }
           />
           <Link href={GET_IN_TOUCH} className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-[14px] font-bold text-white shadow-[0_10px_23px_rgba(2,72,169,.22)] transition hover:-translate-y-0.5 hover:bg-[#01398a]">
             Not sure? Ask an expert <ArrowUpRight size={16} />

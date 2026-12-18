@@ -18,9 +18,11 @@ type PageHeroProps = {
   crumbs: { label: string; href?: string }[]
   eyebrow: string
   title: React.ReactNode
+  /** Text starts at the top instead of centring on a tall visual, and the whole hero is kept to one screen. */
+  fitScreen?: boolean
   /** smaller heading, for a long title that should stay on two lines */
   compactTitle?: boolean
-  description: string
+  description: React.ReactNode
   actions?: React.ReactNode
   chips?: string[]
   /** Replaces the picture with any content (e.g. a diagram). */
@@ -57,7 +59,7 @@ const iconSpots = [
  * an edge-to-edge sky gradient like the home hero, text on the left, picture on the right, with an
  * orange-to-blue accent line at the bottom.
  */
-export function PageHero({ crumbs, eyebrow, title, compactTitle, description, actions, chips, image, visual, note, icons = ["network", "expert", "approved"], below }: PageHeroProps) {
+export function PageHero({ crumbs, eyebrow, title, fitScreen, compactTitle, description, actions, chips, image, visual, note, icons = ["network", "expert", "approved"], below }: PageHeroProps) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const parallax = useTransform(scrollYProgress, [0, 1], [0, 70])
@@ -80,7 +82,7 @@ export function PageHero({ crumbs, eyebrow, title, compactTitle, description, ac
           mx.set((e.clientX - r.left) / r.width - 0.5)
           my.set((e.clientY - r.top) / r.height - 0.5)
         }}
-        className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#8fbcf6_0%,#c9dffc_46%,#f6efe0_100%)] pt-[120px] pb-16 min-[1025px]:pt-[132px] min-[1025px]:pb-10 max-[1024px]:pt-[104px] max-[560px]:pt-[92px] max-[560px]:pb-10"
+        className={cn("relative isolate overflow-hidden bg-[linear-gradient(180deg,#8fbcf6_0%,#c9dffc_46%,#f6efe0_100%)] pt-[120px] pb-16 min-[1025px]:pt-[132px] min-[1025px]:pb-10 max-[1024px]:pt-[104px] max-[560px]:pt-[92px] max-[560px]:pb-10", fitScreen && "min-[1025px]:pb-5 max-[1024px]:pb-6 max-[560px]:pb-6")}
       >
         {/* decoration */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,72,169,.18)_1.4px,transparent_2px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_50%_80%_at_85%_45%,black,transparent_75%)]" />
@@ -103,8 +105,8 @@ export function PageHero({ crumbs, eyebrow, title, compactTitle, description, ac
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#0248A9,#00b4ff,#FD6902)]" />
 
         <div className={cn(wrap, "relative z-[1]")}>
-          <div className={cn("grid items-center gap-10 max-[1024px]:grid-cols-1 max-[1024px]:gap-8", image?.large ? "grid-cols-[0.74fr_1.26fr]" : "grid-cols-[0.92fr_1.08fr]")}>
-            <div className="max-[1024px]:text-center">
+          <div className={cn("grid items-center gap-10 max-[1024px]:grid-cols-1 max-[1024px]:gap-8", fitScreen && "min-[1025px]:items-start max-[1024px]:gap-4", image?.large ? "grid-cols-[0.74fr_1.26fr]" : "grid-cols-[0.92fr_1.08fr]")}>
+            <div className={cn("max-[1024px]:text-center", fitScreen && "min-[1025px]:pt-3 max-[560px]:[&_nav]:mb-3 max-[560px]:[&_p]:mt-2")}>
               <motion.nav
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}

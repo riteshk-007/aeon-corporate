@@ -6,9 +6,9 @@ import { PUBLICATION_TYPES, formatDate, publicationHref } from "@/lib/publicatio
 import { cn } from "@/lib/utils"
 
 const TAG = {
-  article: { icon: FileText, tone: "bg-[#e6effd] text-brand" },
+  article: { icon: FileText, tone: "bg-[#fff1e6] text-[#c24e00]" },
   newsletter: { icon: Mail, tone: "bg-[#fff1e6] text-[#c24e00]" },
-  ebook: { icon: BookOpen, tone: "bg-[#e8e9f3] text-ink" },
+  ebook: { icon: BookOpen, tone: "bg-[#fff1e6] text-[#c24e00]" },
 }
 
 /**

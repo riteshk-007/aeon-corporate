@@ -44,21 +44,23 @@ export function TeamGrid({ members }: { members: Member[] }) {
       {/* Rest of the team */}
       <ul className="mt-5 grid grid-cols-4 gap-4 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
         {rest.map((m, i) => (
-          <li key={m.name + i} className="group flex flex-col overflow-hidden rounded-lg bg-white pb-6 text-center shadow-[0_14px_36px_rgba(11,27,77,.07)] ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_rgba(2,72,169,.14)]">
+          <li key={m.name + i} className="group flex flex-col overflow-hidden rounded-lg bg-white pb-3 text-center shadow-[0_14px_36px_rgba(11,27,77,.07)] ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_rgba(2,72,169,.14)]">
             {/* rectangle portrait across the card */}
             <div className="aspect-[4/4.3] w-full overflow-hidden bg-[linear-gradient(160deg,#eaf3ff,#cfe5ff)]">
               <Photo m={m} className="size-full transition duration-500 group-hover:scale-105" />
             </div>
             <span aria-hidden="true" className={`block h-1 w-full ${i % 2 ? "bg-sun" : "bg-brand"}`} />
-            <b className="mt-4 px-5 text-[19px] leading-tight tracking-[-0.02em] text-brand">{m.name}</b>
-            {/* same shape on every card: role and experience, then two lines of focus */}
-            <p className="mt-1.5 px-4 text-[13.5px] font-semibold text-ink/70">{m.role}{m.card && <> with {m.card.years} years of experience</>}</p>
-            <p className="mt-2 mb-1 line-clamp-2 min-h-[46px] px-4 text-[14px] leading-[1.65] text-mute">{m.card?.focus ?? m.brief}</p>
+            <b className="mt-3 px-5 text-[19px] leading-tight tracking-[-0.02em] text-brand">{m.name}</b>
+            {/* only the designation is blue; experience and areas of focus run on in normal text */}
+            <b className="mt-0.5 px-3 text-[14.5px] font-extrabold text-brand">{m.role}</b>
+            <p className="mt-0.5 px-2.5 text-[13.5px] leading-[1.5] text-mute">
+              {m.card ? `with over ${m.card.years.replace("+", "")} years of experience in ${m.card.focus} and\u00a0more\u00a0...` : m.brief}
+            </p>
             <button
               type="button"
               onClick={() => setOpen(m)}
               disabled={m.profile.length === 0}
-              className="mt-auto px-5 pt-4 text-[16.5px] font-extrabold text-sun hover:underline disabled:text-mute disabled:no-underline"
+              className="mt-auto self-end px-4 pt-1.5 text-[15.5px] font-extrabold text-sun hover:underline disabled:text-mute disabled:no-underline"
             >
               {m.profile.length ? "View profile →" : "Profile coming soon"}
             </button>

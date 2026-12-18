@@ -15,7 +15,7 @@ export function NotFoundView() {
       <SectionShapes variant="a" />
       <div className={`${wrap} relative`}>
         <Image
-          src="/illustrations/not-found.png"
+          src="/illustrations/not-found.webp"
           alt="Two advisors searching for a missing puzzle piece in a large 404"
           width={1120}
           height={460}

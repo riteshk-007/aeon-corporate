@@ -37,14 +37,14 @@ function Bubble({ s, i, size = "lg" }: { s: (typeof STEPS)[number]; i: number; s
       <span
         className={cn(
           "grid place-items-center rounded-full ring-[6px] ring-white shadow-[0_14px_30px_rgba(11,27,77,.22)] transition duration-300 group-hover:scale-110 motion-reduce:transition-none",
-          size === "lg" ? "size-[84px]" : "size-14",
+          size === "lg" ? "size-[68px]" : "size-14",
         )}
         style={{ background: `linear-gradient(135deg, ${s.from}, ${s.to})` }}
       >
-        <ColorIcon name={s.icon} size={size === "lg" ? 38 : 26} tone="white" />
+        <ColorIcon name={s.icon} size={size === "lg" ? 30 : 26} tone="white" />
       </span>
       <span
-        className={cn("absolute grid place-items-center rounded-full bg-white font-black shadow-[0_4px_10px_rgba(11,27,77,.2)]", size === "lg" ? "-top-1 -right-1 size-8 text-[14px]" : "-top-1.5 -right-1.5 size-6 text-[11px]")}
+        className={cn("absolute grid place-items-center rounded-full bg-white font-black shadow-[0_4px_10px_rgba(11,27,77,.2)]", size === "lg" ? "-top-1 -right-1 size-7 text-[13px]" : "-top-1.5 -right-1.5 size-6 text-[11px]")}
         style={{ color: s.to }}
       >
         {i + 1}
@@ -62,13 +62,12 @@ export function ProcessFlow() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <div className="relative mt-10 overflow-hidden rounded-3xl border border-line bg-[linear-gradient(180deg,#ffffff,#f4f8ff)] p-8 shadow-[0_24px_60px_rgba(11,27,77,.09)] max-[1100px]:p-6 max-[560px]:p-5">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,72,169,.08)_1.2px,transparent_1.8px)] [background-size:22px_22px]" />
+    <div className="relative mt-6">
 
       {/* Desktop: winding road */}
       <motion.div className="relative max-[1100px]:hidden" initial="off" whileInView="on" viewport={inView}>
-        <div className="relative h-[520px]">
-          <svg viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 top-[110px] h-[300px] w-full">
+        <div className="relative h-[420px]">
+          <svg viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 top-[110px] h-[200px] w-full">
             <defs>
               <linearGradient id="roadGrad" x1="0" x2="1">
                 <stop offset="0%" stopColor="#22c1c3" />
@@ -100,27 +99,27 @@ export function ProcessFlow() {
                 <motion.li
                   key={s.title}
                   className="group absolute flex w-[170px] -translate-x-1/2 flex-col items-center text-center"
-                  // Anchored so each dot sits exactly on the road: up-steps by their bottom (road y 200),
-                  // down-steps by their top (road y 320), whatever the title length.
-                  style={up ? { left, bottom: 520 - 208 } : { left, top: 220 }}
+                  // Anchored so each dot sits exactly on the road: up-steps by their bottom (road y 170),
+                  // down-steps by their top (road y 250), whatever the title length.
+                  style={up ? { left, bottom: 420 - 178 } : { left, top: 242 }}
                   variants={{ off: reduced ? {} : { opacity: 0, y: up ? -24 : 24, scale: 0.9 }, on: { opacity: 1, y: 0, scale: 1 } }}
                   transition={{ duration: 0.5, delay: reduced ? 0 : 0.25 + i * 0.25, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {up ? (
                     <>
-                      <b className="text-[14.5px] leading-tight font-extrabold tracking-[.01em] uppercase" style={{ color: s.to }}>{s.title}</b>
-                      <span className="mt-1 mb-3 text-[12.5px] leading-snug text-mute">{s.text}</span>
+                      <b className="text-[13.5px] leading-tight font-extrabold tracking-[.01em] uppercase" style={{ color: s.to }}>{s.title}</b>
+                      <span className="mt-0.5 mb-2 text-[12px] leading-snug text-mute">{s.text}</span>
                       <Bubble s={s} i={i} />
-                      <span aria-hidden="true" className="h-6 w-[3px] rounded-full" style={{ background: s.to }} />
+                      <span aria-hidden="true" className="h-4 w-[3px] rounded-full" style={{ background: s.to }} />
                       <span aria-hidden="true" className="size-4 rounded-full border-4 border-white" style={{ background: s.to, boxShadow: `0 0 0 3px ${s.to}33` }} />
                     </>
                   ) : (
                     <>
-                      <span aria-hidden="true" className="mt-[92px] size-4 rounded-full border-4 border-white" style={{ background: s.to, boxShadow: `0 0 0 3px ${s.to}33` }} />
-                      <span aria-hidden="true" className="h-6 w-[3px] rounded-full" style={{ background: s.to }} />
+                      <span aria-hidden="true" className="size-4 rounded-full border-4 border-white" style={{ background: s.to, boxShadow: `0 0 0 3px ${s.to}33` }} />
+                      <span aria-hidden="true" className="h-4 w-[3px] rounded-full" style={{ background: s.to }} />
                       <Bubble s={s} i={i} />
-                      <b className="mt-3 text-[14.5px] leading-tight font-extrabold tracking-[.01em] uppercase" style={{ color: s.to }}>{s.title}</b>
-                      <span className="mt-1 text-[12.5px] leading-snug text-mute">{s.text}</span>
+                      <b className="mt-2 text-[13.5px] leading-tight font-extrabold tracking-[.01em] uppercase" style={{ color: s.to }}>{s.title}</b>
+                      <span className="mt-0.5 text-[12px] leading-snug text-mute">{s.text}</span>
                     </>
                   )}
                 </motion.li>
@@ -160,7 +159,7 @@ export function ProcessFlow() {
         ))}
       </ol>
 
-      <div className="relative mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 border-t border-line pt-6 text-center text-[15.5px] text-ink/80 max-[1100px]:mt-8">
+      <div className="relative mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 border-t border-line pt-4 text-center text-[15.5px] text-ink/80 max-[1100px]:mt-8">
         <span>While there is a process flow, however we are just a call away from you.</span>
         <Link
           href={GET_IN_TOUCH}

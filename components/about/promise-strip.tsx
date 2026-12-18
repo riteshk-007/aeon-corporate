@@ -40,28 +40,28 @@ function Cell({ item, index }: { item: Promise3; index: number }) {
         x.set(e.clientX - box.left)
         y.set(e.clientY - box.top)
       }}
-      className="group relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden p-8 not-first:border-l not-first:border-brand/15 max-[900px]:min-h-0 max-[900px]:gap-5 max-[900px]:p-6 max-[900px]:not-first:border-t max-[900px]:not-first:border-l-0"
+      className="group relative flex items-center gap-4 overflow-hidden px-5 py-5 not-first:border-l not-first:border-brand/15 max-[900px]:not-first:border-t max-[900px]:not-first:border-l-0"
     >
       <motion.span aria-hidden="true" style={{ background: light }} className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       {/* soft shapes in the background */}
       <span aria-hidden="true" style={{ background: item.color }} className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full opacity-[.07] transition duration-500 group-hover:scale-125" />
-      <span aria-hidden="true" style={{ borderColor: item.color }} className="pointer-events-none absolute top-6 right-6 size-20 rounded-full border-2 border-dashed opacity-25 transition duration-700 group-hover:rotate-90" />
-      <span aria-hidden="true" style={{ background: item.color }} className="pointer-events-none absolute -bottom-8 left-1/3 size-24 rotate-45 rounded-2xl opacity-[.05]" />
+      <span aria-hidden="true" style={{ borderColor: item.color }} className="pointer-events-none absolute top-4 right-4 size-16 rounded-full border-2 border-dashed opacity-25 transition duration-700 group-hover:rotate-90" />
+      <span aria-hidden="true" style={{ background: item.color }} className="pointer-events-none absolute -bottom-8 left-1/3 size-24 rotate-45 rounded-xl opacity-[.05]" />
 
       {/* the icon sits on two tilted tiles that straighten on hover */}
-      <span className="relative block size-14">
-        <span aria-hidden="true" style={{ background: item.color }} className="absolute inset-0 rotate-12 rounded-2xl opacity-20 transition duration-500 group-hover:rotate-[24deg]" />
+      <span className="relative block size-11 shrink-0">
+        <span aria-hidden="true" style={{ background: item.color }} className="absolute inset-0 rotate-12 rounded-xl opacity-20 transition duration-500 group-hover:rotate-[24deg]" />
         <span
           style={{ color: item.color, borderColor: item.color }}
-          className="absolute inset-0 grid place-items-center rounded-2xl border-2 bg-white transition duration-500 group-hover:-rotate-6"
+          className="absolute inset-0 grid place-items-center rounded-xl border-2 bg-white transition duration-500 group-hover:-rotate-6"
         >
-          <Icon size={28} strokeWidth={1.7} />
+          <Icon size={22} strokeWidth={1.7} />
         </span>
       </span>
 
-      <p className="relative !text-left text-[15.5px] leading-relaxed text-ink/70">
+      <p className="relative min-w-0 !text-left text-[14px] leading-snug text-ink/70">
         {item.lead}
-        <b className="mt-2 block text-[clamp(22px,2.3vw,30px)] leading-[1.15] font-extrabold tracking-[-0.03em] text-brand">{item.strong}</b>
+        <b className="mt-1 block text-[clamp(18px,1.6vw,23px)] leading-[1.15] font-extrabold tracking-[-0.03em] text-brand">{item.strong}</b>
       </p>
 
       <span aria-hidden="true" style={{ background: item.color }} className="absolute bottom-0 left-0 h-1 w-14 transition-all duration-500 group-hover:w-full" />

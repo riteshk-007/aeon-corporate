@@ -81,7 +81,7 @@ export function Logo({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={light ? "/brand/aeon-logo-light.png" : "/brand/aeon-logo.png"}
+        src={light ? "/brand/aeon-logo-light.webp" : "/brand/aeon-logo.webp"}
         alt="Aeon: Corporate and Business Advisors"
         width={900}
         height={290}
@@ -149,7 +149,7 @@ export function SectionHeading({
 }: {
   eyebrow: string
   title: string
-  description?: string
+  description?: React.ReactNode
   light?: boolean
 }) {
   return (

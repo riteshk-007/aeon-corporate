@@ -91,7 +91,7 @@ export function ReviewsContent() {
             "Compliance",
           ]}
           image={{
-            src: "/illustrations/about-team.png",
+            src: "/illustrations/about-team.webp",
             alt: "Illustration of clients and consultants reviewing documents together",
             width: 900,
             height: 900,

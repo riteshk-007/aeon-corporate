@@ -24,7 +24,9 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Serve the files in /public as they are. Vercel's resizing service has a monthly limit; once it was
+    // used up, pictures stopped loading on the live site (402 errors). Keep new images small before adding them.
+    unoptimized: true,
   },
   // The old "Work at Aeon" page now lives on the Careers page.
   async redirects() {

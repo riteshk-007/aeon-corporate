@@ -205,7 +205,7 @@
   @media (min-width: 561px) {
     .site-copy :where(main, footer) :where(p, .article-body li):not(:where([class*="text-center"], [class*="text-center"] *, [class*="text-right"], [class*="text-right"] *, [class*="font-extrabold"], [class*="font-black"])) {
       text-align: justify;
-      hyphens: auto;
+      hyphens: manual;
       text-wrap: pretty;
     }
   }

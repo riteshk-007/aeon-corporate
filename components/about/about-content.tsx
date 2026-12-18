@@ -9,7 +9,7 @@ import { PromiseStrip } from "@/components/about/promise-strip"
 import { OnlineEase } from "@/components/site/online-ease"
 import { ProcessFlow } from "@/components/about/process-flow"
 import { Business360 } from "@/components/about/business-360"
-import { ServicesHex, ServicesRoof } from "@/components/site/services-roof"
+import { ServicesHex } from "@/components/site/services-roof"
 import { TeamGrid } from "@/components/about/team-grid"
 import { team } from "@/components/about/team-data"
 import { GET_IN_TOUCH } from "@/lib/site-data"
@@ -70,6 +70,7 @@ export function AboutContent() {
     <MotionConfig reducedMotion="user">
       <main id="top" className="overflow-x-clip">
         <PageHero
+          fitScreen
           crumbs={[{ label: "About Us" }]}
           eyebrow="ABOUT AEON CORPORATE"
           title={
@@ -77,13 +78,20 @@ export function AboutContent() {
               <span className="block whitespace-nowrap">Your Business.</span> <Highlight><span className="block whitespace-nowrap">Our Expertise.</span></Highlight>
             </>
           }
-          description="Everything your business needs, all under One Roof."
-          visual={
+          description={
             <>
-              <div className="max-[639px]:hidden"><ServicesHex /></div>
-              <div className="min-[640px]:hidden"><ServicesRoof /></div>
+              Everything your business needs, all under{" "}
+              {/* an orange roof drawn over the words */}
+              <span className="relative inline-block font-bold whitespace-nowrap text-ink">
+                One Roof
+                <svg aria-hidden="true" viewBox="0 0 100 20" preserveAspectRatio="none" className="absolute -top-2 -left-[4%] h-3 w-[108%] text-sun">
+                  <path d="M3 18 L50 3 L97 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                </svg>
+              </span>
+              .
             </>
           }
+          visual={<ServicesHex />}
         />
 
         {/* Write-up from the client doc (30.11.2026) with a coded "360° Business Support" panel */}
@@ -98,7 +106,7 @@ export function AboutContent() {
               <h2 className={cn("text-brand", h2Class)}>
                 Proactive advisory. <span className="text-sun">Dedicated handholding.</span>
               </h2>
-              <div className="mt-5 grid gap-3.5 text-justify text-[16px] leading-[1.75] text-ink/75 [hyphens:auto] [text-wrap:pretty] max-[560px]:text-left">
+              <div className="mt-5 grid gap-3.5 text-justify text-[16px] leading-[1.75] text-ink/75 [text-wrap:pretty] max-[560px]:text-left">
                 <p>
                   Aeon Corporate is a tech-enabled Corporate and Business Advisory platform. We provide Proactive advisory
                   and dedicated handholding, as a <b className="text-sun">Value Integrator</b>, for Future-thinkers who are in
@@ -128,7 +136,7 @@ export function AboutContent() {
             <p className="mt-4 text-[18px] leading-snug font-bold text-brand">
               Your Trusted Partner in Legal, Financial and <span className="text-sun">Strategic Advisory</span>
             </p>
-            <div className="mt-5 grid max-w-[68ch] gap-4 text-justify text-[16px] leading-[1.85] text-ink/75 [hyphens:auto] [text-wrap:pretty] max-[560px]:text-left">
+            <div className="mt-5 grid max-w-[68ch] gap-4 text-justify text-[16px] leading-[1.85] text-ink/75 [text-wrap:pretty] max-[560px]:text-left">
               <p>
                 The Platform is an initiative lead by <b className="text-ink">Mr. Dev Kumar Panda</b> with a vision to redefine the delivery of legal and business advisory services.
               </p>

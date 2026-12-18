@@ -98,7 +98,7 @@ export function ServicesHex() {
     return { x: 50 + R * Math.cos(a), y: 50 + R * Math.sin(a) }
   })
   return (
-    <div className="mx-auto w-full max-w-[540px]">
+    <div className="mx-auto w-full max-w-[clamp(300px,calc(100svh-190px),540px)] max-[1024px]:max-w-[clamp(300px,calc(100svh-390px),540px)]">
       <div className="relative aspect-square w-full">
         <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 size-full">
           <motion.polygon
@@ -127,23 +127,20 @@ export function ServicesHex() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.25 + i * 0.09 }}
             style={{ left: `${pts[i].x}%`, top: `${pts[i].y}%` }}
-            className="absolute w-[27%] -translate-x-1/2 -translate-y-1/2"
+            className="absolute w-[27%] -translate-x-1/2 -translate-y-1/2 max-[560px]:w-[30%]"
           >
             <Link
               href={hrefOf(t.to)}
-              className="group flex flex-col items-center gap-1.5 rounded-xl border border-[#d6e4fb] bg-white/95 px-2 py-3 text-center shadow-[0_12px_28px_rgba(2,72,169,.14)] transition duration-300 hover:-translate-y-1 hover:border-brand/40 motion-reduce:transition-none"
+              className="group flex flex-col items-center gap-1.5 rounded-xl border border-[#d6e4fb] bg-white/95 px-2 py-3 text-center max-[560px]:gap-1 max-[560px]:px-1 max-[560px]:py-1.5 shadow-[0_12px_28px_rgba(2,72,169,.14)] transition duration-300 hover:-translate-y-1 hover:border-brand/40 motion-reduce:transition-none"
             >
-              <span className={cn("grid size-10 place-items-center rounded-full", i % 2 ? "bg-[linear-gradient(135deg,#ff9a52,#FD6902)]" : "bg-[linear-gradient(135deg,#1a6fe0,#0248A9)]")}>
+              <span className={cn("grid size-10 place-items-center rounded-full max-[560px]:size-7 max-[560px]:[&>*]:size-4", i % 2 ? "bg-[linear-gradient(135deg,#ff9a52,#FD6902)]" : "bg-[linear-gradient(135deg,#1a6fe0,#0248A9)]")}>
                 <ColorIcon name={t.icon} size={22} tone="white" />
               </span>
-              <b className="text-[12px] leading-tight font-extrabold text-ink group-hover:text-brand">{t.title}</b>
+              <b className="text-[12px] max-[560px]:text-[9.5px] leading-tight font-extrabold text-ink group-hover:text-brand">{t.title}</b>
             </Link>
           </motion.div>
         ))}
       </div>
-      <p className="mx-auto mt-3 w-fit rounded-full bg-white/80 px-6 py-2.5 text-[clamp(16px,1.8vw,22px)] font-extrabold tracking-[-0.02em] text-ink shadow-[0_14px_30px_rgba(11,27,77,.12)]">
-        All Services Under <span className="text-sun">One Roof</span>
-      </p>
     </div>
   )
 }

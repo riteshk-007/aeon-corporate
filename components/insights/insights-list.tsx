@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils"
 const ALL = "__all"
 
 const TAG = {
-  article: { icon: FileText, tone: "bg-[#e6effd] text-brand" },
+  article: { icon: FileText, tone: "bg-[#fff1e6] text-[#c24e00]" },
   newsletter: { icon: Mail, tone: "bg-[#fff1e6] text-[#c24e00]" },
-  ebook: { icon: BookOpen, tone: "bg-[#e8e9f3] text-ink" },
+  ebook: { icon: BookOpen, tone: "bg-[#fff1e6] text-[#c24e00]" },
 }
 
 const SORTS = [
@@ -29,7 +29,7 @@ function Row({ item }: { item: InsightItem }) {
   const { icon: Icon, tone } = TAG[item.type]
   const action = item.pdfOnly ? "Read PDF" : item.type === "article" ? "Read article" : book ? "View e-book" : "Read"
   const cls =
-    "group grid grid-cols-[260px_minmax(0,1fr)] items-stretch overflow-hidden rounded-md border border-line bg-white transition duration-200 hover:border-brand/40 hover:shadow-[0_14px_32px_rgba(11,27,77,.1)] max-[700px]:grid-cols-1"
+    "group grid grid-cols-[260px_minmax(0,1fr)] items-stretch overflow-hidden border-y border-line bg-white transition duration-200 hover:border-brand/40 hover:shadow-[0_14px_32px_rgba(11,27,77,.1)] max-[700px]:grid-cols-1"
   const body = (
     <>
       <span className="relative block min-h-[150px] overflow-hidden bg-[linear-gradient(160deg,#eaf3ff,#cfe5ff)] max-[700px]:aspect-[16/9] max-[700px]:min-h-0">

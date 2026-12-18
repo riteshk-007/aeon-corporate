@@ -220,7 +220,7 @@ export function PartnerContent() {
               </ul>
               <div className="relative mt-8 hidden max-w-[460px] min-[901px]:block">
                 <Image
-                  src="/illustrations/about-dashboard.png"
+                  src="/illustrations/about-dashboard.webp"
                   alt="Illustration of a compliance dashboard with shield and documents"
                   width={1200}
                   height={884}

@@ -15,17 +15,15 @@ import {
   Globe2,
   Mail,
   Play,
-  Quote,
   Rocket,
   Scale,
   Search,
   ShieldCheck,
   Sparkles,
-  Star,
   TrendingUp,
   X,
 } from "lucide-react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import {
   ColorIcon,
@@ -48,6 +46,7 @@ import { ServiceExplorer } from "@/components/site/service-explorer"
 import { ProcessBoard } from "@/components/site/process-board"
 import { HeroLoop } from "@/components/site/hero-loop"
 import { SectionShapes } from "@/components/site/section-shapes"
+import TestimonialMarquee from "@/components/ui/marquee-01"
 
 const explorerServices: Record<string, { title: string; description: string }[]> = {
   "Start Your Business": [
@@ -199,20 +198,20 @@ const articles = [
     title: "How businesses can prepare for their next stage of growth",
     description:
       "Practical considerations for building structured business operations.",
-    image: "/illustrations/insight-startup.png",
+    image: "/illustrations/insight-startup.webp",
   },
   {
     category: "COMPLIANCE & REGULATION",
     title: "Understanding the importance of proactive compliance",
     description: "How organized processes help businesses stay prepared.",
-    image: "/illustrations/insight-compliance.png",
+    image: "/illustrations/insight-compliance.webp",
   },
   {
     category: "SUSTAINABILITY",
     title: "Building environmental responsibility into business strategy",
     description:
       "The role of environmental thinking in modern business planning.",
-    image: "/illustrations/insight-sustainability.png",
+    image: "/illustrations/insight-sustainability.webp",
   },
 ]
 const testimonials = [
@@ -322,10 +321,6 @@ export default function Page() {
   const [query, setQuery] = useState("")
   const [showAllQuick, setShowAllQuick] = useState(false)
   const [activeCategory, setActiveCategory] = useState(categories[0])
-  const [testimonial, setTestimonial] = useState(0)
-  const [testimonialPaused, setTestimonialPaused] = useState(false)
-  const goToTestimonial = (index: number) =>
-    setTestimonial((index + testimonials.length) % testimonials.length)
   const [videoOpen, setVideoOpen] = useState(false)
   const [notice, setNotice] = useState("")
   const [searchFocused, setSearchFocused] = useState(false)
@@ -361,13 +356,10 @@ export default function Page() {
       ctrl.abort()
     }
   }, [term])
-  const currentTestimonial = testimonials[testimonial]
   const explorerRef = useRef<HTMLElement>(null)
-  const testimonialRef = useRef<HTMLElement>(null)
   const [explorerVisible, setExplorerVisible] = useState(false)
   const [explorerPaused, setExplorerPaused] = useState(false)
   const explorerTabsRef = useRef<HTMLDivElement>(null)
-  const [testimonialVisible, setTestimonialVisible] = useState(false)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -385,14 +377,11 @@ export default function Page() {
         entries.forEach((entry) => {
           const visible = entry.isIntersecting
           if (entry.target === explorerRef.current) setExplorerVisible(visible)
-          if (entry.target === testimonialRef.current)
-            setTestimonialVisible(visible)
         })
       },
       { threshold: 0.2 },
     )
     if (explorerRef.current) observer.observe(explorerRef.current)
-    if (testimonialRef.current) observer.observe(testimonialRef.current)
     return () => observer.disconnect()
   }, [])
 
@@ -895,149 +884,16 @@ export default function Page() {
         </div>
       </section>
 
-      <section
-        id="testimonials"
-        ref={testimonialRef}
-        className={cn(wrap, sectionY)}
-      >
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+      <section id="testimonials" className="py-5">
+        <div className={cn(wrap, "[&_h2]:text-[clamp(24px,2.6vw,34px)] [&_h2]:max-w-[420px] [&_h2]:leading-[1.1] [&_p]:mt-2 [&_p]:text-[14px]")}>
           <SectionHeading
             eyebrow="CLIENT EXPERIENCES"
             title="Trust Built Through Better Experiences."
             description="What our clients say about working with Aeon Corporate."
           />
         </div>
-
-        <div
-          className="mt-12 grid grid-cols-[1.25fr_0.75fr] gap-4 max-[900px]:grid-cols-1 max-[560px]:mt-8"
-          onMouseEnter={() => setTestimonialPaused(true)}
-          onMouseLeave={() => setTestimonialPaused(false)}
-        >
-          <article className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-xl bg-brand p-7 text-white max-[560px]:min-h-0 max-[560px]:rounded-lg max-[560px]:p-6">
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-10 -left-10 size-56 rounded-full bg-white/10 blur-2xl"
-            />
-            <div aria-hidden="true" className="absolute -top-20 -right-20 size-72 rounded-full border border-white/20" />
-            <div aria-hidden="true" className="absolute -top-8 -right-8 size-44 rounded-full border border-white/20" />
-            <div className="relative flex items-center justify-between">
-              <span className="grid size-12 place-items-center rounded-lg bg-white/15">
-                <Quote size={24} className="text-sun" />
-              </span>
-              <span className="flex gap-0.5 text-sun" aria-label="5 out of 5">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={16} fill="currentColor" />
-                ))}
-              </span>
-            </div>
-
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={testimonial}
-                className="relative"
-                initial={{ opacity: 0, x: 36, filter: "blur(4px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, x: -36, filter: "blur(4px)" }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <p className="mb-5 max-w-[620px] !text-left text-[clamp(16px,1.5vw,19px)] leading-[1.6] font-medium tracking-[-0.02em]">
-                  “{currentTestimonial.quote}”
-                </p>
-                <div className="flex items-center gap-3">
-                  <span className="grid size-12 place-items-center rounded-full bg-sun text-[13px] font-black text-ink">
-                    {currentTestimonial.initials}
-                  </span>
-                  <div>
-                    <b className="block text-[15px]">
-                      {currentTestimonial.name}
-                    </b>
-                    <small className="mt-0.5 block text-[13px] text-white/70">
-                      {currentTestimonial.role}
-                    </small>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="relative flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-white/70">
-                {String(testimonial + 1).padStart(2, "0")} /{" "}
-                {String(testimonials.length).padStart(2, "0")}
-              </span>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => goToTestimonial(testimonial - 1)}
-                  aria-label="Previous testimonial"
-                  className="grid size-11 place-items-center rounded-full border border-white/30 transition hover:bg-white hover:text-brand"
-                >
-                  <ArrowRight size={18} className="rotate-180" />
-                </button>
-                <button
-                  onClick={() => goToTestimonial(testimonial + 1)}
-                  aria-label="Next testimonial"
-                  className="grid size-11 place-items-center rounded-full bg-sun text-ink transition hover:bg-white"
-                >
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <div className="grid gap-3">
-            {testimonials.map((item, i) => {
-              const active = i === testimonial
-              return (
-                <button
-                  key={item.name}
-                  onClick={() => goToTestimonial(i)}
-                  aria-label={`Show review from ${item.name}`}
-                  aria-current={active}
-                  className={cn(
-                    "relative overflow-hidden rounded-lg border px-5 py-4 text-left transition duration-300 motion-reduce:transition-none",
-                    active
-                      ? "border-brand bg-white shadow-[0_18px_40px_rgba(2,72,169,.14)]"
-                      : "border-line bg-white/60 hover:border-brand/40 hover:bg-white",
-                  )}
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={cn(
-                        "grid size-11 shrink-0 place-items-center rounded-full text-xs font-black transition-colors duration-300",
-                        active
-                          ? "bg-brand text-white"
-                          : "bg-[#dcebff] text-brand",
-                      )}
-                    >
-                      {item.initials}
-                    </span>
-                    <div className="min-w-0">
-                      <b className="block text-[15px]">{item.name}</b>
-                      <small className="block truncate text-[13px] text-mute">
-                        {item.role}
-                      </small>
-                    </div>
-                  </div>
-                  <p className="mt-2 line-clamp-1 text-[13px] leading-[1.6] text-mute">
-                    “{item.quote}”
-                  </p>
-                  {active && (
-                    <span
-                      key={`progress-${testimonial}`}
-                      aria-hidden="true"
-                      onAnimationEnd={() => goToTestimonial(testimonial + 1)}
-                      style={{
-                        animationPlayState:
-                          testimonialPaused || !testimonialVisible
-                            ? "paused"
-                            : "running",
-                      }}
-                      className="absolute inset-x-0 bottom-0 h-1 origin-left animate-progress bg-[linear-gradient(90deg,#0248A9,#FD6902)] motion-reduce:animate-none"
-                    />
-                  )}
-                </button>
-              )
-            })}
-          </div>
+        <div className="mt-3">
+          <TestimonialMarquee reviews={testimonials} />
         </div>
       </section>
 
@@ -1058,10 +914,10 @@ export default function Page() {
               {/* TODO(client): final entity/brand name to be confirmed */}
               FREE FIRST CONSULTATION
             </Eyebrow>
-            <h2 className="max-w-[700px] text-[clamp(38px,5vw,68px)] leading-[.96] font-bold tracking-[-0.04em] text-white max-[560px]:text-[44px]">
+            <h2 className="text-[clamp(30px,4vw,56px)] [&>span]:block leading-[1.08] font-bold tracking-[-0.04em] text-white">
               <TwoTone text="One call. A clear plan for your next step." light />
             </h2>
-            <p className="mt-[17px] text-[13px] text-white/[.72]">
+            <p className="mt-4 max-w-[760px] !text-left text-[clamp(15px,1.4vw,18px)] leading-[1.65] font-medium text-white">
               Share your requirement and an Aeon expert will call you back within
               24 hours with the scope, documents and timeline. No obligation.
             </p>
