@@ -179,10 +179,10 @@ export const MORE_MENU = [
  */
 export const SOCIALS: { key: "facebook" | "x" | "instagram" | "linkedin" | "youtube"; label: string; href: string }[] = [
   { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/aeon-corporate" },
-  { key: "facebook", label: "Facebook", href: "" },
-  { key: "instagram", label: "Instagram", href: "" },
+  { key: "facebook", label: "Facebook", href: "https://www.facebook.com/aeoncorporate" },
+  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/aeoncorporate" },
   { key: "x", label: "X", href: "https://x.com/aeoncorporate" },
-  { key: "youtube", label: "YouTube", href: "" },
+  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@aeoncorporate" },
 ]
 
 /** Hash that opens the site-wide "Get in Touch" form from any link or button. */
