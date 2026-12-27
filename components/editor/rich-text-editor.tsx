@@ -21,6 +21,7 @@ import {
   ChevronDown, ChevronUp, Palette,
 } from "lucide-react"
 import { toast } from "sonner"
+import { uploadFile } from "@/lib/upload-client"
 import { cn } from "@/lib/utils"
 import { SearchReplace, findMatches } from "./search-replace"
 
@@ -110,29 +111,13 @@ export function RichTextEditor({
   const uploadImage = async (file: File): Promise<string | null> => {
     const cfg = uploadRef.current
     if (!cfg) return null
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Image is too large (max 5 MB)")
-      return null
-    }
     const progress = toast.loading("Uploading image…")
-    const body = new FormData()
-    body.append("file", file)
-    if (cfg.ownerId) body.append("ownerId", cfg.ownerId)
     try {
-      const res = await fetch(`/api/admin/upload?scope=${encodeURIComponent(cfg.scope)}`, {
-        method: "POST",
-        body,
-        credentials: "same-origin",
-      })
-      const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string }
-      if (!res.ok || !json.url) {
-        toast.error(json.error ?? "Upload failed", { id: progress })
-        return null
-      }
+      const { url } = await uploadFile(`/api/admin/upload?scope=${encodeURIComponent(cfg.scope)}`, file, cfg.ownerId ? { ownerId: cfg.ownerId } : {})
       toast.success("Image uploaded", { id: progress })
-      return json.url
-    } catch {
-      toast.error("Network error while uploading", { id: progress })
+      return url
+    } catch (e) {
+      toast.error((e as Error).message, { id: progress })
       return null
     }
   }
@@ -167,17 +152,25 @@ export function RichTextEditor({
       },
       handlePaste(view, event) {
         const file = Array.from(event.clipboardData?.files ?? []).find((f) => f.type.startsWith("image/"))
-        if (!file || !uploadRef.current) return false
+        // Word and Excel put a picture of the text next to the text itself: keep the text.
+        if (!file || !uploadRef.current || event.clipboardData?.getData("text/plain").trim()) return false
         void uploadImage(file).then((url) => {
-          if (url) view.dispatch(view.state.tr.replaceSelectionWith(view.state.schema.nodes.image.create({ src: url })))
+          if (url && !view.isDestroyed) view.dispatch(view.state.tr.replaceSelectionWith(view.state.schema.nodes.image.create({ src: url })))
         })
         return true
+      },
+      // Only pictures uploaded here are kept on saving, so ones pasted from elsewhere are left out at once.
+      transformPastedHTML(html) {
+        if (html.includes("data-pm-slice") || !/<img\b/i.test(html)) return html
+        toast.info("Pictures are not copied along with text. Add them with the picture button.")
+        return html.replace(/<img\b[^>]*>/gi, "")
       },
       handleDrop(view, event) {
         const file = Array.from(event.dataTransfer?.files ?? []).find((f) => f.type.startsWith("image/"))
         if (!file || !uploadRef.current) return false
+        const at = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos ?? view.state.selection.from
         void uploadImage(file).then((url) => {
-          if (url) view.dispatch(view.state.tr.replaceSelectionWith(view.state.schema.nodes.image.create({ src: url })))
+          if (url && !view.isDestroyed) view.dispatch(view.state.tr.insert(Math.min(at, view.state.doc.content.size), view.state.schema.nodes.image.create({ src: url })))
         })
         return true
       },

@@ -9,11 +9,11 @@ import type { Permission } from "@/lib/auth/permissions"
 export const runtime = "nodejs"
 
 const MAX_BYTES = 5 * 1024 * 1024
-const SCOPES: Record<string, { permission: Permission; field?: "jobId" | "serviceId" }> = {
-  job: { permission: "careers:edit", field: "jobId" },
-  service: { permission: "pages:edit", field: "serviceId" },
+const SCOPES: Record<string, { permission: Permission[]; field?: "jobId" | "serviceId" }> = {
+  job: { permission: ["careers:edit", "careers:create"], field: "jobId" },
+  service: { permission: ["pages:edit", "pages:create"], field: "serviceId" },
   /** pictures inside an article: tracked by the article text itself */
-  insight: { permission: "insights:create" },
+  insight: { permission: ["insights:edit", "insights:create"] },
 }
 
 /** Identify an image by its first bytes, not by what the browser claims. */

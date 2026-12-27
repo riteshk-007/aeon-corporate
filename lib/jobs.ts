@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { db } from "@/lib/db"
-import { deleteOwnerAssets, syncAssets } from "@/lib/assets"
+import { syncAssets } from "@/lib/assets"
 import { sanitizeRich, slugify } from "@/lib/rich-text"
 
 export const JOB_ICONS = [
@@ -46,5 +46,3 @@ export async function uniqueSlug(title: string, ignoreId?: string) {
 
 export const syncJobAssets = (jobId: string, html: string) =>
   syncAssets({ field: "jobId", id: jobId }, html)
-
-export const deleteJobAssets = (jobId: string) => deleteOwnerAssets({ field: "jobId", id: jobId })

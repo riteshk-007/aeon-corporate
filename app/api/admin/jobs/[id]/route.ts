@@ -2,10 +2,10 @@ import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
 import { audit } from "@/lib/auth/audit"
 import { apiAuth } from "@/lib/auth/guards"
+import { ownerKeys, removeUnused } from "@/lib/assets"
 import { ApiError, clientIp, readJson, route } from "@/lib/auth/request"
 import {
   cleanJob,
-  deleteJobAssets,
   jobSchema,
   syncJobAssets,
   uniqueSlug,
@@ -41,8 +41,9 @@ export const DELETE = route(async (req: Request, { params }: Ctx) => {
   const actor = await apiAuth(req, "careers:delete")
   const job = await db.job.findUnique({ where: { id } })
   if (!job) throw new ApiError(404, "Job not found")
-  await deleteJobAssets(id)
+  const files = await ownerKeys({ field: "jobId", id })
   await db.job.delete({ where: { id } })
+  await removeUnused(files)
   await audit({ actor, action: "job.delete", target: job.title, ip: clientIp(req) })
   return NextResponse.json({ ok: true })
 })

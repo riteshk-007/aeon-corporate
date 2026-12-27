@@ -1,6 +1,7 @@
 import { db } from "@/lib/db"
 import { requirePagePermission } from "@/lib/auth/guards"
 import { publicUserSelect } from "@/lib/auth/users"
+import { isPermission } from "@/lib/auth/permissions"
 import { PageHeader } from "@/components/admin/ui"
 import { UsersClient } from "./users-client"
 
@@ -31,10 +32,11 @@ export default async function UsersPage() {
         roles={roles.map((r) => ({
           id: r.id,
           name: r.name,
-          permissions: r.permissions,
+          permissions: r.permissions.filter(isPermission),
         }))}
         users={users.map((u) => ({
           ...u,
+          extraPermissions: u.extraPermissions.filter(isPermission),
           lockedUntil: u.lockedUntil?.toISOString() ?? null,
           lastLoginAt: u.lastLoginAt?.toISOString() ?? null,
           createdAt: u.createdAt.toISOString(),

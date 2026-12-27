@@ -63,7 +63,7 @@ export function NewsletterClient({ rows, canEdit, canDelete }: { rows: Subscribe
                     <span className="block text-[11.5px] text-mute">Policy v{r.policy}</span>
                   </td>
                   <td className="max-w-[180px] truncate px-4 py-3 text-mute" title={r.source}>{r.source}</td>
-                  <td className="px-4 py-3 text-mute">{new Date(r.retainUntil).toLocaleDateString("en-IN", { dateStyle: "medium" })}</td>
+                  <td className="px-4 py-3 text-mute">{new Date(r.retainUntil).toLocaleDateString("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" })}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
                       {canEdit && r.active && (

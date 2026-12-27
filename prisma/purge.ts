@@ -7,6 +7,7 @@ import "dotenv/config"
 import { db } from "../lib/db"
 import { RETENTION_DAYS } from "../lib/legal"
 import { deleteObjects } from "../lib/storage"
+import { unusedKeys } from "../lib/assets"
 import { removeResume } from "../lib/resume"
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000)
@@ -29,12 +30,14 @@ async function main() {
   // Uploads never attached to a saved job (abandoned drafts): remove from R2 too.
   const orphans = await db.asset.findMany({
     where: { jobId: null, serviceId: null, createdAt: { lt: daysAgo(1) } },
-    select: { id: true, key: true },
+    select: { key: true },
   })
-  await deleteObjects(orphans.map((a) => a.key))
-  await db.asset.deleteMany({ where: { id: { in: orphans.map((a) => a.id) } } })
+  // Pictures inside articles have no owner row either, so only remove what no saved text uses.
+  const unused = await unusedKeys(orphans.map((a) => a.key))
+  await deleteObjects(unused)
+  await db.asset.deleteMany({ where: { key: { in: unused } } })
   console.log(
-    `Purged: ${leads.count} enquiries, ${audit.count} audit rows, ${sessions.count} sessions, ${attempts.count} login attempts, ${orphans.length} unused uploads`,
+    `Purged: ${leads.count} enquiries, ${audit.count} audit rows, ${sessions.count} sessions, ${attempts.count} login attempts, ${unused.length} unused uploads`,
   )
 }
 

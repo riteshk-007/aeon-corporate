@@ -14,15 +14,8 @@ const nameSchema = z.string().trim().min(2, "Name is too short").max(80)
 const permissionList = z
   .array(z.string())
   .max(100)
-  .transform((list, ctx) => {
-    const unique = [...new Set(list)]
-    const bad = unique.filter((p) => !isPermission(p))
-    if (bad.length) {
-      ctx.addIssue({ code: "custom", message: `Unknown permission: ${bad[0]}` })
-      return z.NEVER
-    }
-    return unique as Permission[]
-  })
+  // Names of pages that no longer exist (still stored in old roles) are dropped, so the role can be saved.
+  .transform((list): Permission[] => [...new Set(list)].filter(isPermission))
 
 export const loginSchema = z.object({
   email: emailSchema,

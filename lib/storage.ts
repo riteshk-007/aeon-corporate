@@ -1,6 +1,7 @@
 import {
   DeleteObjectCommand,
   DeleteObjectsCommand,
+  GetObjectCommand,
   HeadObjectCommand,
   PutObjectCommand,
   S3Client,
@@ -94,6 +95,22 @@ export async function deleteObjects(keys: string[]) {
   )
 }
 
+/** Where one piece of a big upload waits until the last piece arrives. */
+export const tempKey = (name: string) => [prefix(), "tmp", name].filter(Boolean).join("/")
+
+export const putTemp = (key: string, body: Buffer) =>
+  s3().send(new PutObjectCommand({ Bucket: bucketName(), Key: key, Body: body, ContentType: "application/octet-stream" }))
+
+/** The content of a stored object, or null if it is not there. */
+export async function getObject(key: string) {
+  try {
+    const r = await s3().send(new GetObjectCommand({ Bucket: bucketName(), Key: key }))
+    return r.Body ? Buffer.from(await r.Body.transformToByteArray()) : null
+  } catch {
+    return null
+  }
+}
+
 /** Size and type of a stored object, or null if it is not there. */
 export async function headObject(key: string) {
   try {
@@ -103,6 +120,8 @@ export async function headObject(key: string) {
     return null
   }
 }
+
+export const RESUME_FOLDER = "resumes"
 
 /** True when the key was made by us under the given folder (so a client can't claim someone else's file). */
 export const ownsKey = (key: string, folder: string) =>

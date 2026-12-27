@@ -2,6 +2,7 @@ import { z } from "zod"
 import { db } from "@/lib/db"
 import { sanitizeRich, slugify } from "@/lib/rich-text"
 
+import { plainLists } from "@/lib/section-items"
 import { SECTION_DEFS, type SectionKey } from "@/lib/service-sections"
 
 export { SECTION_DEFS, readSections, sectionLook } from "@/lib/service-sections"
@@ -28,7 +29,7 @@ export type ServiceInput = z.infer<typeof serviceSchema>
 export const cleanService = (input: ServiceInput) => ({
   ...input,
   sections: input.sections
-    .map((s) => ({ key: s.key, html: sanitizeRich(s.html), ...(s.title ? { title: s.title } : {}), ...(s.icon ? { icon: s.icon } : {}) }))
+    .map((s) => ({ key: s.key, html: plainLists(sanitizeRich(s.html)), ...(s.title ? { title: s.title } : {}), ...(s.icon ? { icon: s.icon } : {}) }))
     .filter((s) => s.html.trim() !== ""),
   heroImageUrl: input.heroImageUrl || null,
 })

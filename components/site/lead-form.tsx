@@ -119,7 +119,7 @@ export function LeadForm({
     for (const f of fields) {
       const file = files[f.name]
       if (f.type === "file" && file) {
-        if (file.size > 5 * 1024 * 1024) next[f.name] = "File is too large (max 5 MB)"
+        if (file.size > 4 * 1024 * 1024) next[f.name] = "File is too large (max 4 MB)"
         else if (!/\.(pdf|jpe?g|png|webp)$/i.test(file.name)) next[f.name] = "Use a PDF, JPG, PNG or WebP file"
       }
     }

@@ -8,6 +8,7 @@ import { api } from "@/lib/admin-client"
 import { Badge, Card, Spinner, adminBtn, adminInput } from "@/components/admin/ui"
 import { ConfirmDialog } from "@/components/admin/confirm-dialog"
 import { MediaLightbox } from "@/components/site/media-lightbox"
+import { uploadFile } from "@/lib/upload-client"
 import { cn } from "@/lib/utils"
 
 export type AdminMedia = {
@@ -27,18 +28,11 @@ const MB = 1024 * 1024
 const fmt = (n: number) => (n >= MB ? `${(n / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
 
 /** Uploads one photo to R2 through our server (type checked there by its bytes). */
-async function uploadFile(file: File, onProgress: (pct: number) => void): Promise<Uploaded> {
+async function uploadPhoto(file: File): Promise<Uploaded> {
   if (!IMAGE_TYPES.includes(file.type)) throw new Error(`${file.name}: only JPG, PNG, WebP or GIF photos can be added`)
-  if (file.size > 8 * MB) throw new Error(`${file.name}: photo is too large (max 8 MB)`)
-  const form = new FormData()
-  form.append("file", file)
-  onProgress(30)
-  const res = await fetch("/api/admin/media/upload", { method: "POST", body: form, credentials: "same-origin" })
-  const json = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(json.error ?? "Upload failed")
-  onProgress(100)
-  return json as Uploaded
+  return uploadFile<Uploaded>("/api/admin/media/upload", file)
 }
+
 export function MediaManager({
   initial,
   canCreate,
@@ -70,19 +64,24 @@ export function MediaManager({
     if (!files?.length) return
     const list = [...files]
     setUploads((u) => [...u, ...list.map((f) => ({ name: f.name, pct: 0 }))])
+    let added = 0
     for (const file of list) {
       try {
-        const up = await uploadFile(file, (p) => setProgress(file.name, p))
+        setProgress(file.name, 30)
+        const up = await uploadPhoto(file)
+        setProgress(file.name, 90)
         const title = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim().slice(0, 120) || "Untitled"
         const res = await api<{ item: AdminMedia & { sortOrder: number } }>("POST", "/api/admin/media", { ...up, title })
-        if (res.ok) setItems((i) => [...i, { ...res.data.item, type: res.data.item.type === "video" ? "video" : "image" }])
+        if (!res.ok) continue
+        added++
+        setItems((i) => [...i, { ...res.data.item, type: res.data.item.type === "video" ? "video" : "image" }])
       } catch (e) {
         toast.error((e as Error).message)
       } finally {
         setUploads((u) => u.filter((x) => x.name !== file.name))
       }
     }
-    toast.success("Upload finished")
+    if (added) toast.success(added === 1 ? "Photo added" : `${added} photos added`)
     router.refresh()
   }
 
@@ -92,7 +91,7 @@ export function MediaManager({
     if (!id || !file) return
     setBusy(id)
     try {
-      const up = await uploadFile(file, () => {})
+      const up = await uploadPhoto(file)
       const res = await api<{ item: AdminMedia }>("PATCH", `/api/admin/media/${id}`, { replace: { type: up.type, key: up.key, mime: up.mime } }, { success: "File replaced (old file deleted from R2)" })
       if (res.ok) setItems((i) => i.map((x) => (x.id === id ? { ...x, url: res.data.item.url, type: up.type, size: res.data.item.size } : x)))
     } catch (e) {
@@ -160,7 +159,7 @@ export function MediaManager({
           </span>
           <div>
             <b className="block text-[16px]">Drop photos here</b>
-            <span className="text-[13px] text-mute">JPG, PNG, WebP or GIF, up to 8 MB each · you can pick many at once</span>
+            <span className="text-[13px] text-mute">JPG, PNG, WebP or GIF · large photos are made smaller for you · you can pick many at once</span>
           </div>
           <button type="button" onClick={() => addInput.current?.click()} className={adminBtn.primary}>
             Choose files

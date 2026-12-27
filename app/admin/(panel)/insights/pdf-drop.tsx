@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { CheckCircle2, ExternalLink, FileText, Trash2, UploadCloud } from "lucide-react"
+import { toast } from "sonner"
 import { Spinner } from "@/components/admin/ui"
 import { cn } from "@/lib/utils"
 
@@ -22,16 +23,19 @@ export function PdfDrop({
   /** the uploaded PDF, or "" when there is none yet */
   url: string
   busy: boolean
-  onFile: (file: File) => void
+  /** uploads it; false when that failed */
+  onFile: (file: File) => Promise<boolean>
   onRemove: () => void
 }) {
   const [over, setOver] = useState(false)
   const [picked, setPicked] = useState<{ name: string; size: number } | null>(null)
 
-  const take = (file?: File) => {
+  const take = async (file?: File) => {
     if (!file || busy) return
+    if (file.type !== "application/pdf") return void toast.error("Only a PDF can be attached")
+    const before = picked
     setPicked({ name: file.name, size: file.size })
-    onFile(file)
+    if (!(await onFile(file))) setPicked(before)
   }
   const input = (
     <input
@@ -41,7 +45,7 @@ export function PdfDrop({
       disabled={busy}
       className="sr-only"
       onChange={(e) => {
-        take(e.target.files?.[0])
+        void take(e.target.files?.[0])
         e.target.value = ""
       }}
     />
@@ -55,7 +59,7 @@ export function PdfDrop({
     onDrop: (e: React.DragEvent) => {
       e.preventDefault()
       setOver(false)
-      take(e.dataTransfer.files[0])
+      void take(e.dataTransfer.files[0])
     },
   }
 

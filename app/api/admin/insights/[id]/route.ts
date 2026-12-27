@@ -6,23 +6,14 @@ import { apiAuth } from "@/lib/auth/guards"
 import { ApiError, clientIp, readJson, route } from "@/lib/auth/request"
 import { assertPublishable, publicationSchema, verifyUpload } from "@/lib/publications"
 import { imageKeysIn, linkedKeysIn, slugify } from "@/lib/rich-text"
-import { deleteObjects } from "@/lib/storage"
+import { removeUnused } from "@/lib/assets"
 import { PUBLICATION_FOLDER } from "@/lib/publications-shared"
 
 export const runtime = "nodejs"
 
 type Ctx = { params: Promise<{ id: string }> }
 
-/** Removes files that nothing uses any more. A failure here never undoes the save. */
-async function removeFiles(keys: (string | null)[]) {
-  const wanted = [...new Set(keys.filter((k): k is string => Boolean(k)))]
-  // Never remove a file another item (or this one, after saving) still uses.
-  const rows = wanted.length ? await db.publication.findMany({ select: { coverKey: true, fileKey: true, bodyHtml: true } }) : []
-  const list = wanted.filter((k) => !rows.some((r) => r.coverKey === k || r.fileKey === k || r.bodyHtml.includes(k)))
-  if (!list.length) return
-  await deleteObjects(list).catch((e) => console.error("[insights] delete files", e))
-  await db.asset.deleteMany({ where: { key: { in: list } } })
-}
+const removeFiles = (keys: (string | null)[]) => removeUnused(keys.filter((k): k is string => Boolean(k)))
 
 export const PATCH = route(async (req: Request, { params }: Ctx) => {
   const { id } = await params

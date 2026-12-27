@@ -1,5 +1,6 @@
 import { db } from "@/lib/db"
 import { requirePagePermission } from "@/lib/auth/guards"
+import { isPermission } from "@/lib/auth/permissions"
 import { PageHeader } from "@/components/admin/ui"
 import { RolesClient } from "./roles-client"
 
@@ -25,7 +26,7 @@ export default async function RolesPage() {
           name: r.name,
           description: r.description ?? "",
           isSystem: r.isSystem,
-          permissions: r.permissions,
+          permissions: r.permissions.filter(isPermission),
           users: r._count.users,
         }))}
       />

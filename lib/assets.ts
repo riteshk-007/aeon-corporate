@@ -1,9 +1,37 @@
 import { db } from "@/lib/db"
-import { deleteObjects } from "@/lib/storage"
+import { deleteObjects, keyFromUrl } from "@/lib/storage"
 import { imageKeysIn } from "@/lib/rich-text"
 
 /** Which record owns an uploaded file. */
 export type AssetOwner = { field: "jobId" | "serviceId"; id: string }
+
+/** The keys that no saved page, job, article or gallery item uses (a picture may be copied between pages). */
+export async function unusedKeys(keys: string[]) {
+  const checked = await Promise.all(
+    keys.map(async (key) => {
+      const like = `%${key}%`
+      const [row] = await db.$queryRaw<{ used: boolean }[]>`
+        SELECT EXISTS (SELECT 1 FROM "Service" WHERE "sections"::text LIKE ${like} OR "bodyHtml" LIKE ${like} OR "heroImageUrl" LIKE ${like})
+            OR EXISTS (SELECT 1 FROM "Job" WHERE "descriptionHtml" LIKE ${like})
+            OR EXISTS (SELECT 1 FROM "Publication" WHERE "bodyHtml" LIKE ${like} OR "coverUrl" LIKE ${like} OR "fileUrl" LIKE ${like})
+            OR EXISTS (SELECT 1 FROM "MediaItem" WHERE "key" = ${key}) AS used`
+      return row.used ? null : key
+    }),
+  )
+  return checked.filter((k): k is string => k !== null)
+}
+
+/** Deletes files nothing uses any more. Call it after the save or delete; a failure here never undoes that. */
+export async function removeUnused(keys: string[]) {
+  try {
+    const unused = await unusedKeys([...new Set(keys)])
+    if (!unused.length) return
+    await deleteObjects(unused)
+    await db.asset.deleteMany({ where: { key: { in: unused } } })
+  } catch (e) {
+    console.error("[assets] cleanup", e)
+  }
+}
 
 /**
  * Keep Cloudflare R2 in step with what a saved page really uses: attach newly
@@ -11,12 +39,8 @@ export type AssetOwner = { field: "jobId" | "serviceId"; id: string }
  * `urls` = every image URL the saved record refers to (body HTML, hero image...).
  */
 export async function syncAssets(owner: AssetOwner, html: string, extraUrls: (string | null | undefined)[] = []) {
-  const used = new Set(imageKeysIn(html))
-  const base = (process.env.R2_PUBLIC_URL ?? "").replace(/\/+$/, "")
-  for (const url of extraUrls) {
-    if (url && base && url.startsWith(`${base}/`)) used.add(decodeURIComponent(url.slice(base.length + 1)))
-  }
-  const keys = [...used]
+  const extra = process.env.R2_PUBLIC_URL ? extraUrls.map((u) => (u ? keyFromUrl(u) : null)).filter((k): k is string => k !== null) : []
+  const keys = [...new Set([...imageKeysIn(html), ...extra])]
   if (keys.length) {
     await db.asset.updateMany({
       where: { key: { in: keys }, jobId: null, serviceId: null },
@@ -25,17 +49,12 @@ export async function syncAssets(owner: AssetOwner, html: string, extraUrls: (st
   }
   const stale = await db.asset.findMany({
     where: { [owner.field]: owner.id, key: { notIn: keys } },
-    select: { id: true, key: true },
+    select: { key: true },
   })
-  if (stale.length) {
-    await deleteObjects(stale.map((a) => a.key))
-    await db.asset.deleteMany({ where: { id: { in: stale.map((a) => a.id) } } })
-  }
+  await removeUnused(stale.map((a) => a.key))
 }
 
-/** Remove every stored file of a record (used when it is deleted). */
-export async function deleteOwnerAssets(owner: AssetOwner) {
-  const assets = await db.asset.findMany({ where: { [owner.field]: owner.id }, select: { id: true, key: true } })
-  await deleteObjects(assets.map((a) => a.key))
-  await db.asset.deleteMany({ where: { [owner.field]: owner.id } })
+/** Every stored file of a record. Read it before deleting the record, then pass it to removeUnused. */
+export async function ownerKeys(owner: AssetOwner) {
+  return (await db.asset.findMany({ where: { [owner.field]: owner.id }, select: { key: true } })).map((a) => a.key)
 }

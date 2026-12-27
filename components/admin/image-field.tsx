@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { ImagePlus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { uploadFile } from "@/lib/upload-client"
 import { Spinner } from "@/components/admin/ui"
 
 /** Single-image picker that uploads to Cloudflare R2 through /api/admin/upload. */
@@ -24,23 +25,13 @@ export function ImageField({
   const [busy, setBusy] = useState(false)
 
   const upload = async (file: File) => {
-    if (file.size > 5 * 1024 * 1024) return void toast.error("Image is too large (max 5 MB)")
     setBusy(true)
-    const body = new FormData()
-    body.append("file", file)
-    if (ownerId) body.append("ownerId", ownerId)
     try {
-      const res = await fetch(`/api/admin/upload?scope=${encodeURIComponent(scope)}`, {
-        method: "POST",
-        body,
-        credentials: "same-origin",
-      })
-      const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string }
-      if (!res.ok || !json.url) return void toast.error(json.error ?? "Upload failed")
-      onChange(json.url)
-      toast.success("Image uploaded")
-    } catch {
-      toast.error("Network error while uploading")
+      const { url } = await uploadFile(`/api/admin/upload?scope=${encodeURIComponent(scope)}`, file, ownerId ? { ownerId } : {})
+      onChange(url)
+      toast.success("Image uploaded. Save to keep it.")
+    } catch (e) {
+      toast.error((e as Error).message)
     } finally {
       setBusy(false)
     }
@@ -53,7 +44,7 @@ export function ImageField({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={value} alt="" className="max-h-48 w-full max-w-sm rounded-xl border border-line object-cover" />
       ) : (
-        <p className="text-[13px] text-mute">No image yet. JPG, PNG, WebP or GIF, up to 5 MB.</p>
+        <p className="text-[13px] text-mute">No image yet. JPG, PNG, WebP or GIF. Large photos are made smaller for you.</p>
       )}
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" disabled={busy} onClick={() => ref.current?.click()}>

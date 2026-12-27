@@ -3,7 +3,7 @@ import { NextResponse, after } from "next/server"
 import { z } from "zod"
 import { db } from "@/lib/db"
 import { notifyAdmin, sendAcknowledgement } from "@/lib/mail"
-import { keyFromUrl, storageConfigured } from "@/lib/storage"
+import { RESUME_FOLDER, keyFromUrl, ownsKey, storageConfigured } from "@/lib/storage"
 import {
   ApiError,
   assertSameOrigin,
@@ -80,7 +80,8 @@ export const POST = route(async (req: Request) => {
 
   // A resume link is accepted only if it points at a file we stored ourselves.
   if (input.kind !== "newsletter" && input.details?.resumeUrl) {
-    const ok = storageConfigured() && keyFromUrl(input.details.resumeUrl)
+    const key = storageConfigured() ? keyFromUrl(input.details.resumeUrl) : null
+    const ok = key && ownsKey(key, RESUME_FOLDER)
     if (!ok) {
       delete input.details.resumeUrl
       delete input.details.resumeName

@@ -22,6 +22,15 @@ export function splitList(html: string, min = 3): Split | null {
   return { before: html.slice(0, m.index!), items, after: html.slice((m.index ?? 0) + m[0].length) }
 }
 
+/**
+ * The editor writes list items as <li><p>..</p></li> and may end with empty paragraphs. The service page
+ * builds its cards from plain <li>..</li>, so bring the text back to that form before it is saved.
+ */
+export const plainLists = (html: string) =>
+  html
+    .replace(/<li>\s*<p>((?:(?!<\/?p[\s>])[\s\S])*?)<\/p>\s*(?=<\/li>|<ul>|<ol[\s>])/g, "<li>$1")
+    .replace(/(?:<p>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>\s*)+$/, "")
+
 export type Group = { head: string; intro: string; items: Item[] }
 /** "Services Offered" written as titled groups: an h4, an optional paragraph and a list. */
 export function splitGroups(html: string): { before: string; groups: Group[]; after: string } | null {

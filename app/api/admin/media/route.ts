@@ -66,7 +66,7 @@ const orderSchema = z.object({ ids: z.array(z.string().min(1)).max(1000) })
 /** Save a new order: ids from first to last. */
 export const PUT = route(async (req: Request) => {
   const actor = await apiAuth(req, "media:edit")
-  const { ids } = orderSchema.parse(await readJson(req))
+  const { ids } = orderSchema.parse(await readJson(req, 60_000))
   await db.$transaction(ids.map((id, i) => db.mediaItem.updateMany({ where: { id }, data: { sortOrder: i } })))
   await audit({ actor, action: "media.reorder", target: "media", meta: { count: ids.length }, ip: clientIp(req) })
   revalidateTag("media", { expire: 0 })

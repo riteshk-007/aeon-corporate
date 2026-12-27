@@ -4,7 +4,7 @@ import { db } from "@/lib/db"
 import { audit } from "@/lib/auth/audit"
 import { apiAuth } from "@/lib/auth/guards"
 import { ApiError, clientIp, readJson, route } from "@/lib/auth/request"
-import { deleteOwnerAssets, syncAssets } from "@/lib/assets"
+import { ownerKeys, removeUnused, syncAssets } from "@/lib/assets"
 import { allHtml, cleanService, serviceSchema, uniqueServiceSlug } from "@/lib/services"
 
 export const runtime = "nodejs"
@@ -43,8 +43,9 @@ export const DELETE = route(async (req: Request, { params }: Ctx) => {
   const actor = await apiAuth(req, "pages:delete")
   const service = await db.service.findUnique({ where: { id } })
   if (!service) throw new ApiError(404, "Page not found")
-  await deleteOwnerAssets({ field: "serviceId", id })
+  const files = await ownerKeys({ field: "serviceId", id })
   await db.service.delete({ where: { id } })
+  await removeUnused(files)
   // Menu links to a deleted page would be dead; send them to Contact Us instead.
   await db.menuItem.updateMany({ where: { href: `/services/${service.slug}` }, data: { href: "/contact-us" } })
   revalidatePath(`/services/${service.slug}`)

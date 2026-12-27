@@ -73,6 +73,12 @@ export async function readJson(req: Request, maxChars = 20_000): Promise<unknown
 
 const noStore = { "Cache-Control": "no-store" }
 
+/** Our own messages are shown as written; built-in ones ("Too big: ...") also say which field is meant. */
+function friendly(issue?: ZodError["issues"][number]) {
+  if (!issue) return "Invalid input"
+  return issue.path.length && /^(Too|Invalid)/.test(issue.message) ? `${issue.path.join(" ")}: ${issue.message}` : issue.message
+}
+
 /** Wrap a route handler so errors become tidy JSON responses. */
 export function route<A extends unknown[]>(
   handler: (...args: A) => Promise<Response>,
@@ -92,7 +98,7 @@ export function route<A extends unknown[]>(
       if (error instanceof ZodError) {
         return NextResponse.json(
           {
-            error: error.issues[0]?.message ?? "Invalid input",
+            error: friendly(error.issues[0]),
             issues: error.issues.map((i) => ({
               path: i.path.join("."),
               message: i.message,

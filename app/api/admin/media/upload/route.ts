@@ -22,7 +22,7 @@ function sniff(buf: Buffer): string | null {
  * bytes. The item itself is saved afterwards with POST /api/admin/media (which re-checks the stored file).
  */
 export const POST = route(async (req: Request) => {
-  const actor = await apiAuth(req, "media:create", { multipart: true })
+  const actor = await apiAuth(req, ["media:create", "media:edit"], { multipart: true })
   if (!storageConfigured()) throw new ApiError(503, "File storage (Cloudflare R2) is not configured")
 
   const declared = Number(req.headers.get("content-length") ?? 0)

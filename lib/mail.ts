@@ -164,7 +164,14 @@ export async function notifyAdmin(
   })
   const text = `${subject}\n${intro}\n\n${shown.map(([k, v]) => `${k}: ${v}`).join("\n")}`
   try {
-    await mailer.sendMail({ from: fromAddress(), to, replyTo: replyTo || undefined, subject, text, html, attachments })
+    const mail = { from: fromAddress(), to, replyTo: replyTo || undefined, subject, text, html }
+    if (!attached) await mailer.sendMail(mail)
+    else
+      await mailer.sendMail({ ...mail, attachments }).catch((error) => {
+        // The file could not be read: the team must still hear about it (the mail has the link to the file).
+        console.error("[mail] sending without the attachment:", (error as Error).message)
+        return mailer.sendMail({ ...mail, html: html.replace("The uploaded file is attached to this email.", "The uploaded file could not be attached. Open it from the admin panel.") })
+      })
     return true
   } catch (error) {
     console.error("[mail] could not send admin notice:", (error as Error).message)

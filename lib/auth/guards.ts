@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation"
 import { getAuthUser, type AuthUser } from "@/lib/auth/session"
 import { ApiError, assertSameOrigin } from "@/lib/auth/request"
-import type { Permission } from "@/lib/auth/permissions"
+import { isPermission, type Permission } from "@/lib/auth/permissions"
 
 /** For server components and layouts under /admin. */
 export async function requireUser(
@@ -25,7 +25,8 @@ export async function requirePagePermission(permission: Permission) {
 /** For route handlers: origin check + session + (optional) permission. */
 export async function apiAuth(
   req: Request,
-  permission?: Permission,
+  /** one permission, or a list where any one of them is enough */
+  permission?: Permission | Permission[],
   options: { allowPasswordChange?: boolean; multipart?: boolean } = {},
 ): Promise<AuthUser> {
   assertSameOrigin(req, { multipart: options.multipart })
@@ -36,7 +37,7 @@ export async function apiAuth(
       code: "PASSWORD_CHANGE_REQUIRED",
     })
   }
-  if (permission && !user.permissions.includes(permission)) {
+  if (permission && ![permission].flat().some((p) => user.permissions.includes(p))) {
     throw new ApiError(403, "You do not have access to do this")
   }
   return user
@@ -46,7 +47,7 @@ export async function apiAuth(
 export function assertCanGrant(actor: AuthUser, permissions: string[]) {
   if (actor.isSuperAdmin) return
   const mine = new Set<string>(actor.permissions)
-  const denied = permissions.filter((p) => !mine.has(p))
+  const denied = permissions.filter((p) => isPermission(p) && !mine.has(p))
   if (denied.length) {
     throw new ApiError(403, "You can only grant access you have yourself", {
       denied,

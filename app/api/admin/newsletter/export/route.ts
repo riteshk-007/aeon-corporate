@@ -5,7 +5,8 @@ import { clientIp, route } from "@/lib/auth/request"
 
 export const runtime = "nodejs"
 
-const csv = (v: string) => `"${v.replace(/"/g, '""')}"`
+/** A value starting with = + - @ would run as a formula in Excel, so it gets a leading apostrophe. */
+const csv = (v: string) => `"${v.replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`
 
 /**
  * CSV of ACTIVE subscribers only (people who unsubscribed are never exported). Every export is logged

@@ -4,6 +4,7 @@ import { useState } from "react"
 import type { Editor } from "@tiptap/react"
 import { Download } from "lucide-react"
 import { toast } from "sonner"
+import { uploadFile } from "@/lib/upload-client"
 import { Field, Spinner } from "@/components/admin/ui"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -34,17 +35,14 @@ export function DownloadButtonTool({ editor, hasPdf }: { editor: Editor; hasPdf:
   const [busy, setBusy] = useState(false)
 
   const upload = async (file?: File) => {
-    if (!file) return
+    if (!file) return false
     setBusy(true)
-    const body = new FormData()
-    body.append("file", file)
     try {
-      const res = await fetch("/api/admin/insights/upload", { method: "POST", body, credentials: "same-origin" })
-      const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string }
-      if (!res.ok || !json.url) toast.error(json.error ?? "Upload failed")
-      else setHref(json.url)
-    } catch {
-      toast.error("Network error while uploading")
+      setHref((await uploadFile("/api/admin/insights/upload", file)).url)
+      return true
+    } catch (e) {
+      toast.error((e as Error).message)
+      return false
     } finally {
       setBusy(false)
     }
@@ -83,7 +81,7 @@ export function DownloadButtonTool({ editor, hasPdf }: { editor: Editor; hasPdf:
             </Field>
             {source === "upload" && (
               <Field id="dl-file" label="PDF">
-                <PdfDrop id="dl-file" url={href} busy={busy} onFile={(f) => void upload(f)} onRemove={() => setHref("")} />
+                <PdfDrop id="dl-file" url={href} busy={busy} onFile={upload} onRemove={() => setHref("")} />
               </Field>
             )}
             {source === "link" && (

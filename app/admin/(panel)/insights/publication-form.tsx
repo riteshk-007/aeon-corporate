@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { RichTextEditor } from "@/components/editor/rich-text-editor"
 import { api } from "@/lib/admin-client"
+import { uploadFile } from "@/lib/upload-client"
 import { PUBLICATION_TYPES, type PublicationType } from "@/lib/publications-shared"
 import { ImagePlus, Plus } from "lucide-react"
 import { NONE, Pick, categoryOptions } from "./pick"
@@ -55,18 +56,11 @@ export function PublicationForm({
   const label = PUBLICATION_TYPES[v.type].label.toLowerCase()
 
   const upload = async (picked: File | undefined, kind: "cover" | "file") => {
-    if (!picked) return
+    if (!picked) return false
     setBusy(true)
     const progress = toast.loading("Uploading…")
-    const body = new FormData()
-    body.append("file", picked)
     try {
-      const res = await fetch("/api/admin/insights/upload", { method: "POST", body, credentials: "same-origin" })
-      const json = (await res.json().catch(() => ({}))) as { key?: string; url?: string; error?: string }
-      if (!res.ok || !json.key || !json.url) {
-        toast.error(json.error ?? "Upload failed", { id: progress })
-        return
-      }
+      const json = await uploadFile<{ key: string; url: string }>("/api/admin/insights/upload", picked)
       if (kind === "cover") {
         setCover({ key: json.key })
         set("coverUrl", json.url)
@@ -75,8 +69,10 @@ export function PublicationForm({
         set("fileUrl", json.url)
       }
       toast.success("Uploaded. Save to keep it.", { id: progress })
-    } catch {
-      toast.error("Network error while uploading", { id: progress })
+      return true
+    } catch (e) {
+      toast.error((e as Error).message, { id: progress })
+      return false
     } finally {
       setBusy(false)
     }
@@ -219,9 +215,9 @@ export function PublicationForm({
                 <ImagePlus size={24} /> Click to add a picture
               </span>
             )}
-            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(e) => void upload(e.target.files?.[0], "cover")} className="sr-only" />
+            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(e) => { void upload(e.target.files?.[0], "cover"); e.target.value = "" }} className="sr-only" />
           </label>
-          <p className="text-[12px] text-mute">JPG, PNG or WebP, up to 8 MB, {v.type === "ebook" ? "tall like a book cover (3:4)" : "wide (16:9)"}.</p>
+          <p className="text-[12px] text-mute">JPG, PNG or WebP, {v.type === "ebook" ? "tall like a book cover (3:4)" : "wide (16:9)"}.</p>
           {v.coverUrl && (
             <button type="button" className="w-fit text-[12.5px] font-semibold text-destructive underline" onClick={() => { setCover(null); set("coverUrl", "") }}>
               Remove picture
@@ -235,7 +231,7 @@ export function PublicationForm({
             id="pub-pdf"
             url={v.fileUrl}
             busy={busy}
-            onFile={(f) => void upload(f, "file")}
+            onFile={(f) => upload(f, "file")}
             onRemove={() => { setFile(null); set("fileUrl", "") }}
           />
         </Card>

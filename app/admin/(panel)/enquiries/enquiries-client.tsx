@@ -114,7 +114,7 @@ export function EnquiriesClient({
           />
         </dl>
         <div className="mt-4 flex flex-wrap gap-2">
-          {canEdit &&
+          {canEdit && l.kind !== "newsletter" &&
             (["new", "contacted", "closed"] as const)
               .filter((s) => s !== l.status)
               .map((s) => (

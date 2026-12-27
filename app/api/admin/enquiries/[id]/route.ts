@@ -25,12 +25,13 @@ export const GET = route(async (req: Request, { params }: Ctx) => {
 
 const patchSchema = z.object({ status: z.enum(["new", "contacted", "closed"]) })
 
+/** Newsletter sign-ups are left out: their status records consent (subscribed / unsubscribed). */
 export const PATCH = route(async (req: Request, { params }: Ctx) => {
   const { id } = await params
   const actor = await apiAuth(req, "enquiries:edit")
   const { status } = patchSchema.parse(await readJson(req))
   const lead = await db.lead
-    .update({ where: { id }, data: { status } })
+    .update({ where: { id, kind: { not: "newsletter" } }, data: { status } })
     .catch(() => null)
   if (!lead) throw new ApiError(404, "Enquiry not found")
   await audit({

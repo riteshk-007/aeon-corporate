@@ -43,7 +43,9 @@ function PagePicker({
 }) {
   const known = SITE_PAGES.some((p) => p.path === value) || services.some((p) => p.path === value)
   const [custom, setCustom] = useState(value !== "" && !known)
-  const selected = custom ? CUSTOM : value
+  // A typed link must never look like "No link", also after rows were moved or deleted.
+  const isCustom = custom || (value !== "" && !known)
+  const selected = isCustom ? CUSTOM : value
   return (
     <div className="grid min-w-0 gap-1.5">
       <select
@@ -80,7 +82,7 @@ function PagePicker({
         )}
         <option value={CUSTOM}>Other link (type it)…</option>
       </select>
-      {custom && (
+      {isCustom && (
         <Input
           aria-label={`${label} (custom)`}
           disabled={disabled}
@@ -116,6 +118,7 @@ export function MenuEditor({
   const [opening, setOpening] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [dirty, setDirty] = useState(false)
+  const [rev, setRev] = useState(0)
   const ro = !canEdit
 
   const topIdx = Math.min(ti, Math.max(tops.length - 1, 0))
@@ -130,6 +133,12 @@ export function MenuEditor({
       return next
     })
     setDirty(true)
+  }
+
+  /** Moving or deleting: the page pickers start fresh, so none keeps the state of the row that was there before. */
+  const rearrange = (fn: (t: Top[]) => void) => {
+    change(fn)
+    setRev((r) => r + 1)
   }
 
   const problems = useMemo(() => {
@@ -182,7 +191,14 @@ export function MenuEditor({
       if (!saved.ok) return void setOpening(null)
     }
     router.push(`/admin/navigation/content/${target.id}`)
+    router.refresh() // so that Back shows the menu with the new link, not the old copy
   }
+
+  /** Links to other pages (About, Career, another website...) have no service page to write. */
+  const hasContent = (href: string) =>
+    services.some((p) => p.path === href)
+      ? canEditPages
+      : canEditPages && canCreatePages && canEdit && (href === "" || href === "/contact-us" || href.startsWith("/services/"))
 
   const addBulk = () => {
     const names = bulk.split("\n").map((s) => s.trim()).filter(Boolean)
@@ -240,13 +256,13 @@ export function MenuEditor({
             </label>
             <div className="grid gap-1.5 text-[13px] font-bold">
               When someone clicks the menu name, open
-              <PagePicker services={services} key={`top-${topIdx}`} label="Menu page" value={top.href} disabled={ro} onChange={(v) => change((t) => { t[topIdx].href = v })} />
+              <PagePicker services={services} key={`top-${topIdx}-${rev}`} label="Menu page" value={top.href} disabled={ro} onChange={(v) => change((t) => { t[topIdx].href = v })} />
             </div>
             {!ro && (
               <div className="flex gap-1">
-                <Button type="button" variant="ghost" size="icon" aria-label="Move menu left" disabled={topIdx === 0} onClick={() => { change((t) => { const m = move(t, topIdx, -1); t.splice(0, t.length, ...m) }); setTi(topIdx - 1) }}><ArrowUp className="-rotate-90" /></Button>
-                <Button type="button" variant="ghost" size="icon" aria-label="Move menu right" disabled={topIdx === tops.length - 1} onClick={() => { change((t) => { const m = move(t, topIdx, 1); t.splice(0, t.length, ...m) }); setTi(topIdx + 1) }}><ArrowDown className="-rotate-90" /></Button>
-                <Button type="button" variant="destructive" size="icon" aria-label="Delete this menu" onClick={() => { change((t) => { t.splice(topIdx, 1) }); setTi(0); setCi(0) }}><Trash2 /></Button>
+                <Button type="button" variant="ghost" size="icon" aria-label="Move menu left" disabled={topIdx === 0} onClick={() => { rearrange((t) => { const m = move(t, topIdx, -1); t.splice(0, t.length, ...m) }); setTi(topIdx - 1) }}><ArrowUp className="-rotate-90" /></Button>
+                <Button type="button" variant="ghost" size="icon" aria-label="Move menu right" disabled={topIdx === tops.length - 1} onClick={() => { rearrange((t) => { const m = move(t, topIdx, 1); t.splice(0, t.length, ...m) }); setTi(topIdx + 1) }}><ArrowDown className="-rotate-90" /></Button>
+                <Button type="button" variant="destructive" size="icon" aria-label="Delete this menu" onClick={() => { rearrange((t) => { t.splice(topIdx, 1) }); setTi(0); setCi(0) }}><Trash2 /></Button>
               </div>
             )}
           </Card>
@@ -301,9 +317,9 @@ export function MenuEditor({
                       </label>
                       {!ro && (
                         <div className="flex gap-1">
-                          <Button type="button" variant="ghost" size="icon" aria-label="Move category up" disabled={catIdx === 0} onClick={() => { change((t) => { t[topIdx].categories = move(t[topIdx].categories, catIdx, -1) }); setCi(catIdx - 1) }}><ArrowUp /></Button>
-                          <Button type="button" variant="ghost" size="icon" aria-label="Move category down" disabled={catIdx === top.categories.length - 1} onClick={() => { change((t) => { t[topIdx].categories = move(t[topIdx].categories, catIdx, 1) }); setCi(catIdx + 1) }}><ArrowDown /></Button>
-                          <Button type="button" variant="destructive" size="icon" aria-label="Delete this category" onClick={() => { change((t) => { t[topIdx].categories.splice(catIdx, 1) }); setCi(0) }}><Trash2 /></Button>
+                          <Button type="button" variant="ghost" size="icon" aria-label="Move category up" disabled={catIdx === 0} onClick={() => { rearrange((t) => { t[topIdx].categories = move(t[topIdx].categories, catIdx, -1) }); setCi(catIdx - 1) }}><ArrowUp /></Button>
+                          <Button type="button" variant="ghost" size="icon" aria-label="Move category down" disabled={catIdx === top.categories.length - 1} onClick={() => { rearrange((t) => { t[topIdx].categories = move(t[topIdx].categories, catIdx, 1) }); setCi(catIdx + 1) }}><ArrowDown /></Button>
+                          <Button type="button" variant="destructive" size="icon" aria-label="Delete this category" onClick={() => { rearrange((t) => { t[topIdx].categories.splice(catIdx, 1) }); setCi(0) }}><Trash2 /></Button>
                         </div>
                       )}
                     </div>
@@ -313,18 +329,18 @@ export function MenuEditor({
                       {cat.links.map((l, li) => (
                         <li key={li} className="grid min-w-0 gap-2 rounded-xl bg-[#f8fbff] p-2.5 ring-1 ring-line xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] xl:items-start">
                           <Input aria-label="Link name" placeholder="Link name (what people read)" value={l.label} disabled={ro} maxLength={80} onChange={(e) => change((t) => { t[topIdx].categories[catIdx].links[li].label = e.target.value })} />
-                          <PagePicker services={services} key={`l-${topIdx}-${catIdx}-${li}`} label="Page this link opens" value={l.href} disabled={ro} onChange={(v) => change((t) => { t[topIdx].categories[catIdx].links[li].href = v })} />
+                          <PagePicker services={services} key={`l-${topIdx}-${catIdx}-${li}-${rev}`} label="Page this link opens" value={l.href} disabled={ro} onChange={(v) => change((t) => { t[topIdx].categories[catIdx].links[li].href = v })} />
                           <div className="flex flex-wrap items-center gap-0.5">
-                          {canEditPages && (
+                          {hasContent(l.href) && (
                             <Button type="button" variant="outline" size="sm" disabled={opening === `${catIdx}-${li}`} onClick={() => openPage(catIdx, li)}>
                               {opening === `${catIdx}-${li}` ? <Spinner /> : <FilePenLine />} Page content
                             </Button>
                           )}
                           {!ro && (
                             <div className="flex gap-0.5">
-                              <Button type="button" variant="ghost" size="icon-sm" aria-label="Move link up" disabled={li === 0} onClick={() => change((t) => { t[topIdx].categories[catIdx].links = move(t[topIdx].categories[catIdx].links, li, -1) })}><ArrowUp /></Button>
-                              <Button type="button" variant="ghost" size="icon-sm" aria-label="Move link down" disabled={li === cat.links.length - 1} onClick={() => change((t) => { t[topIdx].categories[catIdx].links = move(t[topIdx].categories[catIdx].links, li, 1) })}><ArrowDown /></Button>
-                              <Button type="button" variant="ghost" size="icon-sm" aria-label="Delete link" className="text-destructive" onClick={() => change((t) => { t[topIdx].categories[catIdx].links.splice(li, 1) })}><Trash2 /></Button>
+                              <Button type="button" variant="ghost" size="icon-sm" aria-label="Move link up" disabled={li === 0} onClick={() => rearrange((t) => { t[topIdx].categories[catIdx].links = move(t[topIdx].categories[catIdx].links, li, -1) })}><ArrowUp /></Button>
+                              <Button type="button" variant="ghost" size="icon-sm" aria-label="Move link down" disabled={li === cat.links.length - 1} onClick={() => rearrange((t) => { t[topIdx].categories[catIdx].links = move(t[topIdx].categories[catIdx].links, li, 1) })}><ArrowDown /></Button>
+                              <Button type="button" variant="ghost" size="icon-sm" aria-label="Delete link" className="text-destructive" onClick={() => rearrange((t) => { t[topIdx].categories[catIdx].links.splice(li, 1) })}><Trash2 /></Button>
                             </div>
                           )}
                           </div>
