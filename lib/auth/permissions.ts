@@ -87,6 +87,22 @@ const valid = new Set<string>(ALL_PERMISSIONS)
 export const isPermission = (value: string): value is Permission =>
   valid.has(value)
 
+/** Delete buttons that sit inside the edit screen, so deleting is only reachable with "edit". */
+const DELETE_IN_EDIT = ["careers", "pages", "users", "roles"]
+
+/** Everything else a permission needs before the person can really use it in the panel. */
+export function requiredFor(permission: string): string[] {
+  const [module, action] = permission.split(":")
+  const direct = [
+    ...(action !== "view" ? [`${module}:view`] : []),
+    ...(action === "delete" && DELETE_IN_EDIT.includes(module) ? [`${module}:edit`] : []),
+    // Service pages are opened, and added, from the menu editor.
+    ...(module === "pages" ? ["navigation:view"] : []),
+    ...(permission === "pages:create" ? ["pages:edit", "navigation:edit"] : []),
+  ]
+  return [...new Set(direct.flatMap((p) => [p, ...requiredFor(p)]))]
+}
+
 type Access = {
   isSuperAdmin: boolean
   role: { permissions: string[] }

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { redirect } from "next/navigation"
 import {
   ArrowUpRight,
   KeyRound,
@@ -7,7 +8,8 @@ import {
   Users,
 } from "lucide-react"
 import { db } from "@/lib/db"
-import { requirePagePermission } from "@/lib/auth/guards"
+import { navFor } from "@/lib/admin-nav"
+import { requireUser } from "@/lib/auth/guards"
 import { Badge, Card, PageHeader } from "@/components/admin/ui"
 import { actionText, targetText } from "@/lib/audit-text"
 import { formatDate } from "@/lib/admin-client"
@@ -15,7 +17,9 @@ import { formatDate } from "@/lib/admin-client"
 export const metadata = { title: "Dashboard" }
 
 export default async function DashboardPage() {
-  const user = await requirePagePermission("dashboard:view")
+  const user = await requireUser()
+  // Signing in lands here: without the dashboard, open the first page this person does have.
+  if (!user.permissions.includes("dashboard:view")) redirect(navFor(user.permissions)[0]?.items[0].href ?? "/admin/forbidden")
   const can = (p: string) => (user.permissions as string[]).includes(p)
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000)
 

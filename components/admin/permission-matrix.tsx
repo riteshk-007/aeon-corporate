@@ -2,7 +2,7 @@
 
 import { Check, Lock } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { MODULES, type ActionKey } from "@/lib/auth/permissions"
+import { MODULES, requiredFor, type ActionKey } from "@/lib/auth/permissions"
 
 const ACTIONS: ActionKey[] = ["view", "create", "edit", "delete"]
 
@@ -32,16 +32,12 @@ export function PermissionMatrix({
     const next = new Set(own)
     if (next.has(key)) {
       next.delete(key)
-      // Removing "view" also removes the actions that depend on it.
-      if (action === "view") {
-        for (const a of ACTIONS) next.delete(`${module}:${a}`)
-      }
+      // Removing one (e.g. "view") also removes what cannot work without it.
+      for (const p of own) if (requiredFor(p).includes(key)) next.delete(p)
     } else {
       next.add(key)
-      // Any action needs the page to be viewable.
-      if (action !== "view" && !fromRole.has(`${module}:view`)) {
-        next.add(`${module}:view`)
-      }
+      // Tick what it needs too (e.g. "view" for any action).
+      for (const p of requiredFor(key)) if (!fromRole.has(p)) next.add(p)
     }
     onChange([...next])
   }
