@@ -39,12 +39,12 @@ const DETAIL_LABEL: Record<string, string> = {
   service: "Service page", resumeUrl: "Resume (file)", resumeName: "Resume file name", job: "Job applied for", jobId: "Job ID", experience: "Experience", occupation: "Occupation",
 }
 
-function Info({ label, value, wide }: { label: string; value: string | null; wide?: boolean }) {
+function Info({ label, value, wide, file }: { label: string; value: string | null; wide?: boolean; file?: boolean }) {
   return (
     <div className={wide ? "sm:col-span-2" : undefined}>
       <dt className="text-[11px] font-black tracking-[.1em] text-mute uppercase">{label}</dt>
       <dd className="mt-0.5 [overflow-wrap:anywhere]">
-        {value && /^https:\/\//.test(value) ? (
+        {file && value && /^https:\/\//.test(value) ? (
           <a href={value} target="_blank" rel="noopener noreferrer" className="font-bold text-brand hover:underline">Open file</a>
         ) : (
           value || "–"
@@ -105,7 +105,7 @@ export function EnquiriesClient({
           <Info label="Mobile" value={full.phone} />
           <Info label="State" value={full.state} />
           <Info label="Came from page" value={full.source} />
-          {full.details && Object.entries(full.details).map(([k, v]) => <Info key={k} label={DETAIL_LABEL[k] ?? k} value={v} />)}
+          {full.details && Object.entries(full.details).map(([k, v]) => <Info key={k} label={DETAIL_LABEL[k] ?? k} value={v} file={k === "resumeUrl"} />)}
           <Info label="Message" value={full.message} wide />
           <Info
             label="Consent"

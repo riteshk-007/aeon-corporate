@@ -23,10 +23,10 @@ async function shrinkImage(file: File): Promise<File> {
   }
 }
 
-/** Uploads one file to an admin upload route. Throws an Error whose message can be shown to the person. */
+/** Uploads one file to one of our upload routes. Throws an Error whose message can be shown to the person. */
 export async function uploadFile<T extends { url: string }>(url: string, picked: File, fields: Record<string, string> = {}): Promise<T> {
   const file = await shrinkImage(picked)
-  const isPdf = file.type === "application/pdf"
+  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name)
   if (!isPdf && file.size > MAX_REQUEST_BYTES) throw new Error(`${picked.name}: the picture is too large (max 4 MB)`)
   if (isPdf && file.size > 15 * 1024 * 1024) throw new Error(`${picked.name}: the PDF is too large (max 15 MB)`)
 

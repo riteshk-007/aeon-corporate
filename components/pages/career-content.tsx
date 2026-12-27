@@ -73,7 +73,7 @@ const baseFields: LeadField[] = [
   },
   {
     name: "resumeFile",
-    label: "Resume (PDF or image, max 4 MB)",
+    label: "Resume (PDF or image, max 5 MB)",
     type: "file",
     full: true,
   },

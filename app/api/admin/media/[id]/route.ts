@@ -55,7 +55,7 @@ export const PATCH = route(async (req: Request, { params }: Ctx) => {
     actor,
     action: file ? "media.replace" : "media.update",
     target: `media:${id}`,
-    meta: { ...(input.isPublished !== undefined ? { published: input.isPublished } : {}) },
+    meta: { title: item.title, ...(input.isPublished !== undefined ? { published: input.isPublished } : {}) },
     ip: clientIp(req),
   })
   revalidateTag("media", { expire: 0 })

@@ -9,6 +9,7 @@ import {
 import { db } from "@/lib/db"
 import { requirePagePermission } from "@/lib/auth/guards"
 import { Badge, Card, PageHeader } from "@/components/admin/ui"
+import { actionText, targetText } from "@/lib/audit-text"
 import { formatDate } from "@/lib/admin-client"
 
 export const metadata = { title: "Dashboard" }
@@ -111,10 +112,10 @@ export default async function DashboardPage() {
                     className="flex items-center justify-between gap-3 py-3"
                   >
                     <span className="min-w-0 text-[13px]">
-                      <b className="block truncate">{r.action}</b>
+                      <b className="block truncate">{actionText(r.action)}</b>
                       <span className="block truncate text-mute">
                         {r.actorEmail ?? "system"}
-                        {r.target ? ` → ${r.target}` : ""}
+                        {` → ${targetText(r.target, r.meta)}`}
                       </span>
                     </span>
                     <time className="shrink-0 text-[12px] text-mute">

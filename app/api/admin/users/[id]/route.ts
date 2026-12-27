@@ -45,6 +45,9 @@ export const PATCH = route(async (req: Request, { params }: Ctx) => {
     )
   }
 
+  // Otherwise a password reset would be a way into an account with more access than your own.
+  if (sensitive) assertCanGrant(actor, [...target.role.permissions, ...target.extraPermissions])
+
   const data: Record<string, unknown> = {}
   const changes: string[] = []
   let revokeSessions = false
@@ -137,7 +140,7 @@ export const DELETE = route(async (req: Request, { params }: Ctx) => {
   if (id === actor.id)
     throw new ApiError(403, "You cannot delete your own account")
 
-  const target = await db.user.findUnique({ where: { id } })
+  const target = await db.user.findUnique({ where: { id }, include: { role: true } })
   if (!target) throw new ApiError(404, "User not found")
   if (target.isSuperAdmin) {
     if (!actor.isSuperAdmin)
@@ -146,6 +149,7 @@ export const DELETE = route(async (req: Request, { params }: Ctx) => {
       throw new ApiError(409, "There must be at least one active super admin")
     }
   }
+  assertCanGrant(actor, [...target.role.permissions, ...target.extraPermissions])
   await db.user.delete({ where: { id } })
   await audit({
     actor,

@@ -189,6 +189,10 @@ export async function sendAcknowledgement(kind: AckKind, to: string, name?: stri
   const mailer = getTransport()
   if (!mailer) return false
   const site = SITE()
+  // Anyone can type any address into a form, so a link hidden in the name or subject must never be mailed on.
+  const hasLink = /:\/\/|\bwww\.|[a-z0-9-]\.[a-z]{2,}/i
+  if (name && hasLink.test(name)) name = null
+  if (about && (about.length > 120 || hasLink.test(about))) about = null
   const hi = name ? `Hi ${name.split(" ")[0]},` : "Hello,"
   const t = {
     contact: {

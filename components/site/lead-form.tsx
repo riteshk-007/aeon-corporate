@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react"
 import { ArrowRight, Check, RefreshCw } from "lucide-react"
+import { uploadFile } from "@/lib/upload-client"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -119,7 +120,7 @@ export function LeadForm({
     for (const f of fields) {
       const file = files[f.name]
       if (f.type === "file" && file) {
-        if (file.size > 4 * 1024 * 1024) next[f.name] = "File is too large (max 4 MB)"
+        if (file.size > 5 * 1024 * 1024) next[f.name] = "File is too large (max 5 MB)"
         else if (!/\.(pdf|jpe?g|png|webp)$/i.test(file.name)) next[f.name] = "Use a PDF, JPG, PNG or WebP file"
       }
     }
@@ -153,12 +154,9 @@ export function LeadForm({
       for (const f of fields) {
         const file = files[f.name]
         if (f.type !== "file" || !file) continue
-        const up = new FormData()
-        up.append("file", file)
-        const upRes = await fetch("/api/careers/resume", { method: "POST", body: up })
-        const upJson = (await upRes.json().catch(() => null)) as { url?: string; name?: string; error?: string } | null
-        if (!upRes.ok || !upJson?.url) {
-          setServerError(upJson?.error ?? "Could not upload the file. Please try again or paste a link instead.")
+        const upJson = await uploadFile<{ url: string; name?: string }>("/api/careers/resume", file).catch((e: Error) => e)
+        if (upJson instanceof Error) {
+          setServerError(upJson.message)
           return
         }
         details.resumeUrl = upJson.url

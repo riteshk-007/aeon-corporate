@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
 import { audit } from "@/lib/auth/audit"
 import { apiAuth } from "@/lib/auth/guards"
+import { clearFailures, failureState, recordAttempt } from "@/lib/auth/login-guard"
 import { destroyUserSessions } from "@/lib/auth/session"
 import {
   hashPassword,
@@ -19,7 +20,10 @@ export const POST = route(async (req: Request) => {
   )
 
   const user = await db.user.findUniqueOrThrow({ where: { id: actor.id } })
+  // Same 5-try limit as signing in, so an open session cannot be used to guess the password.
+  if ((await failureState(user.email, clientIp(req))).locked) throw new ApiError(429, "Too many wrong passwords. Try again in 15 minutes.")
   if (!(await verifyPassword(user.passwordHash, currentPassword))) {
+    await recordAttempt(user.email, clientIp(req), false)
     throw new ApiError(400, "Current password is incorrect")
   }
   const problems = passwordProblems(newPassword, {
@@ -32,6 +36,7 @@ export const POST = route(async (req: Request) => {
     throw new ApiError(422, "Choose a password you have not used before")
   }
 
+  await clearFailures(user.email)
   await db.user.update({
     where: { id: user.id },
     data: {

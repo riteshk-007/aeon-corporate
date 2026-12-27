@@ -2,7 +2,7 @@ import { db } from "@/lib/db"
 import type { Prisma } from "@/lib/generated/prisma/client"
 
 /** The log keeps the latest entries only: past AUDIT_MAX rows, the oldest AUDIT_PRUNE are removed. */
-export const AUDIT_MAX = 500
+export const AUDIT_MAX = 5000
 export const AUDIT_PRUNE = 100
 
 async function pruneAuditLog() {
