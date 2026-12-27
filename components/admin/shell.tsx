@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import { Logo } from "@/components/site/ui"
+import { PageGuide } from "@/components/admin/page-guide"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Separator } from "@/components/ui/separator"
@@ -209,6 +210,9 @@ export function AdminShell({ user, groups, children }: ShellProps) {
             <span className="ml-auto hidden text-[12px] font-semibold text-mute sm:inline">
               {user.isSuperAdmin ? "Super admin" : user.roleName}
             </span>
+            <div className="max-sm:ml-auto">
+              <PageGuide />
+            </div>
           </header>
           <main className="mx-auto w-full max-w-[1200px] min-w-0 px-6 py-8 max-[560px]:px-4 max-[560px]:py-5">
             {children}

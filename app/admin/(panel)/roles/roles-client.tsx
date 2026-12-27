@@ -75,7 +75,7 @@ export function RolesClient({ me, roles }: { me: Me; roles: ClientRole[] }) {
                     onClick={() => setEditing(r)}
                     className={cn(adminBtn.ghost, "h-9")}
                   >
-                    Edit
+                    Edit permissions
                   </button>
                 )}
               </div>
